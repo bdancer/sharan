@@ -1,0 +1,16 @@
+[package]
+name = "viewer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+ui = { path = "../ui" }
+library = { path = "../library" }
+image = { version = "0.25", default-features = false }   # only the type of a decoded picture; MIT or Apache-2.0
+
+[features]
+profile = ["ui/profile"]   # never in the normal build
+
+[lints]
+workspace = true

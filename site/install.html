@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<!-- until the release: search engines are not to list the site yet. Take this line away when they may -->
+<title>Install Sharan on Sailfish OS</title>
+<meta name="description" content="Every step: install the apps, turn the home screen on and off, update, remove, and what to do when something goes wrong.">
+<meta property="og:title" content="Install Sharan on Sailfish OS">
+<meta property="og:description" content="Every step: install the apps, turn the home screen on and off, update, remove, and what to do when something goes wrong.">
+<meta property="og:image" content="https://sailfish.bnblab.io/hero.webp">
+<link rel="icon" href="sharan.png">
+<link rel="stylesheet" href="guide.css">
+<main>
+<h1>Install the Apps</h1>
+<p>For Sailfish OS 5.2. Tested on the Jolla Phone (2026) only. You need Wi-Fi and a few minutes, but no computer. The apps are programs of their own, beside the ones you have. They change nothing in the system. The home screen changes nothing either until you turn it on.</p>
+<nav aria-label="Sections"><a href="./">Sharan</a><a href="#allow">Allow</a><a href="#install">Install</a><a href="#source">Source</a><a href="#home">Home Screen</a><a href="#commands">Commands</a><a href="#update">Update</a><a href="#remove">Remove</a><a href="#help">Help</a></nav>
+
+<h2 id="allow">Allow the Install</h2>
+<p>The phone only installs apps from the official store until you allow others. You do this once.</p>
+<p>Our packages are signed with the key <b>Sharan Packages</b>, fingerprint <b>D8D2 8B27 F264 CDA3 3D8D 4BF5 5DE6 1F3E EC94 8598</b>. The first package comes from this site, and the phone takes it as it is. From then on the updates in Sharan's Settings install only what this key has signed. <a href="#check">Check a package yourself</a></p>
+<ol>
+<li class="plain"><div><h3>Open Untrusted software</h3><p>Open <b>Settings</b>, stay on <b>System</b> and scroll down to <b>Security</b>. Tap <b>Untrusted software</b>.</p></div></li>
+<li class="plain"><div><h3>Turn It On</h3><p>Tap <b>Allow untrusted software</b>. If your phone has a security code, it asks for it now. Read the warning about software from outside the store, then tap <b>Accept</b>.</p></div></li>
+</ol>
+
+<h2 id="install">Download and Install</h2>
+<ol>
+<li class="plain"><div><h3>Download an App</h3><p>Open <b>Browser</b> on the phone, go to <b>sailfish.bnblab.io</b> and tap <b>Download</b> under the app you want.</p></div></li>
+<li class="plain"><div><h3>Install It</h3><p>Tap the finished download. The phone shows what it is about to install. Tap <b>Install</b>. The app is among your apps right away, as <b>Sharan Browser</b>, <b>Sharan Camera</b> or <b>Sharan Gallery</b>. The home screen is the exception: <a href="#home">turn it on</a> afterwards.</p></div></li>
+</ol>
+
+<h2 id="source">Add the Package Source</h2>
+<p>With the source, new versions come through the phone's package manager. You type these lines in the Terminal. A line that is too long for the box goes on below, set in a little: type it as one line.</p>
+<ol>
+<li class="plain"><div><h3>Turn On Developer mode</h3><p>Open Settings, scroll to the end of <b>System</b> and tap <b>Developer tools</b>. Turn on <b>Developer mode</b>, then set a password and remember it. The <b>Terminal</b> app appears among your apps.</p></div></li>
+<li class="plain"><div><h3>Add the Source</h3><p>Open <b>Terminal</b> and type:</p>
+<pre class="cmd"><code>devel-su ssu ar sharan https://sailfish.bnblab.io/</code>
+<code>devel-su ssu ur</code>
+<code>devel-su pkcon refresh</code></pre>
+<p>It asks for the password from step 1. Nothing shows while you type it.</p></div></li>
+<li class="plain"><div><h3>Install What You Want</h3>
+<pre class="cmd"><code>devel-su pkcon install sharan</code>
+<code>devel-su pkcon install sharan-browser</code>
+<code>devel-su pkcon install sharan-camera</code>
+<code>devel-su pkcon install sharan-gallery</code></pre>
+<p><kbd>sharan</kbd> is the home screen with Settings. It needs one more step after the install: <a href="#home">turn it on</a>.</p>
+<p>If it asks <b>Proceed with changes? [N/y]</b>, type <kbd>y</kbd> and tap Enter. Enter alone means no.</p>
+<p>Up to version 0.1.5 the package was called <kbd>sharan-home</kbd>. If you have that one, the first line replaces it with <kbd>sharan</kbd>, and a home screen that was on stays on. Without the package source, download Sharan from <a href="./">the front page</a> and install it: it replaces the old one too.</p></div></li>
+</ol>
+
+<h2 id="home">Home Screen</h2>
+<p>It is an early version that one phone uses so far. Charge the phone to more than half, don't try it while you wait for a call, and have the security code in mind: you need it to unlock.</p>
+<p>Not checked on a real phone with this home screen yet: the fingerprint reader, calls that come in while the phone is locked, alarms, SIM cards and their code, and how much battery it uses. The rest was tried on one phone only. Don't count on it for a call or an alarm that matters before you have seen it work on yours.</p>
+<p><b>No warranty.</b> Sharan replaces the phone's home screen and is free software under the <a href="https://github.com/bdancer/sharan/blob/main/LICENSE">MIT License</a>: you use it at your own risk, and its authors take no responsibility if something on your phone breaks or data gets lost. Back up what matters first.</p>
+<div class="note"><p><b>If you have a computer,</b> get the way back ready first. In Settings, open <b>Developer tools</b>, turn on <b>Remote connection</b> and set a password. The phone's address is further down, under <b>WLAN IP address</b>. Should the home screen freeze after you have kept it, this is <a href="#help">the only way back</a>. Turn Remote connection off again when all is well.</p></div>
+<ol>
+<li class="plain"><div><h3>Install It</h3><p>With the package source, or download the file from <a href="./">the front page</a>. Settings comes with it.</p>
+<pre class="cmd"><code>devel-su pkcon install sharan</code></pre>
+<p>There is a second Settings app now, <b>Sharan Settings</b>. Nothing else is different yet.</p></div></li>
+<li class="plain"><div><h3>Turn It On</h3><p>Type this in the Terminal, without <kbd>devel-su</kbd>. Open apps close, and the screen is black for some seconds.</p>
+<pre class="cmd"><code>sharan on</code></pre>
+<p>This also turns on Sharan's keyboard. If you would rather type on the original one, <kbd>sharan keyboard off</kbd> gives it back, and the home screen stays.</p></div></li>
+<li class="plain"><div><h3>Try It for Three Minutes</h3><p>Swipe around, lock and unlock the phone, open an app and come back. Then tap <b>Keep</b>. If you tap <b>Go Back</b>, or nothing, the original home screen is back after three minutes at the latest, also when the screen is black or frozen.</p></div></li>
+</ol>
+<p>Later, this brings the original home screen back, and so does removing the package:</p>
+<pre class="cmd"><code>sharan off</code></pre>
+<p>The keyboard comes and goes with the home screen. <a href="#commands">All commands</a>, also for the keyboard alone and for Sharan's look in the original apps.</p>
+
+<h2 id="commands">Commands</h2>
+<p>You type them in the Terminal on the phone, or over ssh from a computer, as the phone's user: all of them without <kbd>devel-su</kbd>.</p>
+<pre class="cmd"><code>sharan on</code></pre>
+<p>Sharan's home screen takes the place of the original one, and it turns on Sharan's keyboard too. Open apps close, and the screen is black for some seconds. Then the home screen asks <b>Keep This Home Screen?</b> for three minutes: with <b>Keep</b> it stays, with <b>Go Back</b>, or no tap at all, the original ones return.</p>
+<pre class="cmd"><code>sharan off</code></pre>
+<p>The original home screen and keyboard come back. Open apps close.</p>
+<pre class="cmd"><code>sharan status</code></pre>
+<p>Says whether Sharan's home screen is <kbd>on</kbd> or <kbd>off</kbd>, whether the trial still runs, and when it failed to start and the original runs in its place. It changes nothing.</p>
+<pre class="cmd"><code>sharan keyboard on</code>
+<code>sharan keyboard off</code></pre>
+<p>Only the keyboard. <kbd>sharan keyboard off</kbd> gives the original keyboard back while Sharan's home screen stays, and <kbd>sharan keyboard on</kbd> brings Sharan's again. Sharan Settings has a switch for this too.</p>
+<pre class="cmd"><code>sharan skin on</code>
+<code>sharan skin off</code></pre>
+<p>Sharan's look in the phone's original apps, and back to how they were. It is off until you turn it on. Open apps close. It is made for one exact version of Sailfish OS: on any other the command says so and changes nothing.</p>
+<p>In version 0.2.0 and older the command is <kbd>sharan-home</kbd>, and it knows <kbd>on</kbd>, <kbd>off</kbd> and <kbd>status</kbd> only.</p>
+
+<h2 id="update">Update</h2>
+<p>With the package source:</p>
+<pre class="cmd"><code>devel-su pkcon refresh</code>
+<code>devel-su pkcon update sharan sharan-browser sharan-camera sharan-gallery</code></pre>
+<p>Leave out what you don't have. After an update of <kbd>sharan</kbd>, Sharan's home screen starts again by itself with the new version: the screen is black for some seconds, and open apps close. If it says <b>There is no update candidate</b>, you already have the newest version. Without the source, download the app again and install it over the old one.</p>
+<h3 id="check">Check a Package Yourself</h3>
+<p><kbd>pkcon</kbd> does not check who made a package. The updates in Sharan's Settings do, before they install. By hand, with a package you downloaded:</p>
+<pre class="cmd"><code>curl -O https://sailfish.bnblab.io/sharan-packages.asc</code>
+<code>gpg2 --with-fingerprint sharan-packages.asc</code>
+<code>devel-su rpm --import sharan-packages.asc</code>
+<code>rpm -K sharan.rpm</code></pre>
+<p>The second line must show the fingerprint <b>D8D2 8B27 F264 CDA3 3D8D 4BF5 5DE6 1F3E EC94 8598</b>, and the last one must end with <b>digests signatures OK</b>. Versions up to 0.2.0 are not signed.</p>
+
+<h2 id="remove">Remove</h2>
+<p>Hold the app's icon until the names disappear, then tap the <b>x</b> on it. Or type this, with the name of the package. Your photos stay.</p>
+<pre class="cmd"><code>devel-su pkcon remove sharan-camera</code></pre>
+<p>Removing <kbd>sharan</kbd> brings the original home screen and keyboard back by itself. If you added the source, take it away too:</p>
+<pre class="cmd"><code>devel-su ssu rr sharan</code>
+<code>devel-su ssu ur</code></pre>
+
+<h2 id="help">If Something Goes Wrong</h2>
+<p>The original home screen is never changed or removed, so it can always come back. What to do depends on whether you have tapped <b>Keep</b>.</p>
+<p><b>You don't like it.</b> Tap <b>Go Back</b> in the question, or type <kbd>sharan off</kbd> in the Terminal.</p>
+<p><b>Black, frozen, or you can't unlock, before Keep.</b> Wait. After three minutes the original home screen comes back by itself. If you can't wait, hold the power key until the phone turns off, then turn it on: a restart before Keep always brings the original.</p>
+<p><b>It never comes up, or ends again and again.</b> Wait here too, also after Keep. After two starts that failed, a little more than two minutes at most, the original home screen comes, and <kbd>sharan status</kbd> says so. If Sharan's home screen never showed a picture, the original stays until you type <kbd>sharan on</kbd> again or a new version comes. If it did, the original stays only until the phone restarts, so type <kbd>sharan off</kbd> then.</p>
+<p><b>Frozen after Keep.</b> This is the one case that needs a computer in the same Wi-Fi, and <b>Remote connection</b> turned on before, as described under <a href="#home">Home Screen</a>. A restart alone brings Sharan's home screen again. Without a computer there is no way back from here, so don't tap Keep too early. On the computer, with the address of your phone:</p>
+<pre class="cmd"><code>ssh defaultuser@ADDRESS</code>
+<code>sharan off</code></pre>
+<p>It asks for the password of Remote connection. About ten seconds later the original home screen is back.</p>
+<p><b>sharan off says that something is wrong.</b> Take the switch away by hand and start the home screen again:</p>
+<pre class="cmd"><code>cd ~/.config/systemd/user</code>
+<code>cd lipstick.service.d</code>
+<code>rm 50-sharan.conf</code>
+<code>systemctl --user daemon-reload</code>
+<code>systemctl --user restart lipstick.service</code></pre>
+<p><b>You have had enough.</b> <kbd>devel-su pkcon remove sharan</kbd> brings the original home screen back.</p>
+<p><b>Something else, or a question.</b> Write to us on <a href="https://github.com/bdancer/sharan/issues">the issues page</a>. Say which version you have (<kbd>rpm -q sharan</kbd>) and what you did. This line shows what the home screen wrote since the phone started. Read it before you send it: it can name your apps and networks.</p>
+<pre class="cmd"><code>devel-su journalctl -b | grep -iE 'sharan|lipstick' | tail -100</code></pre>
+
+<h2 id="new">What Is New</h2>
+<p>Since version 0.2.1: the packages are signed, an update starts the home screen again by itself, and the command is <kbd>sharan</kbd> (before: sharan-home), with <a href="#commands">new words</a> for the keyboard and for Sharan's look in the original apps, and this page says what to do when something goes wrong. <a href="https://github.com/bdancer/sharan/commits/main">All changes</a></p>
+<footer><p>For the weather, the coordinates of your places, rounded to about a kilometer, and the names you search for go to <a href="https://open-meteo.com">Open-Meteo</a>. The home screen and Settings send nothing else. This site counts how often each package is downloaded, not by whom.</p>
+<p>Sharan is an independent project, not made or supported by the maker of Sailfish OS.</p></footer>
+</main>
+<script>
+// the tab of the section at the upper edge; nothing here that an older browser doesn't know
+var tabs = [].slice.call(document.querySelectorAll('nav a[href^="#"]')), bar = document.querySelector("nav")
+function mark() {
+  var end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  var now = end ? tabs[tabs.length - 1] : tabs.slice().reverse().find(function (a) { return document.querySelector(a.hash).getBoundingClientRect().top < innerHeight / 3 })
+  if (now === tabs.now) return
+  tabs.now = now
+  tabs.forEach(function (a) { if (a === now) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current") })
+  bar.scrollTo({ left: now ? now.offsetLeft - (bar.clientWidth - now.offsetWidth) / 2 : 0 })
+}
+addEventListener("scroll", mark, { passive: true }); mark()
+// a command goes on in the next line between two words only, never inside one
+Array.prototype.forEach.call(document.querySelectorAll("pre.cmd code"), function (c) { c.innerHTML = c.innerHTML.split(" ").map(function (w) { return "<span>" + w + "</span>" }).join(" ") })
+</script>
+</html>

@@ -1,0 +1,56 @@
+af	Afrikaans
+ar	العربية
+be	Беларуская
+bg	Български
+bg-var	Български (УЕИШЩК)
+ca	Català
+cs	Čeština
+da	Dansk
+de	Deutsch
+de-qwerty	Deutsch (QWERTY)
+el	Ελληνικά
+en	English
+en-GB	English (United Kingdom)
+eo	Esperanto
+es	Español
+es-US	Español (Estados Unidos)
+et	Eesti
+fa	فارسی
+fi	Suomi
+fil	Filipino
+fr	Français
+fr-CA	Français (Canada)
+fr-qwertz	Français (QWERTZ)
+he	עברית
+hr	Hrvatski
+hu	Magyar
+hy	Հայերեն
+id	Indonesia
+is	Íslenska
+it	Italiano
+ka	ქართული
+ky	Кыргызча
+lo	ລາວ
+lt	Lietuvių
+lv	Latviešu
+mk	Македонски
+mn	Монгол
+ms	Melayu
+nb	Norsk bokmål
+nl	Nederlands
+nl-BE	Nederlands (België)
+pl	Polski
+pt	Português
+pt-PT	Português (Portugal)
+ro	Română
+ru	Русский
+sk	Slovenčina
+sl	Slovenščina
+sr	Српски
+sv	Svenska
+sw	Kiswahili
+th	ไทย
+tr	Türkçe
+uk	Українська
+vi	Tiếng Việt
+zu	IsiZulu

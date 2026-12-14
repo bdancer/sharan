@@ -1,0 +1,347 @@
+# Counted in the sentences of Common Voice, public domain (CC0): what often comes after a word, and how often, of 255.
+enää	vain 19	ole 14	ollut 10	tehnyt 10	tässä 10
+ei	ollut 35	ole 34	enää 10	kuitenkaan 7	voi 5	hän 5	saa 4	auta 4
+voi	olla 24	syödä 16
+hän	oli 37	on 22	ei 17	alkoi 8	tiesi 4	olisi 4	vain 4	sanoi 3
+alkaa	olla 73
+minulla	on 123	ei 28	oli 19	olisi 19
+joni	ei 51
+ja	sen 7	hän 6	se 6	nyt 5	sitten 5	niin 5	kaikki 3	mitä 3
+oli	jo 7	tullut 5	ollut 5	saanut 5	kuin 5	vain 3	aivan 3	siis 3
+he	olivat 27	eivät 13	alkoivat 10	menevät 10	olisivat 10	ovat 10	lähtivät 7	menivät 7
+on	jo 5	ollut 5	saatava 3	vain 3	kuin 3	hyvä 3	hyvin 3	vielä 3
+meitä	kohti 49	on 20
+knut	oli 49	ja 36	alkoi 24	ei 24
+hyvin	suuri 28	nopeasti 28
+se	on 39	oli 35	ei 15	nyt 8	olisi 7	siellä 4	sitten 3	ollut 3
+victor	keskeytti 55	ehdotti 36
+nancy	ja 58	sanoi 35	piti 23
+me	olemme 45	tarvitaan 30
+sanoi	raivo 32	meille 32
+meidän	on 105	pitää 15	ei 15	olisi 15
+taas	kerran 15	ei 15	alkanut 15
+kerran	hän 39
+raivo	oli 85
+kuin	koskaan 8	minä 8	se 8	meillä 6	seinään 6	kukaan 6	arkin 6	väärä 6
+mikä	on 26	sai 17	oli 17	ei 17
+nimi	oli 102
+jaana	oli 153
+mistä	syystä 48
+saa	olla 36	sen 24
+pois	pelistä 36
+miten	se 26	tämä 18
+meille	nyt 20	siihen 20
+mitä	se 17	on 15	olin 10	tämä 10	hän 10	hänen 7	ihmettä 7	jos 7
+kuinka	hän 18
+heidän	lapsensa 23	kehonsa 23
+diego	olivat 51
+nyt	on 18	oli 15	minun 10	hän 8	ei 8	jo 5	alkoi 5	meillä 5
+ne	olivat 34	ovat 17	ihmiset 13	eivät 8	nyt 8	on 8	olivatkin 8
+aika	ja 34
+ehkä	he 21	se 21	raivo 14	olin 14
+olet	jo 85
+ritva	oli 96
+sen	vuoksi 38	puolesta 35	jälkeen 13	sijaan 6	oli 5	verran 5	enempää 3	tietää 3
+jo	mennyt 8	kaikki 8	pitkälle 5	hiukan 5	kovasti 5	odottamassa 5	puoli 5
+takaisin	kotiin 42
+tuo	on 45
+tuli	ja 28	hakemaan 19	pian 19
+sitten	hän 19	he 14	hänen 9	ne 9	oli 9	menee 9
+niitä	on 33	oli 16	vastaan 16
+alkoi	kuulua 27	sataa 13
+kohti	ja 61
+tämän	vuoksi 61	mukaisesti 12	tekstin 12	asian 9	sopimuksen 9	päätöslauselman 9	elokuvan 6	planeetan 6
+aina	niin 26
+miehen	sanoja 102
+kaikki	oli 20	on 14	maailman 7	olivat 7	muutkin 7
+toi	minulle 64
+sinä	olet 57
+minusta	tuntui 51
+sitä	vastaan 42	pitäisi 9	myöten 9	ei 9
+jos	se 32	hän 32	emme 16	en 16	ne 16
+vain	yksi 12	kaksi 8	niin 8	kahden 8
+jälkeen	on 26
+ihmiset	olivat 68
+myös	siksi 10
+määrä	on 85
+kuitenkin	tyhjää 27	sen 16	tämän 11	vielä 11	ehdotuksen 11
+meillä	oli 89	on 67	ei 33	olisi 22
+ollut	mitään 17	niin 11	koskaan 11	enää 8	uskoa 8	siihen 6	oikeastaan 6	nähnyt 6
+olen	tyytyväinen 22	iloinen 22
+olivat	jo 25	kuin 11	kuitenkin 7	saaneet 7	vielä 7	lähteneet 7	saapuneet 7
+ole	mitään 12	vielä 12	hyvä 12	velvollisuutta 8	tehnyt 8	varma 8
+mitään	muuta 29	ei 22	väärää 15
+olla	jo 18	elossa 12
+vaan	se 24
+näitä	kahta 36
+että	se 17	hän 10	tämä 8	he 5	heidän 5	minua 5	Helsingin 5	olin 5
+olisi	varaa 10	voinut 7	enää 7	saatava 7
+aidan	takana 85
+takana	oli 109
+yksi	asia 26
+sillä	hän 19	nyt 10	oli 10	aikaa 10	se 10	sen 10
+sain	vahvistuksen 57
+niin	on 13	paljon 9	hän 9	se 9	ei 6	pian 6	he 6	hyvin 6
+asia	näytti 48	on 48	oli 32
+joka	oli 44	on 31	tapauksessa 26	päivä 9	suuntaan 9	muutti 9
+tai	ehkä 27
+pari	askelta 51	tuntia 34
+tänään	tämän 18
+paljon	työtä 42
+aivan	kuin 57	liian 21	varmasti 21
+en	ollut 32	minä 17	ole 17	nähnyt 9	halua 9	kai 9	osannut 9	voinut 9
+tähän	suuntaan 85	aikaan 42
+juuri	sen 23
+siihen	ei 17	liittyvää 17
+tilanne	on 102	oli 76
+palata	kotiin 102
+tuntui	niin 70	siltä 46
+jotta	se 51	he 51
+minkä	takia 85
+siten	tätä 51
+hyvää	yötä 46
+algerian	hallitus 64
+hallitus	on 128
+tulee	voimaan 36
+tästä	syystä 59	asiasta 29	ehdotuksesta 20
+matka	ei 128
+koska	siinä 42	se 42	uskon 17	olen 13	sen 13	en 8	tämä 8	minusta 8
+näiden	syiden 57
+jatkaa	tätä 102
+pitäisi	vielä 39	olla 29	vain 20	saada 20
+ovat	saaneet 8	nyt 8	edustettuina 8	erittäin 8
+alla	oli 128
+katseli	ikkunasta 64
+tällä	kertaa 85	hetkellä 51	planeetalla 51	alalla 34
+siitä	se 18
+odottaa	sitä 109
+mutta	nyt 16	ei 13	se 12	hän 7	mitä 7	en 6	miksei 4	mistä 4
+nähnyt	mitään 64
+olin	jo 17	nähnyt 12	taas 12	hänestä 12	kokonaan 12	myös 12	niin 12
+aluksen	suuntaan 46
+aikaa	ja 51
+jotka	eivät 61	olivat 49	voisivat 24
+alus	oli 85
+hänen	oli 16	ei 11	puolestaan 11	katseensa 11	mukaansa 11	äitinsä 11
+olleet	koskaan 40
+pidetään	voimassa 102
+siis	sen 15	ole 10	ensin 10	sitä 10	tyhjää 10	tämän 10	vain 10	tätä 10
+tämä	on 61	oli 28	nyt 12	ei 9	asia 6	johtui 6
+täytyy	olla 57
+amsterdam	ei 102
+antoi	minulle 85
+pieni	lahti 64
+oikeastaan	oli 128
+kun	hän 19	mies 10	ei 10	olin 10	vain 10	oli 10
+amsterdamin	sopimus 104	sopimuksen 54	sopimuksessa 30	sopimuksella 17	jälkeen 10	sopimukseen 7	sopimusta 7
+koskaan	enää 28
+olemme	täällä 42
+meistä	kaiken 57
+sopimuksella	on 128
+saatu	aikaan 204
+tässä	asiassa 41	on 33	maailmassa 16	ollaan 16	vaiheessa 16
+unionin	kansalaisuus 51	nimissä 51
+sopimuksen	myötä 51
+yhden	asian 85	kerran 85
+mahdollisimman	pian 128
+nämä	kaksi 46	ovat 46	seikat 46
+sopimuksessa	on 96
+suuri	enemmistö 42
+riittävän	pitkälle 85
+huomioon	ottaen 191
+sopimus	on 94	antaa 34	ei 34	sisältää 26
+antaa	meille 68
+edes	on 27
+emme	olleet 82	voi 27	me 18
+parlamentin	ja 70
+tältä	osin 182
+jälleen	kerran 64
+tätä	kohtaa 31	tekstiä 15	ehdotusta 15
+vielä	tänään 18	paljon 13	elossa 9	keksiä 9
+jolla	oli 128
+jotain	outoa 44
+sisältää	tältä 128
+vie	meitä 128
+sopimusta	vastaan 153
+paremmin	kuin 153
+eivät	ole 36	koskaan 24	kuitenkaan 12	vain 12	he 12	ihmiset 12	ne 12	olleet 12
+kuitenkaan	ollut 46
+komission	ehdotuksen 60	puolesta 30
+kahdesta	syystä 128
+analyysi	on 204
+hyvä	olla 36
+siinä	ei 41	se 17	esitetyt 12	on 12	toivossa 12
+jonkin	aikaa 102
+tietenkin	tätä 170
+miksi	ei 39
+askeleen	edellä 128
+siellä	on 18	oli 18	se 18
+äänestää	puolesta 102
+muuta	ei 55	kuin 36
+minulle	vain 27
+koko	päivän 25	viikon 12	elämänsä 12	hänen 12	ihmiskunnan 12
+hetken	ja 73
+ensimmäistä	kertaa 212
+sanoa	ei 128
+teille	tänä 128
+tänä	aamuna 204
+minun	oli 64	on 51	olisi 32	pitäisi 26	ja 19	ei 13
+siksi	tämän 42	tyhjää 21	tätä 21	sitä 11	ehdotusta 11	komission 11	sen 11	useimpien 11
+toisensa	jälkeen 255
+ovesta	sisään 102	ulos 102
+sisään	ja 85
+jokin	muu 73	uusi 73
+sinne	tänne 32
+aurinko	oli 102
+auta	kuin 128
+ylös	ja 102
+jäi	taakse 73
+yliopiston	edellytys 51
+minä	nyt 21	mikään 14	ja 14	rakastan 14	sanoin 14
+ovi	avautui 73
+kyllä	jo 73
+näytti	olevan 68
+hänellä	oli 128	ei 64	on 32
+näky	oli 128
+tiesi	välittömästi 85
+ihmisen	kuuhun 46	hyvä 46
+ennen	kuin 121	nähnyt 24
+miehet	ja 73
+tekee	päätöksiä 102
+ruoka	on 191
+ettei	hän 61	sitä 20	koskaan 20	se 20
+näin	ollen 128	kuinka 12	ikkunasta 8
+meren	toisella 128
+eikä	hän 38	kukaan 15	se 15	sitä 15
+asian	puolesta 51
+jota	en 39	ei 39
+täällä	on 99
+kai	voisi 85
+kotiin	ja 85
+kukaan	muu 85	ei 51
+kuulu	mitään 102
+näkynyt	missään 128
+näy	pihalla 102
+lähellä	oli 102
+tehtävä	on 73
+halua	äänestää 102
+hiljaa	ja 153
+suomen	hallitus 28
+heillä	on 57
+voisi	olla 23
+pitkän	aikaa 102
+planeetalla	on 85
+minua	kohti 22	kädestä 22
+häntä	en 19	ja 19
+eikö	se 40	hän 27	saa 27
+niillä	oli 96
+saara	ei 64	on 64
+tarvitsisi	enää 102
+pian	ovi 24
+tiennyt	mitä 128
+alas	ja 73	taivaalta 73
+olisin	voinut 96
+mies	oli 67	on 54	ei 27
+pikku	Luukas 73
+miltä	tuntuu 153	hänestä 102
+saaneet	selville 73
+tehnyt	mitään 128
+ensimmäisen	kerran 102
+euroopan	unionin 64
+vihdoin	oli 34
+katsoi	minua 120
+ymmärsi	tämän 85
+olikin	jo 128
+helsingin	yliopisto 146	yliopiston 109
+kaiken	kaikkiaan 42
+vaikka	kaikki 32	en 32	on 32	se 32
+itse	asiassa 46
+joiden	takana 102
+kaikkien	on 70
+saattoi	hyvinkin 85
+vasta	seuraavana 73
+sellainen	on 70
+suuntaan	ja 128
+päässä	oli 73
+tuntuu	olla 128
+muu	ei 85
+hurja	haukkuu 102
+planeetta	oli 102
+kaupunki	oli 170
+kotia	kohti 128
+luolan	suulle 102
+muun	muassa 142
+puoli	tuntia 64
+kaupungin	muureja 51
+oven	takana 32
+vastaan	ja 64	edellä 11	nimenomaan 11	useista 11	aivan 11	näistä 11
+niiden	puolesta 96
+ulos	ja 70	ikkunasta 46
+vuotta	vanha 128
+sille	ei 128
+saapui	kuin 102
+varten	laaditun 102
+yhdessä	he 73
+olihan	se 57
+toivon	todella 128
+täytyi	olla 153
+ilman	muuta 102
+sattui	olemaan 102
+miksei	hän 102
+juosta	pakoon 102
+olisiko	sittenkin 64
+alusta	kohti 128
+miesten	kanssa 128
+päin	ja 128
+suositusten	puolesta 170
+kaisa	oli 128
+kävi	läpi 57
+läpi	kuin 64
+raivon	kanssa 170
+taivasta	kohti 128
+ikkunasta	ulos 170
+kello	on 128
+samaan	aikaan 219
+avasi	oven 128
+yön	aikana 153
+missä	se 76	on 51
+tulla	rikkomaan 102
+kuka	hän 51
+osui	luolan 102
+toisin	kuin 128
+vai	oliko 40	ei 27	onko 27
+tie	oli 102
+tapauksessa	tämän 73
+mökin	pihalla 204
+pihalla	on 128
+onko	se 42
+onneksi	on 85
+sota	oli 128
+vuoksi	tätä 52	tämän 45	tyhjää 22
+suomalaisten	lasten 191
+suosituksen	puolesta 204
+suositusta	vastaan 128
+tekstin	puolesta 198
+asiakirjaa	vastaan 191
+ehdotuksen	puolesta 174	mukaisesti 23
+edellä	mainituista 142
+ehdotusta	vastaan 215	ja 27
+näistä	syistä 187	kahdesta 34
+päätöslauselman	puolesta 221
+hyväksymisen	puolesta 255
+puolesta	ja 54	tänään 15	tämän 12	vain 12	kokonaisuutena 8	kolmesta 8	tietyin 8	kahdesta 8
+ollen	tyhjää 46	tämän 35	ehdotuksen 23
+lopullisessa	äänestyksessä 255
+tyhjää	tästä 51	lopullisessa 34	muiden 34	näistä 34	tämän 34
+syistä	ja 73
+esityksen	puolesta 255
+tekstiä	vastaan 255
+kohtaa	vastaan 255
+äänestyksessä	tyhjää 170
+koskevan	päätöslauselman 64
+asetuksen	puolesta 191
+asiakirjan	puolesta 204
+direktiivin	puolesta 162	hyväksymisen 46
+mainituista	syistä 255
+luonnollisesti	sen 109
+äänestäjät	ovat 102	eivät 76

@@ -1,0 +1,38 @@
+#!/bin/sh
+# The start line of the home screen asks this before every start ("sharan on" writes that line): may Sharan's home screen start
+# now? Ends with 0 for yes. Everything else, also a mistake in here or this file missing, starts the original home screen.
+#
+# No, when ours cannot be loaded at all (a system update took a library away), and at the third start within ten minutes: a home
+# screen that ends again and again takes every open app with it each time. Then the original stays until "sharan on" is typed
+# again or an update brings another program. When ours never came as far as its first picture, that also holds after a restart
+# of the phone, which would be black for minutes each time otherwise.
+ours=/usr/bin/sharan
+[ -n "$HOME" ] && [ -n "$XDG_RUNTIME_DIR" ] && [ -x $ours ] || exit 1
+starts=$XDG_RUNTIME_DIR/sharan-home-starts      # when ours was started since the phone is on: seconds of its clock, one a line
+up=$XDG_RUNTIME_DIR/sharan-home.up              # written by ours with its first picture
+now=$XDG_RUNTIME_DIR/sharan-home-failed
+good=$HOME/.config/sharan-home-failed           # holds which program failed
+which=$(ls -ln $ours)
+
+[ ! -e "$now" ] || exit 1
+if [ -e "$good" ]; then
+    [ "$(cat "$good")" != "$which" ] || exit 1
+    rm -f "$good"
+fi
+
+clock=$(cut -d. -f1 /proc/uptime)
+late=0
+for t in $(cat "$starts" 2> /dev/null); do
+    [ $((clock - t)) -ge 600 ] || late=$((late + 1))
+done
+$ours keyboard status > /dev/null 2>&1
+loads=$?
+# this program cannot be loaded, whatever an earlier one did
+[ $loads -lt 126 ] || { echo "$which" > "$good"; exit 1; }
+if [ $late -ge 2 ]; then
+    if [ -e "$up" ]; then : > "$now"; else echo "$which" > "$good"; fi
+    exit 1
+fi
+rm -f "$up"
+echo "$clock" >> "$starts"
+exit 0

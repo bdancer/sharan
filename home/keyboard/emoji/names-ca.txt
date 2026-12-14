@@ -1,0 +1,1907 @@
+# Names from the Unicode CLDR, © Unicode, Inc.: an emoji, its name and other words for it
+😀 cara molt somrient alegre animada animat dents feliç rialla somriure ulls
+😃 cara molt somrient amb els ulls ben oberts boca oberta dents feliç genial sí! somriure obert
+😄 cara amb rialla i els ulls somrients boca oberta feliç riure somriure ull
+😁 cara molt somrient amb els ulls alegres dents feliç gran somriure simpàtic simpàtica ull
+😆 cara somrient amb els ulls tancats fortament boca feliç ha ha! oberta petar-se de riure satisfet somriure
+😅 cara somrient amb una gota de suor emocionada emocionat estrès estressada estressat nerviós nerviosa obert somriure freda
+🤣 cara que es peta de riure divertit ha hilarant llàgrima molt mort partir-se petar-se pixar-se plorar
+😂 cara amb llàgrimes d’alegria alegria divertida divertit feliç molt de riure mort plorant
+🙂 cara que somriu una mica feliç somrient somriure tímid
+🙃 cara de cap per avall ha revés somriure
+🫠 cara que es desfà acalorada acalorat calor desaparèixer desfer-se dissoldre’s fondre’s haha líquid sarcasme vergonya
+😉 cara que pica l’ullet flirteig picar provocar sexy trencacors ullet ullets
+😊 cara somrient amb els ulls alegres content contenta galtes vermelles rubor satisfet satisfeta somriure ull
+😇 cara somrient amb aurèola angelet bíblia conte de fades fantasia halo innocent pacífic pacífica sant santa
+🥰 cara somrient amb 3 cors amor aventura cor enamorada enamorament enamorat estimar moltíssim somriure t’estimo
+😍 cara somrient amb ulls en forma de cor amor amorós amorosa aventura cors als enamorada enamorat romàntic romàntica sentiments somriure t’estimo tendra tendre
+🤩 cara amb estrelles als ulls apa! emocionada emocionat estrella somrient somriure
+😘 cara que llança un petó adorables amor aventura amorosa bon dia bona nit cor et trobo a faltar flirteig muac petonejar-se petons i abraçades t’estimo
+😗 cara que fa un petó amor cita flirteig petonejar-se petons i abraçades t’estimo
+☺️ cara somrient feliç relaxada relaxat somriure
+😚 cara que fa un petó amb els ulls tancats cita flirteig petonejar-se petons rubor t’estimo
+😙 cara que fa un petó amb els ulls alegres amor cita flirteig nit petons somriure t’estimo ull tancats
+🥲 cara somrient amb una llàgrima agraïment alleujament emoció orgull smiley somriure
+😋 cara que assaboreix menjar afamada afamat assaborir d’assaborir un deliciós deliciosa gustós gustosa llengua llépol nyam somrient somriure
+😛 cara que fa llengotes dolç dolça excel·lent festa genial guai llengota llengua fora
+😜 cara que fa llengotes i pica l’ullet diversió divertida divertit estrafolari estrafolària festa llengota llengua ull ullet
+🤪 cara de bogeria boig boja ull gran petit ulls
+😝 cara amb els ulls tancats i la llengua fora que fa llengotes déu meu ecs el sigui fastigós horrible llengota només es viu una vegada sabor ull
+🤑 cara de diners boca llengua pagat ulls
+🤗 cara amb abraçada abraçant mans
+🤭 cara amb la mà sobre boca adonar-se sobtadament ai! riure ximplet secret sorpresa tapant-se tenir el ups xoc
+🫢 cara amb ulls oberts i mà sobre la boca al·lucinar callar els estupefacció incredulitat increïble por sorpresa vergonya
+🫣 cara tapada que espia amb un ull amagar-se espiar fascinació mirada mirar por timidesa vergonya
+🤫 cara que demana silenci callar psit pst
+🤔 cara pensativa barbeta considerar curiós curiosa mentó mmm pensant pensatiu reflexionant reflexionar
+🫡 cara que saluda bona sort exèrcit ordre respecte salutació sí sí, senyor senyora val
+🤐 cara amb cremallera a la boca tancada callada callat mantenir secret silenci
+🤨 cara amb una cella aixecada desaprovació desconfiada desconfiat escèptic escèptica escepticisme incredulitat sorpresa
+😐 cara neutra bé seriosa en blanc gelós gelosa inexpressiu inexpressiva infeliç neutral no és divertit per riure impressiona
+😑 cara inexpressiva bàsic bàsica de pòquer déu meu dolent dolenta gelós gelosa incòmoda incòmode inexpressió inexpressiu infeliç mort morta no oh! què coi
+😶 cara sense boca callada callat en blanc inexpressiu inexpressiva secret paraules silenci silenciós silenciosa
+🫥 cara amb línia de punts amagar-se depressió desaparèixer introversió invisible m’és igual
+😶‍🌫️ cara entre núvols cap als distracció distret
+😏 cara somrient amb superioritat broma cap que somriu celles fatxenda flirteig mirada impúdica murri múrria riure per sota el nas somriure astut de manera afectada
+😒 cara de desaprovació avorrida avorriment avorrit emprenyada emprenyat estrany estranya gelós gelosa infeliç negació amb el cap no és divertit que coi
+🙄 cara amb els ulls en blanc el que sigui
+😬 cara que fa una ganyota amb les dents dentista estrany res somrient
+😮‍💨 cara que exhala alleujament exhalar exhaust xiulet xiuxiueig
+🤥 cara de mentider nas pinotxo
+🫨 cara que tremola caram pànic sorpresa terratrèmol tremolar tremolor vibració vibrar xoc
+🙂‍↔️ cap que tremola horitzontalment negació no tremolar tremolor
+🙂‍↕️ cap que tremola verticalment afirmació sí tremolar tremolor
+😌 cara d’alleujament alleugerida alleugerit alleujada alleujament alleujat calma zen
+😔 cara desanimada abatuda avorrida avorrit decebuda decebut desanimat pensatiu pensativa perduda perdut que malament trist trista
+😪 cara de son cansada cansat dormint dormir plorant trist trista
+🤤 cara que baveja bava bavejant
+😴 cara de dormir badall badallar becaina bona nit cansada cansat son dormint el que sigui hora llit zz zzz
+🫩 cara ullerosa cansament que fa ulleres esgotament son
+😷 cara amb mascareta màscara dentista dermatòleg dermatòloga doctor doctora dr. dra. gèrmens malalt malalta malaltia medecina refredat
+🤒 cara amb termòmetre malalt malalta malaltia
+🤕 cara amb el cap embenat ai bena ferida ferit lesió
+🤢 cara de nàusees mareig marejada marejat nàusea repugnant vomitar
+🤮 cara que vomita fastigós marejada marejat repugnant vòmit vomitar
+🤧 cara que esternuda constipat esternudant esternut febre malalt malalta mocs salut
+🥵 cara de calor vermella cop febre febril fogots insolació suada suat suor
+🥶 cara de fred blau blava caramell caramells congelació dents fredes gel gelada gelat glaçada glaçat
+🥴 cara de mareig beguda begut boca ondulada embriac embriaga intoxicada intoxicat marejada marejat ulls desiguals
+😵 cara marejada cansada cansat malalt malalta marejat mort morta
+😵‍💫 cara amb ulls d’espiral confós confosa déu meu espiral hipnosi mareig marejada marejat ostres problema vaja
+🤯 cap que explota estupefacta estupefacte explotar impossible impressionada impressionat sorprès sorpresa
+🤠 cara amb barret de vaquer cowboy vaquera
+🥳 cara festiva aniversari barret celebració celebrar emocionada emocionat espanta-sogres festa hurra per molts anys
+🥸 cara disfressada bigoti celles disfressa incògnit mostatxo nas persona ulleres
+😎 cara somrient amb ulleres de sol estil fatxenda genial impressionant platja relaxada relaxat sí somriure victòria
+🤓 cara de setciències aplicada aplicat estudiar estudiós estudiosa intel·ligent rata biblioteca ulleres
+🧐 cara amb monocle classe estirada estirat ric rica
+😕 cara de confusió arrufada confós confosa ho sento m’és igual ni idea no sé trist trista um
+🫤 cara amb la boca en diagonal d’escepticisme d’inseguretat de decepció confós confusió decebut dubte dubtós escèptic frustració frustrat insegur m’és igual meh
+😟 cara de preocupació estrès nerviós nerviosa nervis preocupada preocupat sorprès sorpresa
+🙁 cara una mica arrufada emmurriada emmurriat empipada empipat trist trista
+☹️ cara arrufada emmurriada emmurriat empipada empipat enfadada enfadat trist trista
+😮 cara amb la boca oberta apa! bocabadada bocabadat estupefacta estupefacte increïble no et crec sorprès sorpresa
+😯 cara de sorpresa atònit atònita déu meu èpic oh! sorprès
+😲 cara estupefacta déu meu! escandalitzada escandalitzat estupefacte i ara! que coi! totalment
+😳 cara enrojolada apa! avergonyida avergonyit culpa galtes vermelles impressionada impressionat incòmoda incòmode incredulitat vergonya
+🥺 cara de súplica compassió per què no pietat si us plau sispli suplicar trist trista ulls cadell grans
+🥹 cara que s’aguanta les llàgrimes admiració agraït avergonyit dolor emoció enuig gratitud d’alegria oh orgull resistir sentiments si us plau
+😦 cara emmurriada amb la boca oberta agafar per sorpresa apa! arrufada esgarrifada esgarrifat espantada espantat què
+😧 cara d’angoixa angoixa angoixada angoixat espantada espantat estressada estressat infeliç sorpresa
+😨 cara de por atemorida atemorit espantada espantat preocupada preocupat
+😰 cara amb la boca oberta i suor freda espantada espantat nerviós nerviosa nervis
+😥 cara de decepció, però alleujada alleujament decepció complicada complicat decebuda decebut preocupada preocupat suor uf
+😢 cara que plora infeliç llàgrimes plorant plorar sentiments terrible trist trista trobar a faltar
+😭 cara que plora desconsoladament bramar infeliç llàgrima llàgrimes de desconsol plorant plorar sanglot
+😱 cara que crida de por crit espantada espantat munch pànic sorprès sorpresa temorós temorosa terror
+😖 cara de frustració confós confosa encongir-se frustrada frustrat furiós furiosa molest molesta sentiments torbada torbat trist trista
+😣 cara de perseverança centrar-se concentració concentrar-se mal cap perseverar
+😞 cara de decepció abatuda abatut culpa decebuda decebut fracàs infeliç perdedor perdedora terrible trist trista
+😓 cara amb suor freda espantada espantat mal de cap nerviós nerviosa sentiments trist trista uf
+😩 cara d’esgotament afamada afamat cansada cansat esgotada esgotament esgotat fracàs infeliç no plorant sentiments somnolent somnolenta trist trista
+😫 cara de cansament becaina cansada cansat sentiments trist trista
+🥱 cara que badalla adormida adormit avorriment badall becaina bona nit cansada cansament cansat zzz
+😤 cara que treu fum del nas enfadada enfadat enrabiada enrabiat fúria furiós furiosa infeliç ira sentiments
+😡 cara enutjada vermella enutjat furiós furiosa ira irritant ràbia sentiments vermell
+😠 cara enfadada culpa empipada empipat enfadat frustrada frustrat furiós furiosa infeliç ira
+🤬 cara amb símbols a la boca censurar emprenyada emprenyat furiós furiosa insults maledicció paraulotes renecs
+😈 cara somrient amb banyes conte de fades dimoni fantasia foscor malvat somriure
+👿 cara enfadada amb banyes conte de fades diable dimoni dimoniet entremaliada entremaliat fantasia malvada malvat trapella
+💀 crani calavera cara conte estic mort morta ha monstre només es viu una vegada
+☠️ crani amb ossos calavera cara monstre mort os
+💩 caca amb ulls cara còmic fa pudor fer merda monstre pudent pudenta
+🤡 cara de pallasso pallassa
+👹 ogre japonès cara conte de fades criatura dimoni esgarrifós fantasia màscara monstre
+👺 follet japonès cara conte de fades criatura enfadat fantasia malvat màscara monstre
+👻 fantasma agitada agitat aparició buu cara de conte fades criatura esgarrifós fantasia halloween monstre ximple
+👽 alienígena cara conte de fades criatura espai extraterrestre fantasia monstre ovni
+👾 monstre alienígena àlien conte de fades extraterrestre fantasia invasors l’espai joc jocs jugador ovni pixelat
+🤖 robot cara de monstre
+😺 gat somrient amb la boca oberta animal cara somriure
+😸 gat somrient amb els ulls alegres animal cara somriure obert
+😹 gat amb llàgrimes d’alegria alegria animal cara fart de riure
+😻 gat somrient amb cors als ulls amor cara cor somriure
+😼 gat amb somriure irònic animal cara ironia irònica
+😽 gat que fa un petó animal cara amb els ulls tancats ull
+🙀 gat sorprès animal cara de espantat oh por sorpresa
+😿 gat que plora animal cara de llàgrima llàgrimes plorar trist trista
+😾 gat enutjat animal cara de enuig enfadat
+🙈 mona que no mira animal avergonyida cara déu meu espantada gest malvada oblit prohibida secret ulls tapats
+🙉 mona que no escolta animal escoltar gest massa informació orelles tapades prohibit pst secret
+🙊 mona que no parla animal boca tapada gest parlar prohibit secret sigil silenci ui!
+💌 carta d’amor amor aventura amorosa correu sant valentí
+💘 cor amb fletxa adorables amor aventura cita cupido emoció sant valentí t’estimo
+💝 cor amb un llaç abraçades i petons aniversari emoció sant valentí t’estimo
+💖 cor espurnejant bona nit emocionada emocionat espurna espurneig petons i abraçades t’estimo
+💗 cor que creix abraçades i petons batec creixent emoció emocionada emocionat muac t’estimo
+💓 cor que batega amor batec bategant càrdio rosa emoció t’estimo vibrant
+💞 cors que giren adorable aniversari cor emoció gir girant
+💕 dos cors amor aniversari cita cor emoció petons t’estimo
+💟 cor decoratiu blanc sobre fons morat
+❣️ exclamació en forma de cor gruixuda puntuació signe
+💔 cor trencat desolada desolat emoció solitari solitària trencar trist trista
+❤️‍🔥 cor en flames amor sagrat foc luxúria
+❤️‍🩹 cor embenat millor millora recuperació salut
+❤️ cor vermell amor emoció
+🩷 cor rosa adorable agradar amor bonic especial
+🧡 cor taronja
+💛 cor groc amor cardíac cardíaca emoció t’estimo
+💚 cor verd amor emoció romàntic romàntica t’estimo
+💙 cor blau amor aventura amorosa emoció t’estimo
+🩵 cor blau cel amor bonic cian turquesa
+💜 cor lila amor el millor emoció la t’estimo
+🤎 cor marró
+🖤 cor negre dolent dolenta malvada malvat
+🩶 cor gris amor bonic plata platejat
+🤍 cor blanc
+💋 marca de petó aventura amorosa cita cor emoció fer un llavis sexy
+💯 100 punts cent cert clarament estic d’acord puntuació perfecta sens dubte sí veritat
+💢 símbol d’enuig còmic enfadada enfadat enuig furiós furiosa malhumorada malhumorat d’ira
+💥 col·lisió bomba bum col·lidir còmic esclat explotar
+💫 mareig brillant còmic estel fugaç estrella estrelles marejada marejat
+💦 gotes de suor aigua còmic entrenament entrenar-se esquitxada gota
+💨 sortir corrent còmic córrer he de marxar núvol pet pressa ràpid
+🕳️ forat
+💬 bafarada de parlar còmic conversa diàleg discurs escrivint missatge parla sms text
+👁️‍🗨️ ull dins d’una bafarada testimoni vist
+🗨️ bafarada de parlar cap a l’esquerra diàleg esquerra parla
+🗯️ bafarada d’enuig cap a la dreta empipada empipat enfadada enfadat furiós furiosa parlar
+💭 bafarada de pensar adonar-se còmic decisions dibuix animat idea il·lusió invenció invent pensament pensaments pensant preguntar-se somni somnis
+💤 zzz adormida adormit bona nit cansada cansat còmic dormir son zz
+👋 mà que saluda adeu ei ens veiem fins aviat després he de marxar hola me’n vaig hi ets? saludant saludar salutació
+🤚 revers de la mà alçada
+🖐️ mà oberta alto dits oberts aixecada amb els
+✋ mà aixecada alto cinc xoca-la
+🖖 salutació vulcaniana dit mà mans spock star trek vulcanià
+🫱 mà cap a la dreta agafar encaixada de mans encaixar
+🫲 mà cap a l’esquerra agafar encaixada de mans encaixar esquerra
+🫳 mà amb el palmell cap avall abaixa agafar deixar anar descarta no rebutja recollir
+🫴 mà amb el palmell cap amunt acosta’t aixeca digue’m dona’m no ho sé ofereix vine
+🫷 mà que empeny cap a l’esquerra aturar bloquejar empènyer esperar esquerra prou rebutjar xoca xocar
+🫸 mà que empeny cap a la dreta aturar bloqueja bloquejar empènyer esperar prou rebutjar
+👌 senyal d’aprovació amb la mà acceptació d’acord entesos genial impressionant d’acceptació ok perfecte
+🤌 dits junts gest de la mà interrogació italià paciència què dius relaxació sarcàstic
+🤏 mà que pessiga dits petit quantitat petita una mica
+✌️ senyal de la victòria mà pau v
+🤞 dits creuats creuar dit mà sort
+🫰 mà amb el dit índex i polze creuats <3 amor car cor diners fregar els dits petar
+🤟 gest de t’estimo dits mà tres
+🤘 dits en forma de banyes genial rock signe les
+🤙 mà que representa una trucada trucar
+👈 dit índex que apunta cap a l’esquerra assenyalar esquerra mà
+👉 dit índex que apunta cap a la dreta assenyalar mà
+👆 dit índex que apunta cap amunt assenyalar mà
+🖕 dit del cor mig mitger fer la figa mà
+👇 dit índex que apunta cap avall
+☝️ índex que apunta cap amunt això assenyalar dit mà
+🫵 índex que assenyala l’espectador apuntar assenyalar dit mà tocar tu
+👍 polze cap amunt +1 bé brutal d’acord entesos fantàstic genial guai m’agrada mà sí
+👎 polze cap avall -1 aversió malament no m’agrada
+✊ puny alçat mà tancat solidaritat
+👊 cop de puny a prop artells col·lega copejar correcte d’acord mà totalment
+🤛 puny dret cap a l’esquerra esquerre salutació
+🤜 puny esquerre cap a la dreta dret salutació
+👏 mans que aplaudeixen aplaudiment aplaudint aprovació ben fet bona feina enhorabona entusiasme fantàstic genial picar de visca!
+🙌 mans enlaire celebració gest hurra lloança aixecades
+🫶 mans que formen un cor <3 amor t’estimo
+👐 mans obertes abraçada cos mà de jazz oberta virar bruscament
+🤲 mans juntes amb els palmells cap amunt desig duà en forma còncava pregar pregària
+🤝 encaixada de mans acord salutació tracte
+🙏 mans ajuntades apreciar demanar gest gràcies mà en oració pregar si us plau
+✍️ mà que escriu escriure
+💅 esmalt d’ungles cosmètics cura manicura maquillatge s’ha acabat ungla
+🤳 autofoto càmera foto mòbil selfie
+💪 bíceps tensat aixecament de peses braç còmic cos culturista flexió forçuda forçut fort forta múscul musculada musculat
+🦾 pròtesi de braç accessibilitat mecànic
+🦿 pròtesi de cama accessibilitat mecànica ortopèdica
+🦵 cama doblegada flexionada extremitat genoll peu puntada de
+🦶 peu peus puntada de trepitjada turmell
+👂 orella cos escoltar oïda orelles sentir so
+🦻 orella amb audiòfon accessibilitat problema d’audició
+👃 nas cos nassos olor olors pudor tafaner tafanera
+🧠 cervell coneixement intel·ligent llest saviesa
+🫀 cor anatomia batec cardiologia real òrgan pols vermell
+🫁 pulmons exhalació inhalació òrgan pulmó respiració respirar
+🦷 dent blanc dentista dents perlí perlina
+🦴 os esquelet gos de la sort ossos
+👀 ulls cara cos déu meu mirant mirar ull ullada veure vista
+👁️ ull cos
+👅 llengua cos llepada llepar xarrupada xarrupar
+👄 boca bellesa cos fer un petó llavis pintallavis
+🫦 boca que es mossega el llavi flirteig incomoditat mossegada nervis petó pintallavis por preocupació preocupat sexy
+👶 nadó bebè bebès embarassada jove nounat
+🧒 criatura gènere neutre infant jove nen
+👦 noi jove nen
+👧 noia filla jove nena trenes ulls brillants
+🧑 persona adult gènere neutre
+👱 persona: cabells rossos curts cara home persona amb i els rossa ros
+👨 home amic masculí noi xicot
+🧔 persona: barba barbut bigoti bigotut persona amb
+🧔‍♂️ home: barba home
+🧔‍♀️ dona: barba dona
+👨‍🦰 home: cabells vermells amic home masculí noi xicot
+👨‍🦱 home: cabells arrissats amic home masculí noi xicot
+👨‍🦳 home: cabells blancs amic home masculí noi xicot
+👨‍🦲 home: calvície amic home masculí noi xicot
+👩 dona adulta castanya femení senyora tall de cabells
+👩‍🦰 dona: cabells vermells adulta castanya dona femení senyora tall de
+🧑‍🦰 persona: cabells vermells adult gènere neutre persona
+👩‍🦱 dona: cabells arrissats adulta castanya dona femení senyora tall de
+🧑‍🦱 persona: cabells arrissats adult gènere neutre persona
+👩‍🦳 dona: cabells blancs adulta castanya dona femení senyora tall de
+🧑‍🦳 persona: cabells blancs adult gènere neutre persona
+👩‍🦲 dona: calvície adulta castanya dona femení senyora tall de cabells
+🧑‍🦲 persona: calvície adult gènere neutre persona
+👱‍♀️ dona: cabell ros dona rossa
+👱‍♂️ home: cabell ros home
+🧓 persona gran adult gènere neutre anciana
+👴 home gran ancià avi calb iaio perdent cabell savi vell
+👵 dona gran anciana àvia cabell gris iaia monyo sàvia vella
+🙍 persona emmurriada afectada cara trista disgustada dona emmurriament gest molesta arrufada
+🙍‍♂️ home emmurriat arrufar arrufat celles disgustat gest masculí
+🙍‍♀️ dona emmurriada arrufar celles femení gest
+🙎 persona enutjada arrufar les celles cara d’enfadada dona empipada enfadada enuig ganyota gest morros
+🙎‍♂️ home enutjat enuig gest fent morros masculí
+🙎‍♀️ dona enutjada enuig femení gest
+🙅 gest de negació barrar el pas braços dona fent mà no persona prohibit
+🙅‍♂️ home amb gest de negació mà no prohibit
+🙅‍♀️ dona amb gest de negació mà prohibit
+🙆 gest d’aprovació aprovació braços amunt cara d’acord exercici mans al cap persona amb els les fent el
+🙆‍♂️ home amb gest d’aprovació acord d’acord déu meu exercici mà mans al cap ok
+🙆‍♀️ dona amb gest d’aprovació acord mà ok
+💁 persona amb mà inclinada cap amunt ajuda és igual flexió informació moviment dels cabells la sarcasme sarcàstica xafarderia
+💁‍♂️ home amb mà inclinada cap amunt ajuda inclinant informació moviment del cabell sarcasme sarcàstic xafarderia
+💁‍♀️ dona amb mà inclinada cap amunt ajuda informació
+🙋 persona amb la mà aixecada dona que aixeca gest ho sé jo noia contenta pregunta somriure
+🙋‍♂️ home amb la mà aixecada gest ho sé jo mans masculí persona pregunta
+🙋‍♀️ dona amb la mà aixecada femení gest
+🧏 persona sorda accessibilitat oïda sentir sord
+🧏‍♂️ home sord
+🧏‍♀️ dona sorda
+🙇 persona capcota capbaix capcot demanar perdó disculpa gest inclinació meditació meditar capbaixa fent una reverència inclinant-se
+🙇‍♂️ home capcot disculpa gest reverència
+🙇‍♀️ dona capcota disculpa gest meditació meditar perdó reverència
+🤦 persona amb la mà a cara exasperació frustració incredulitat vergonya
+🤦‍♂️ home amb la mà a cara exasperació incredulitat persona
+🤦‍♀️ dona amb la mà a cara exasperació incredulitat perplexitat persona
+🤷 persona que arronsa les espatlles arronsar desconeixement dubte ignorància indiferència ni idea no ho sé arronsant dubtant dubta
+🤷‍♂️ home que arronsa les espatlles dubte encongir-se d’espatlles ignorància indiferència ni idea no ho sé noi persona potser
+🤷‍♀️ dona que arronsa les espatlles cara dubte encongir ignorància indiferència ni idea no ho sé noia persona potser
+🧑‍⚕️ professional de la salut doctor infermer terapeuta
+👨‍⚕️ home professional de la salut assistència sanitària doctor infermer metge terapeuta
+👩‍⚕️ dona professional de la salut assistència sanitària doctora infermera metgessa terapeuta
+🧑‍🎓 estudiant graduat
+👨‍🎓 noi estudiant graduació graduat home masculí
+👩‍🎓 noia estudiant dona femení graduació graduada
+🧑‍🏫 professor instructor mestre
+👨‍🏫 home professor instructor masculí mestre
+👩‍🏫 professora dona femení instructora mestra
+🧑‍⚖️ jutge balança
+👨‍⚖️ home jutge balança justícia masculí
+👩‍⚖️ jutgessa balança dona femení justícia
+🧑‍🌾 agricultor granger jardiner llaurador pagès ramader rural
+👨‍🌾 home pagès agricultor granger jardiner llaurador masculí ramader rural
+👩‍🌾 agricultora dona femení grangera jardinera llauradora pagesa ramadera rural
+🧑‍🍳 cuiner xef
+👨‍🍳 home cuiner masculí xef
+👩‍🍳 cuinera dona femení xef
+🧑‍🔧 mecànic electricista lampista
+👨‍🔧 home mecànic comerciant electricista lampista masculí operari
+👩‍🔧 mecànica comerciant dona electricista femení lampista operària
+🧑‍🏭 operari fàbrica industrial treballador
+👨‍🏭 home operari fàbrica industrial muntatge treballador
+👩‍🏭 operària dona fàbrica industrial muntatge treballadora
+🧑‍💼 treballador d’oficina arquitecte negoci oficina
+👨‍💼 home treballador d’oficina arquitecte director gerent negoci oficina oficinista
+👩‍💼 treballadora d’oficina arquitecta directora dona gerent negoci oficina oficinista
+🧑‍🔬 científic biòleg enginyer físic químic
+👨‍🔬 home científic biòleg enginyer físic matemàtic químic
+👩‍🔬 científica biòloga enginyera física matemàtica química
+🧑‍💻 tecnòleg desenvolupador inventor programador
+👨‍💻 home tecnòleg codificador desenvolupador inventor ordinador programador programari
+👩‍💻 tecnòloga codificadora desenvolupadora dona inventora ordinador programadora programari
+🧑‍🎤 cantant actor estrella presentador
+👨‍🎤 cantant home actor artista estrella del rock presentador
+👩‍🎤 cantant dona actriu artista estrella del rock presentadora
+🧑‍🎨 artista paleta
+👨‍🎨 artista home masculí paleta pintor
+👩‍🎨 artista dona femení paleta pintora
+🧑‍✈️ pilot avió
+👨‍✈️ home pilot avió masculí
+👩‍✈️ dona pilot avió femení
+🧑‍🚀 astronauta coet
+👨‍🚀 home astronauta coet espai
+👩‍🚀 dona astronauta coet espai
+🧑‍🚒 bomber bombera camió de bombers
+👨‍🚒 home bomber camió de bombers masculí
+👩‍🚒 bombera camió de bombers dona femení
+👮 agent de policia detenir gorra home persona poli seguretat
+👮‍♂️ agent de policia home masculí
+👮‍♀️ agent de policia dona arrest detenir femení gorra persona poli
+🕵️ detectiu espia home investigador
+🕵️‍♂️ detectiu home espia investigador
+🕵️‍♀️ detectiu dona espia investigadora
+💂 guarda barret londres palau de buckingham
+💂‍♂️ home guarda masculí
+💂‍♀️ dona guarda casc femení londres palau de buckingham
+🥷 ninja assassí guerrer lluitador ocult persona sigil·lós
+👷 treballador de la construcció casc protecció seguretat feina home obra paleta persona
+👷‍♂️ home paleta construcció masculí treballador
+👷‍♀️ dona paleta casc de protecció seguretat construcció feina femení obra treballadora la
+🫅 persona amb corona monarca noble noblesa rei reial reialesa reina
+🤴 príncep reial reialesa
+👸 princesa conte de fades corona fantasia reial reialesa reina
+👳 persona amb turbant home
+👳‍♂️ home amb turbant masculí
+👳‍♀️ dona amb turbant femení
+👲 home amb barret xinès gorra guapimao
+🧕 dona amb el cap cobert mocador de hijab mantellina
+🤵 persona amb esmòquing elegant formal home nuvi
+🤵‍♂️ home amb esmòquing
+🤵‍♀️ dona amb esmòquing
+👰 persona amb vel casament núvia
+👰‍♂️ home amb vel
+👰‍♀️ dona amb vel
+🤰 dona embarassada embaràs prenyada
+🫃 home embarassat embaràs menjar massa panxa prenyat
+🫄 persona embarassada embaràs embarassat menjar massa panxa prenyada prenyat
+🤱 dona que alleta alletar lactància lactant nadó pit
+👩‍🍼 dona que alleta un bebè alimentar alletar amor biberó mama mare
+👨‍🍼 home que alleta un bebè alimentar alletar amor biberó pare
+🧑‍🍼 persona que alleta un bebè alimentar alletar biberó dona home
+👼 angelet ales àngel bebè conte de fades església fantasia
+🎅 pare noel celebració conte de fades fantasia nadal santa claus
+🤶 mare noel àvia còfia nadal senyora
+🧑‍🎄 noel festes nadal persona santa claus
+🦸 superheroi bé bo heroi heroïna persona amb superpoders superheroïna superman superpoder
+🦸‍♂️ home superheroi bo heroi superpoder
+🦸‍♀️ dona superheroïna bo heroïna superpoder
+🦹 superdolent criminal dolent malvat persona dolenta malvada superpoder superpoders
+🦹‍♂️ home superdolent criminal dolent malvat superpoder
+🦹‍♀️ dona superdolenta criminal dolenta malvada superpoder
+🧙 mag barret de punta bruixa bruixot conjur encantament fantasia fetiller fetillera personatge fantàstic sortilegi
+🧙‍♂️ home mag bruixot fetiller
+🧙‍♀️ dona maga bruixa fetillera
+🧚 fada ales conte de fades fantasia follet mitologia oberó personatge fantàstic puck titània
+🧚‍♂️ home fada oberó puck
+🧚‍♀️ dona fada titània
+🧛 vampir dents disfressa dràcula esgarrifós fantasia halloween mort vivent morta personatge fantàstic sang supernatural ullals xuclar la
+🧛‍♂️ home vampir dràcula mort vivent
+🧛‍♀️ dona vampir morta vivent vampiressa
+🧜 persona sirena cant de conte fades criatura del mar fantasia folklore mitologia personatge fantàstic trident tritó
+🧜‍♂️ home sirena conte de fades criatura del mar fantasia folklore mitologia neptú personatge fantàstic posidó trident tritó
+🧜‍♀️ sirena cant de conte fades criatura del mar fantasia folklore mitologia personatge fantàstic trident
+🧝 elf el senyor dels anells encantament fantasia folklore màgic mitologia orelles de punta personatge fantàstic
+🧝‍♂️ home elf màgic màgica
+🧝‍♀️ dona elfa màgic màgica
+🧞 geni desitjos fantasia fregar la llàntia blau de personatge fantàstic
+🧞‍♂️ home geni
+🧞‍♀️ dona geni
+🧟 zombi esgarrifós halloween horror mort vivent por terror terrorífic walking dead
+🧟‍♂️ home zombi mort vivent
+🧟‍♀️ dona zombi morta vivent
+🧌 trol conte fades fantasia monstre
+💆 persona que rep un massatge al cap bellesa calmar cara mal de facial relax relaxació relaxant saló spa tensió
+💆‍♂️ home que rep un massatge al cap calmar cara mal de masculí facial a relax relaxant saló tensió
+💆‍♀️ dona que rep un massatge al cap cara femení facial a una relax relaxant
+💇 persona que es talla els cabells bellesa cara perruqueria a la tallada de tallar tallat
+💇‍♂️ home que es talla els cabells barber bellesa masculí perruqueria saló tall de cabell tallada tallat
+💇‍♀️ dona que es talla els cabells femení tallada de
+🚶 persona que camina caminada caminar home noi passeig passejada passejar xino-xano caminant vianant
+🚶‍♂️ home que camina caminada caminant masculí passejada
+🚶‍♀️ dona que camina caminada caminar deambular caminant femení gambada passejada passejar xino-xano vianant
+🚶‍➡️ persona que camina: mira a la dreta caminada caminar home camina noi passeig passejada passejar xino-xano caminant vianant
+🚶‍♀️‍➡️ dona que camina: mira a la dreta caminada caminar deambular caminant camina femení gambada passejada passejar xino-xano vianant
+🚶‍♂️‍➡️ home que camina: mira a la dreta caminada caminant camina masculí passejada
+🧍 persona dreta dempeus dret
+🧍‍♂️ home dret dempeus
+🧍‍♀️ dona dreta dempeus
+🧎 persona agenollada agenollat de genolls genoll
+🧎‍♂️ home agenollat de genolls
+🧎‍♀️ dona agenollada de genolls
+🧎‍➡️ persona agenollada: que mira a la dreta agenollada agenollat de genolls genoll
+🧎‍♀️‍➡️ dona agenollada: que mira a la dreta agenollada de genolls
+🧎‍♂️‍➡️ home agenollat: que mira a la dreta agenollat de genolls
+🧑‍🦯 persona amb un bastó per a invidents accessibilitat invident
+🧑‍🦯‍➡️ persona amb un bastó per a invidents: que mira la dreta accessibilitat invident invidents
+👨‍🦯 home amb un bastó per a invidents accessibilitat cec cecs invident
+👨‍🦯‍➡️ home amb un bastó per a invidents: que mira la dreta accessibilitat cec cecs invidents invident
+👩‍🦯 dona amb un bastó per a invidents accessibilitat cega invident
+👩‍🦯‍➡️ dona amb un bastó per a invidents: que mira la dreta accessibilitat cega invidents invident
+🧑‍🦼 persona amb una cadira de rodes elèctrica accessibilitat motor
+🧑‍🦼‍➡️ persona amb una cadira de rodes elèctrica: que mira a la dreta accessibilitat motor elèctrica
+👨‍🦼 home amb una cadira de rodes elèctrica accessibilitat motor motoritzada
+👨‍🦼‍➡️ home amb una cadira de rodes elèctrica: que mira a la dreta accessibilitat motor elèctrica motoritzada
+👩‍🦼 dona amb una cadira de rodes elèctrica accessibilitat motor motoritzada
+👩‍🦼‍➡️ dona amb una cadira de rodes elèctrica: que mira a la dreta accessibilitat motor elèctrica motoritzada
+🧑‍🦽 persona amb una cadira de rodes manual accessibilitat
+🧑‍🦽‍➡️ persona amb una cadira de rodes manual: que mira a la dreta accessibilitat manual
+👨‍🦽 home amb una cadira de rodes manual accessibilitat
+👨‍🦽‍➡️ home amb una cadira de rodes manual: que mira a la dreta accessibilitat manual
+👩‍🦽 dona amb una cadira de rodes manual accessibilitat
+👩‍🦽‍➡️ dona amb una cadira de rodes manual: que mira a la dreta accessibilitat manual
+🏃 persona que corre corredor corredora corrent cursa esport marató pressa ràpid ràpida velocitat
+🏃‍♂️ home que corre córrer cursa marató
+🏃‍♀️ dona que corre afanyar-se corredora corrent córrer cursa de pressa marató ràpid velocitat
+🏃‍➡️ persona que corre: mira a la dreta corredor corredora corrent cursa esport marató corre pressa ràpid ràpida velocitat
+🏃‍♀️‍➡️ dona que corre: mira a la dreta afanyar-se corredora corrent córrer cursa de pressa corre marató ràpid velocitat
+🏃‍♂️‍➡️ home que corre: mira a la dreta córrer cursa corre marató
+💃 dona que balla ballant ballarina dansa elegant festiva flamenc flamenca ritme salsa talent tango
+🕺 home que balla ball ballant ballem dansa disco elegant flamenc música ritme salsa talent tango
+🕴️ home de negocis que levita amb vestit levitar
+👯 persones que ballen disfressades amigues ballarines bessones conillet conilletes dansaires dobles dones idèntiques dues noies festa germanes orelles de conill orelletes parella
+👯‍♂️ homes que ballen disfressats ballarí ballarins amb orelles de conill conillet dos idèntics festa millor amic
+👯‍♀️ dones que ballen disfressades ballarina ballarines amb orelles de conill conilleta festa
+🧖 persona a la sauna bany de vapor en un una relaxació spa
+🧖‍♂️ home a la sauna vapor
+🧖‍♀️ dona a la sauna vapor
+🧗 persona que escala escalada escalador escaladora escalar esport muntanya escalant
+🧗‍♂️ escalador escalada home
+🧗‍♀️ escaladora dona escalada
+🤺 persona que fa esgrima esgrimidor esgrimidora espasa floret sabre tirador tiradora
+🏇 curses de cavalls cavall cursa equitació genet joquei triple corona
+⛷️ esquiador esquiadora esquiar neu
+🏂 surfista de neu esport esquí esquiar surf
+🏌️ golfista birdie bola esport golf green home que juga al pal persona pilota putt
+🏌️‍♂️ home que juga a golf golfista masculí
+🏌️‍♀️ dona que juga a golf femení golfista pilota
+🏄 persona que fa surf esport mar onada fent platja surfista taula
+🏄‍♂️ home que fa surf masculí taula
+🏄‍♀️ dona que fa surf femení oceà ones persona fent platja surfera taula
+🚣 persona que rema en una barca aigua de rems bot canoa esport llac navegar remant pesca remar riu
+🚣‍♂️ home que rema en una barca masculí rem
+🚣‍♀️ dona que rema en una barca femení llac navegar pesca rem remant remar riu
+🏊 persona que neda crol esport natació nedador nedar nedant triatló
+🏊‍♂️ home que neda masculí nedador nedar
+🏊‍♀️ dona que neda femení nedadora nedar
+⛹️ persona amb una pilota bàsquet basquetbol esport esportista home fent botar jugador de tir lliure
+⛹️‍♂️ home amb una pilota masculí
+⛹️‍♀️ dona amb una pilota femení
+🏋️ persona que aixeca pesos aixecador culturista entrenament esport exercici halter halterofília home practica pes
+🏋️‍♂️ home que aixeca pesos aixecador masculí pes
+🏋️‍♀️ dona que aixeca pesos aixecadora femení pes
+🚴 ciclista bici bicicleta ciclisme esport persona amb en pedalejant
+🚴‍♂️ ciclista home bicicleta ciclisme masculí
+🚴‍♀️ ciclista dona anar amb bicicleta ciclisme femení
+🚵 ciclista de muntanya anar amb bicicleta ciclisme esport pedalejar persona
+🚵‍♂️ ciclista de muntanya home bicicleta
+🚵‍♀️ ciclista de muntanya dona anar amb bicicleta bici esport
+🤸 persona que fa la roda esport exercici gimnasta gimnàstica fent
+🤸‍♂️ home que fa la roda emoció esport felicitat fer gimnàstica actiu emocionat noi persona salt tombarella
+🤸‍♀️ dona que fa la roda activa emocionada emoció esport felicitat fer gimnàstica noia persona salt tombarella
+🤼 persones que lluiten combat enfrontament esport lluita grecoromana lliure lluitadores lluitadors lluitar lluitant quadrilàter
+🤼‍♂️ jugadors de lluita combat enfrontament esport homes lluitant que lluiten grecoromana lliure lluitadors lluitar masculí persones quadrilàter
+🤼‍♀️ jugadores de lluita combat dona dones lluitant que lluiten enfrontament esport femení grecoromana lliure lluitadores lluitar persona persones quadrilàter
+🤽 persona que juga a waterpolo aigua esport aquàtic esportista jugant waterpolista
+🤽‍♂️ jugador de waterpolo esport aquàtic esportista home jugant a que juga masculí persona waterpolista
+🤽‍♀️ jugadora de waterpolo dona que juga a esport esportista femení noia persona waterpolista
+🤾 persona que juga a handbol esport esportista jugant pilota
+🤾‍♂️ jugador d’handbol esport handbol home masculí
+🤾‍♀️ jugadora d’handbol dona esport femení handbol jugar a llançament de pilota llançar noia persona
+🤹 persona que fa malabars circ home fent joc malabar malabarisme malabarista multitasca
+🤹‍♂️ malabarista home fent malabars masculí multitasca noi persona
+🤹‍♀️ malabarista dona femení fer jocs malabars multitasca
+🧘 persona en la posició de lotus amb les cames creuades ioga iogui meditació pau meditant relax zen
+🧘‍♂️ home en la posició de lotus ioga meditació
+🧘‍♀️ dona en la posició de lotus ioga meditació
+🛀 persona a la banyera bany
+🛌 persona al llit becaina bona nit cansada cansat dormir hotel zz zzz
+🧑‍🤝‍🧑 persones que s’agafen de la mà agafar agafar-se mans agafades parella persona
+👭 dones que s’agafen de la mà agafar-se amigues amistat cita gai germana germanes lesbiana lgbt lgbtq lgbtqia mans agafades millor amiga millors noies parella queer
+👫 home i dona que s’agafen de la mà agafar-se amics amigues cita enamorats flirteig mans agafades parella tothom
+👬 homes que s’agafen de la mà agafar-se amic amics bessons cita els millors enamorats gai gèmini home lgbt lgbtq lgbtqia mans agafades nois parella queer
+💏 petó amor aniversari aventura cita cor parella romàntic
+👩‍❤️‍💋‍👨 petó: dona i home amor aniversari aventura cita cor parella petó romàntic
+👨‍❤️‍💋‍👨 petó: home i amor aniversari aventura cita cor parella petó romàntic
+👩‍❤️‍💋‍👩 petó: dona i amor aniversari aventura cita cor parella petó romàntic
+💑 parella amb un cor amor aniversari aventura amorosa petó romàntic
+👩‍❤️‍👨 parella amb un cor: dona i home amor aniversari aventura amorosa cor petó romàntic
+👨‍❤️‍👨 parella amb un cor: home i amor aniversari aventura amorosa cor petó romàntic
+👩‍❤️‍👩 parella amb un cor: dona i amor aniversari aventura amorosa cor petó romàntic
+👨‍👩‍👦 família: home, dona i noi criatura família fill filla home mare nen nena pare
+👨‍👩‍👧 família: home, dona i noia criatura família fill filla home mare nen nena pare
+👨‍👩‍👧‍👦 família: home, dona, noia i noi criatura dona família fill filla home mare nen nena pare
+👨‍👩‍👦‍👦 família: home, dona, noi i criatura dona família fill filla home mare nen nena pare
+👨‍👩‍👧‍👧 família: home, dona, noia i criatura dona família fill filla home mare nen nena pare
+👨‍👨‍👦 família: home, home i noi criatura família fill filla mare nen nena pare
+👨‍👨‍👧 família: home, home i noia criatura família fill filla mare nen nena pare
+👨‍👨‍👧‍👦 família: home, noia i noi criatura família fill filla home mare nen nena pare
+👨‍👨‍👦‍👦 família: home, noi i criatura família fill filla home mare nen nena pare
+👨‍👨‍👧‍👧 família: home, noia i criatura família fill filla home mare nen nena pare
+👩‍👩‍👦 família: dona, dona i noi criatura família fill filla mare nen nena pare
+👩‍👩‍👧 família: dona, dona i noia criatura família fill filla mare nen nena pare
+👩‍👩‍👧‍👦 família: dona, noia i noi criatura dona família fill filla mare nen nena pare
+👩‍👩‍👦‍👦 família: dona, noi i criatura dona família fill filla mare nen nena pare
+👩‍👩‍👧‍👧 família: dona, noia i criatura dona família fill filla mare nen nena pare
+👨‍👦 família: home i noi criatura família fill filla mare nen nena pare
+👨‍👦‍👦 família: home, noi i criatura família fill filla home mare nen nena pare
+👨‍👧 família: home i noia criatura família fill filla mare nen nena pare
+👨‍👧‍👦 família: home, noia i noi criatura família fill filla home mare nen nena pare
+👨‍👧‍👧 família: home, noia i criatura família fill filla home mare nen nena pare
+👩‍👦 família: dona i noi criatura família fill filla mare nen nena pare
+👩‍👦‍👦 família: dona, noi i criatura dona família fill filla mare nen nena pare
+👩‍👧 família: dona i noia criatura família fill filla mare nen nena pare
+👩‍👧‍👦 família: dona, noia i noi criatura dona família fill filla mare nen nena pare
+👩‍👧‍👧 família: dona, noia i criatura dona família fill filla mare nen nena pare
+🗣️ persona que parla cap parlant parlar silueta
+👤 silueta d’un bust misteriós misteriosa ombra
+👥 silueta de bustos amic amics persones siluetes tothom
+🫂 persones que s’abracen abraçada adeu amistat amor gràcies hola
+👪 família criatura fill filla mare nen nena pare
+🧑‍🧑‍🧒 família: adult, infant adult família
+🧑‍🧑‍🧒‍🧒 família: adult, infant, infant adult família infants
+🧑‍🧒 família: adult, infant adult família
+🧑‍🧒‍🧒 família: adult, infant, infant adult família
+👣 petjades caminar cos descalç descalça empremta petja roba vestit
+🫆 empremta dactilar digital forense identitat seguretat
+🐵 cara de mona animal curiosa
+🐒 mico animal mona
+🦍 goril·la animal simi
+🦧 orangutan animal mico mona simi
+🐶 cara de gos animal cadell cadells mascota
+🐕 gos animal animals gossos mascota
+🦮 gos pigall accessibilitat cec cega guia invident
+🐕‍🦺 gos de servei accessibilitat assistència
+🐩 caniche gos peluda pelut púdel
+🐺 llop animal cara de
+🦊 guineu animal cara
+🦝 os rentador animal astut curiós
+🐱 cara de gat animal gatet mascota
+🐈 gat animal animals gatet gats mascota
+🐈‍⬛ gat negre animal felí mala sort marrameu
+🦁 cara de lleó alfa animal bram fort leo rugit safari zodíac
+🐯 cara de tigre animal depredador gran felí
+🐅 tigre animal animals depredador gran felí zoo
+🐆 lleopard animal depredador gran felí pantera zoo
+🐴 cara de cavall animal cavalls domatge equí equina granja
+🫎 ant animal banyes mamífer uapití
+🫏 ase animal mamífer mula ruc somer tossut
+🐎 cavall animal cursa de cavalls curses derbi eqüestre equitació granja hípica triple corona
+🦄 unicorn cara d’unicorn
+🦓 zebra ratlla
+🦌 cérvol animal
+🦬 bisó animal europeu búfal ramat
+🐮 cara de vaca animal granja llet muuu
+🐂 bou animal animals brau granja taure zodíac
+🐃 búfal aquàtic aigua animal animals zoo
+🐄 vaca animal animals granja llet muuu
+🐷 cara de porc animal cansalada granja
+🐖 porc animal animals cansalada granja gras grassa truja
+🐗 senglar animal porc
+🐽 nas de porc animal cara granja morro
+🐏 marrà animal animals àries banyes mardà ovella zodíac zoo
+🐑 ovella animal be bel femella granja llana pècora xai
+🐐 cabra animal animals capricorn granja llet zodíac
+🐪 dromedari animal desert gepa una
+🐫 camell animal amb dues gepes bactrià gepa
+🦙 llama alpaca animal guanac llana vicunya
+🦒 girafa taques
+🐘 elefant animal
+🦣 mamut animal extinció gran llanut ullal
+🦏 rinoceront animal
+🦛 hipopòtam animal
+🐭 cara de ratolí animal
+🐁 ratolí animal animals
+🐀 rata animal ratolí
+🐹 hàmster animal cara de mascota
+🐰 cara de conill animal conillet mascota
+🐇 conill animal conillet mascota
+🐿️ esquirol nord-americà
+🦫 castor animal dents presa
+🦔 eriçó punxes
+🦇 ratapinyada animal muricec ratapenada ratpenat vampir voliac
+🐻 cara d’os animal esbramec mel os
+🐻‍❄️ os polar àrtic blanc
+🐨 coala animal austràlia marsupial os
+🐼 panda animal bambú cara de
+🦥 peresós gandul lent mandrós
+🦦 llúdria juganera llúdriga pescadora
+🦨 mofeta fer pudor
+🦘 cangur animal austràlia cria de marsupial salt saltar
+🦡 teixó animal toixó
+🐾 petjades d’animal animal potes
+🦃 gall dindi au dia d’acció de gràcies engolir indiot
+🐔 pollastre animal au gallina ornitologia
+🐓 gall animal animals au aus ornitologia
+🐣 pollet que surt de l’ou animal au cria desclosa eclosió ou sortida
+🐤 pollet de perfil au bebè cria ornitologia petit
+🐥 pollet de cara au bebè cria nadó ornitologia petit
+🐦 ocell animal au ornitologia
+🐧 pingüí antàrtida au ornitologia
+🕊️ colom au ocell ornitologia pacifista pau volar
+🦅 àliga àguila animal au ocell
+🦆 ànec animal au ocell
+🦢 cigne aneguet lleig animal au ocell ornitologia
+🦉 mussol animal au ocell ornitologia savi
+🦤 dodo animal au extinció gran maurici ornitologia
+🪶 ploma au lleuger plomatge volar
+🦩 flamenc animal au cridaner llampant ocell ornitologia tropical
+🦚 paó animal bonic colors vius cua ocell orgull ornitologia ostentós ostentosa paona
+🦜 lloro animal au ocell ornitologia parlar pirata
+🪽 ala angelical aviació mitologia ocell volar
+🐦‍⬛ ocell negre animal au corb còrvids grall merla ornitologia
+🪿 oca ànec animal au clacar ocell
+🐦‍🔥 fènix au cendres fantasia flama foc mitologia ocell reencarnació reencarnar-se renaixement renéixer resiliència ressorgir transformació transformar-se
+🐸 granota animal cara de
+🐊 cocodril animal animals zoo
+🐢 tortuga animal aquàtica tortugues
+🦎 llangardaix animal rèptil
+🐍 serp ofiüc portador rèptil serpentari zodíac
+🐲 cara de drac animal conte fades
+🐉 drac animal cavallers conte de fades fantasia xinès
+🦕 sauròpode braquiosaure brontosaure dinosaure diplodocus
+🦖 tiranosaure dinosaure tyrannosaurus rex
+🐳 balena que treu aigua animal cara oceà platja sortir a raig
+🐋 balena animal oceà platja
+🐬 dofí aleta animal oceà platja
+🦭 foca animal lleó marí oceà
+🐟 peix animal peixos pesca sopar zodíac
+🐠 peix tropical animal peixos
+🐡 peix globus animal
+🦈 tauró animal peix
+🐙 pop animal criatura mar oceà
+🐚 cargol de mar animal caragol closca conquilla espiral platja
+🪸 corall canvi climàtic escull escullera mar oceà
+🪼 medusa animal aquari coïssor cremada dolor invertebrat marí oceà picada plàncton tentacles
+🦀 cranc càncer horòscop zodíac
+🦞 llagosta animal bisque vermella marisc pinces sopa de
+🦐 gamba crustaci llagostí marisc menjar
+🦑 calamar animal menjar mol·lusc
+🦪 ostra busseig perla
+🐌 cargol animal caragol jardí llimac natura
+🦋 papallona animal bonica insecte
+🐛 eruga animal bestiola insecte jardí
+🐜 formiga animal insecte jardí
+🐝 abella abellot insecte mel natura primavera
+🪲 escarabat animal cuca insecte
+🐞 marieta animal escarabat insecte jardí natura
+🦗 grill bestiola insecte llagosta ortòpter saltamartí
+🪳 panerola animal ballarola cuca molla panissera escarabat de cuina insecte panderola plaga repugnant
+🕷️ aranya insecte
+🕸️ teranyina aranya
+🦂 escorpí animal escorpió zodíac
+🦟 mosquit febre fiblada insecte malaltia malària picada picar virus
+🪰 mosca animal epidèmia insecte larva malaltia blava podrit
+🪱 cuc anèl·lid animal de terra paràsit
+🦠 microbi ameba bacteri ciència virus
+💐 ram de flors amor aniversari aventura cita flor planta
+🌸 flor de cirerer florir planta primavera
+💮 flor blanca
+🪷 lotus bellesa budisme calma flor hinduisme índia pau puresa serenitat
+🏵️ roseta planta
+🌹 rosa bellesa elegant flor planta d’amor sant valentí vermella
+🥀 rosa pansida flor marcida mústia
+🌺 hibisc flor planta
+🌻 gira-sol aire lliure flor planta sol
+🌼 flor dent de lleó floració margarida planta ranuncle
+🌷 tulipa cultiu flor floració planta
+🪻 jacint antirrínum flor lavanda lilà lupinus planta violeta
+🌱 brot jove nou plançó planta
+🪴 planta amb test casa créixer decoració
+🌲 arbre de fulla perenne nadal avet bosc pi
+🌳 arbre de fulla caduca bosc caduc caiguda fulles hàbitat verd
+🌴 palmera arbre palma planta tropical
+🌵 cactus desert natura planta sequera
+🌾 espiga d’arròs arròs gra grans planta
+🌿 herba fulla planta
+☘️ trèvol irlandès irlandesa planta
+🍀 trèvol de quatre fulles 4 afortunada afortunat irlandès irlandesa sort
+🍁 fulla d’auró auró caient
+🍂 fulla seca que cau tardor
+🍃 fulla que vola amb el vent sortir volant voletejar
+🪹 niu buit branca covar llar
+🪺 niu amb ous covar ocell ou
+🍄 bolet verinós fong mario planta
+🪾 arbre sense fulles caiguda de la fulla caduca hivern sequera
+🍇 raïm dionís dionisi fruita planta
+🍈 meló cantalup fruita planta
+🍉 síndria fruita meló d’aigua d’alger de moro planta
+🍊 mandarina cítric fruita nectarina planta taronja vitamina c
+🍋 llimona àcid àcida cítric fruita planta
+🍋‍🟩 llima àcid aliment cítric fruita menjar planta refrescant tropical verd
+🍌 plàtan fruita potassi
+🍍 pinya colada fruita tropical
+🥭 mango aliment fruita menjar tropical
+🍎 poma vermella dieta fruita madura menjar sana
+🍏 poma verda fruita
+🍐 pera fruita planta
+🍑 préssec fruita planta
+🍒 cireres cirera fruita planta vermell
+🍓 maduixa baia fruita planta
+🫐 nabius blau fruit del bosc gerd menjar nabiu
+🥝 kiwi fruita menjar
+🍅 tomàquet hortalissa planta tomata verdura
+🫒 oliva menjar oliver olivera
+🥥 coco cocoter palmera pinya colada
+🥑 alvocat fruita menjar
+🍆 albergínia hortalissa planta verdura
+🥔 patata hortalissa menjar tubercle
+🥕 pastanaga hortalissa menjar verdura
+🌽 panotxa blat de moro collita conrear cultiu dacsa moresc panís
+🌶️ bitxo pebrot picant planta xili
+🫑 pebrot verd capsicum hortalissa menjar
+🥒 cogombre cogombret hortalissa menjar
+🥬 fulla verda amanida bleda xinesa col enciam hamburgueses kale
+🥦 bròcoli bròquil col silvestre
+🧄 all aromatitzant cabeça d’alls condiment
+🧅 ceba aromatitzant condiment
+🥜 cacauets cacauet fruit fruita seca llegum menjar sec
+🫘 fesols llegum menjar monget mongeta petit ronyó
+🌰 castanya fruita seca planta tardor
+🫚 arrel de gingebre beguda espècia gínger herba natural salut
+🫛 beina de pèsol edamame fesol llegum mongeta soja verdura
+🍄‍🟫 bolet marró aliment fong menjar natura vegetal vegetarià xampinyó
+🫜 tubercle arrel hort rave remolatxa verdura
+🍞 pa blat gra llesca menjar restaurant torrada
+🥐 croissant brioixeria francès menjar pa
+🥖 baguet barra menjar pa
+🫓 pa de coca arepa lavash naan pita
+🥨 brètzel brioixeria cargolat menjar
+🥯 bagel esmorzar fleca forn pa panet
+🥞 creps americanes crep menjar pancake
+🧇 gofra esmorzar gofrera indecís indecisa
+🧀 tall de formatge porció tros
+🍖 carn amb os
+🍗 cuixa de pollastre afamada afamat carn gall d’indi
+🥩 tall de carn bistec vermella porc xai
+🥓 bacó cansalada carn menjar porc viada
+🍔 hamburguesa afamada afamat menjar ràpid
+🍟 patates fregides menjar ràpid
+🍕 pizza afamada afamat formatge pepperoni porció tall
+🌭 frankfurt hot dog salsitxa
+🥪 entrepà pa
+🌮 taco mexicà
+🌯 burrito enrotllat mexicà rotlle tortilla
+🫔 tamal enrotllat menjar mexicà pamonha
+🥙 durum falàfel farcit kebab menjar pa
+🧆 falàfel cigró croqueta mandonguilla pilota
+🥚 ou menjar
+🍳 ou ferrat cuina esmorzar fàcil fregir paella restaurant
+🥘 paella arròs cassola menjar poc fonda valenciana
+🍲 cassola de menjar estofat guisat olla sopa
+🫕 fondue cassola desfet esquí formatge menjar suís suïssa xocolata
+🥣 bol amb cullera arròs congee cereals esmorzar farina de civada farinetes
+🥗 amanida bol enciam menjar verd
+🍿 crispetes blat de moro pel·lícula
+🧈 mantega producte lacti
+🧂 sal condiment disgustada disgustat fada fat gust sabor salat saler
+🥫 llauna de conserva aliments enllaunats menjar
+🍱 caixa de bento menjar
+🍘 galeta d’arròs arròs salada menjar
+🍙 bola d’arròs arròs japonès menjar onigiri
+🍚 arròs bullit menjar
+🍛 arròs al curri menjar
+🍜 bol fumejant bastonets fideus fum menjar palets pho plat ramen sopa
+🍝 espaguetis italià mandonguilles menjar pasta restaurant
+🍠 moniato rostit dolç menjar
+🍢 broqueta de marisc kebab menjar oden pal restaurant
+🍣 sushi cru menjar peix
+🍤 gamba fregida tempura
+🍥 pastís de peix amb remolí menjar restaurant
+🥮 pastisset de lluna festival pastís tardor yuèbǐng
+🍡 broqueta dolça japonesa dango dolç japonès postres
+🥟 cresta xinesa japonesa empanada gyōza jiaozi pierogui
+🥠 galeta de la sort fortuna futur profecia
+🥡 menjar per emportar bastonets envàs a domicili xinès paper
+🍦 gelat de màquina dolç menjar postres restaurant
+🍧 granissat dolç gel gelat picat postres
+🍨 gelat crema dolç gel menjar postres restaurant
+🍩 dònut dolç menjar postres rosquilla
+🍪 galeta dolç de xocolata postres
+🎂 pastís d’aniversari aniversari celebració dolç per molts anys postres
+🍰 porció de pastís dolç massa postres tall
+🧁 cupcake dolç fideus fleca forn magdalena postres sucre
+🥧 coca carn farcit fruita pastís de carbassa poma tros
+🍫 rajola de xocolata dolç halloween llaminer llaminera xocolatina
+🍬 caramel càries dolç embolcall halloween llaminadura llaminer llaminera postres restaurant
+🍭 piruleta caramel confits dolç llaminadura menjar pal postres restaurant
+🍮 flam crema dolç postres púding
+🍯 pot de mel menjar os
+🍼 biberó bebè bebès beguda beure llet nadó nadons naixement nascuda nascut
+🥛 got de llet beguda beure
+☕ beguda calenta cafè cafeïna fumejant matí te xocolata
+🫖 tetera beguda menjar te
+🍵 tassa de te beguda beure oolong amb nansa
+🍶 sake ampolla bar beguda got restaurant
+🍾 ampolla de cava amb tap suro destapat bar beguda destapar
+🍷 copa de vi alcohol bar beguda begudes restaurant
+🍸 copa de còctel alcohol bar beguda begudes beure club martini
+🍹 beguda tropical alcohol bar begut club còctel copa festa mai tai tròpic
+🍺 gerra de cervesa alcohol alemanya bar d’estiu oktoberfest pinta tanc
+🍻 brindis amb gerra de cervesa alcohol bar beguda begudes brindar salut
+🥂 brindis beguda beure cava celebrar copes tritlleig xampany xin-xin
+🥃 got de licor beguda copeta whisky escocès
+🫗 got que aboca un líquid abocar accident aigua beguda buit rajar vaja vessar
+🥤 got amb canya aigua beguda refresc suc
+🧋 te amb bombolles bombolla llet menjar perla taiwan
+🧃 bric beguda de suc dolç palla
+🧉 mate beguda beure
+🧊 glaçó fred gel iceberg
+🥢 bastonets xinesos bastonet oriental xinès
+🍽️ forquilla, ganivet i plat cuina forquilla menjar sopar
+🍴 forquilla i ganivet afamada afamat alimentar-se cobert deliciós dinar esmorzar menjar restaurant sopar
+🥄 cullera cobert menjar
+🔪 ganivet de cuina arma eina japonès xef
+🫙 pot buit condiment contenidor emmagatzemar res salsa vidre
+🏺 àmfora aquari beguda cuina eina gerra zodíac
+🌍 globus terraqüi amb europa i àfrica bola del món terra
+🌎 globus terraqüi amb amèrica bola del món terra
+🌏 globus terraqüi amb àsia i austràlia bola del món terra
+🌐 globus terraqüi amb meridians bola del món terra xarxa d’abast mundial
+🗺️ mapa del món
+🗾 mapa del japó
+🧭 brúixola direcció magnètic magnètica navegació orientació
+🏔️ muntanya amb neu al cim fred nevada
+⛰️ muntanya
+🌋 volcà erupció muntanya natura
+🗻 mont fuji muntanya natura
+🏕️ acampada campament càmping
+🏖️ platja amb para-sol
+🏜️ desert desèrtic
+🏝️ illa deserta desert
+🏞️ parc nacional
+🏟️ estadi
+🏛️ edifici clàssic
+🏗️ construcció d’edificis edificis grua obra
+🧱 totxo fang maó morter mur paret totxana totxanes totxos
+🪨 roca còdol dur dura pedra penyal pesada pesat roc sòlid
+🪵 llenya fusta tronc
+🛖 cabana casa rodona iurta refugi
+🏘️ cases casa edifici
+🏚️ casa abandonada en ruïnes
+🏠 casa afores de camp senzilla edifici instal·lar-se llar on és el cor ranxo suburbà suburbana
+🏡 casa amb jardí afores de camp senzilla edifici on és el cor suburbà suburbana
+🏢 edifici d’oficines ciutat cúbic feina
+🏣 oficina de correus japonesa edifici japonès
+🏤 oficina de correus europea
+🏥 hospital clínica doctor doctora edifici medicina metge metgessa salut
+🏦 banc edifici
+🏨 hotel edifici
+🏩 hotel de cites edifici
+🏪 botiga a l’abast 24 hores de conveniència edifici
+🏫 escola edifici
+🏬 centre comercial botiga edifici magatzem
+🏭 fàbrica edifici
+🏯 castell japonès edifici
+🏰 castell construcció edifici europeu
+💒 casament amor capella noces
+🗼 torre de tòquio
+🗽 estàtua de la llibertat nova york ny
+⛪ església benedicció beneir capella creu cristià edifici religió
+🕌 mesquita islam musulmà musulmana religió
+🛕 temple hindú hinduisme
+🕍 sinagoga judaisme jueu jueva religió temple
+⛩️ santuari xintoista religió temple
+🕋 ka’ba islam musulmà religió
+⛲ font
+⛺ tenda acampada campament càmping de campanya
+🌁 paisatge emboirat boira bromós bromosa
+🌃 nit estrellada estel estrella estrelles estelada
+🏙️ paisatge urbà ciutat
+🌄 alba sobre les muntanyes matí muntanya sol sortida del
+🌅 alba matí sol sortida del temps
+🌆 paisatge urbà al vespre ciutat crepuscle edifici ocàs posta de sol
+🌇 posta de sol ciutat crepuscle edifici ocàs
+🌉 pont de nit
+♨️ fonts termals aigües brolladors calor complex turístic fumejant vapor
+🎠 cavallets atraccions cavall entreteniment
+🛝 tobogan divertit jugar lliscar parc
+🎡 roda de fira parc d’atraccions
+🎢 muntanya russa atraccions parc d’atraccions
+💈 barberia afaitada barber pal de tallada cabells
+🎪 carpa de circ
+🚂 locomotora ferrocarril motor tren trens vagó de cua vapor vehicle viatge
+🚃 vagó de tren elèctric ferrocarril tramvia transport troleibús viatge
+🚄 tren d’alta velocitat alta ferrocarril shinkansen via del
+🚅 tren bala alta velocitat ferrocarril shinkansen via del viatge
+🚆 tren arribada arribat ferrocarril vehicle via del xuc-xuc
+🚇 metro transport túnel vehicle viatge
+🚈 tren lleuger arribada arribat ferrocarril metro monorail vehicle
+🚉 estació ferrocarril tren vehicle vies
+🚊 tramvia transport tròlei troleibús vehicle
+🚝 monocarril monorail vehicle
+🚞 ferrocarril de muntanya vagó viatge
+🚋 vagó de tramvia autobús troleibús
+🚌 autobús bus vehicle
+🚍 autobús que arriba de cara bus proper
+🚎 troleibús autobús bus tramvia tròlei
+🚐 microbús autobús bus conduir furgoneta minibús vehicle
+🚑 ambulància emergència urgència vehicle
+🚒 cotxe de bombers camió motor
+🚓 cotxe de policia policies
+🚔 cotxe de policia que arriba arribant cara proper
+🚕 taxi conduir groc transport vehicle
+🚖 taxi que arriba aturar un cotxes proper de cara groc
+🚗 automòbil conducció cotxe vehicle
+🚘 automòbil que arriba arribant de cara cotxe cotxes proper
+🚙 vehicle tot camí conduir cotxe recreatiu totterreny terreny
+🛻 camioneta descoberta pickup transport
+🚚 camió de repartiment conduir cotxe vehicle
+🚛 camió articulat conduir cotxe moure semiremolc vehicle
+🚜 tractor agricultura vehicle
+🏎️ cotxe de curses carreres fórmula 1
+🏍️ motocicleta curses moto
+🛵 escúter moto motocicleta transport
+🦽 cadira de rodes manual accessibilitat
+🦼 cadira de rodes elèctrica accessibilitat motoritzada
+🛺 bicitaxi amb motor rickshaw
+🚲 bicicleta anar amb bici ciclisme de sala ciclista vehicle
+🛴 patinet transport
+🛹 monopatí patí patinador patinadora rodes
+🛼 patí de rodes esport
+🚏 parada d’autobús autobús bus de
+🛣️ autopista autovia carretera via ràpida
+🛤️ via de tren ferrocarril
+🛢️ bidó de petroli barril
+⛽ assortidor de gasolina benzina benzinera combustible
+🛞 roda cercle cotxe girar pneumàtic rodar vehicle
+🚨 llum de cotxe policia alarma alerta emergència girant sirena
+🚥 semàfor horitzontal intersecció senyal trànsit
+🚦 semàfor vertical conducció intersecció senyal trànsit
+🛑 senyal d’estop detenció estop octogonal de obligatòria stop
+🚧 obres barrera construcció tanca
+⚓ àncora eina vaixell
+🛟 salvavides boia cèrcol flotador nedar rescat salvament seguretat
+⛵ veler iot mar vaixell vehicle vela
+🛶 canoa barca caiac kayak nau
+🚤 llanxa ràpida barca estiu llac luxe milionari milionària viatge
+🛳️ vaixell de passatgers
+⛴️ ferri passatger vaixell de passatgers
+🛥️ llanxa de motor vaixell
+🚢 vaixell mar passatger passatgers riu titànic vehicle viatge
+✈️ avió aeroplà jet vehicle viatge vol volant volar
+🛩️ avioneta aeroplà avió vehicle vol
+🛫 enlairament d’avió avió facturació sortida sortides vehicle
+🛬 aterratge d’avió arribada arribades arribant avió vehicle
+🪂 paracaigudes ala delta fer paracaigudisme paracaigudista parapent
+💺 seient cadira
+🚁 helicòpter vehicle viatge
+🚟 ferrocarril de suspensió tramvia elevat vehicle
+🚠 telefèric de muntanya telecabina telecadira
+🚡 telefèric aeri cabina telecabina tramvia vehicle
+🛰️ satèl·lit espacial espai vehicle
+🚀 coet coets espacial espai llançament llançar vehicle viatge
+🛸 plat volador extraterrestre extraterrestres objecte no identificat ovni ufo
+🛎️ timbre del grum hotel recepció
+🧳 maleta bossa de viatge amb rodes equipatge fer la viatjar
+⌛ rellotge de sorra d’arena temporitzador
+⏳ rellotge amb sorra que cau ampolleta hores només es viu una vegada d’arena de temporitzador
+⌚ rellotge hora
+⏰ despertador alarma espera h hora hores rellotge retard tard
+⏱️ cronòmetre hora rellotge
+⏲️ temporitzador rellotge
+🕰️ rellotge de taula hora sobretaula
+🕛 les dotze en punt 00.00 12 12.00 hora rellotge
+🕧 dos quarts d’una 00.30 12.30 hora rellotge
+🕐 la una en punt 1 1.00 13 13.00 hora rellotge
+🕜 dos quarts de dues 1.30 13.30 hora rellotge una
+🕑 les dues en punt 14 14.00 2 2.00 hora rellotge
+🕝 dos quarts de tres 14.30 2.30 dues hora rellotge
+🕒 les tres en punt 15 15.00 3 3.00 hora rellotge
+🕞 dos quarts de quatre 15.30 3.30 hora rellotge
+🕓 les quatre en punt 16 16.00 4 hora rellotge
+🕟 dos quarts de cinc 16.30 4.30 hora rellotge
+🕔 les cinc en punt 17 17.00 5 5.00 hora rellotge
+🕠 dos quarts de sis 17.30 5.30 hora rellotge
+🕕 les sis en punt 18 18.00 6 6.00 rellotge
+🕡 dos quarts de set 18.30 6.30 hora rellotge
+🕖 les set en punt 19 19.00 7 7.00 hora rellotge
+🕢 dos quarts de vuit 19.30 7.30 hora rellotge
+🕗 les vuit en punt 20 20.00 8 hora rellotge
+🕣 dos quarts de nou 20.30 8.30 hora rellotge
+🕘 les nou en punt 21 21.00 9 9.00 hora rellotge
+🕤 dos quarts de deu 21.30 9.30 hora rellotge
+🕙 les deu en punt 10 10.00 22 22.00 hora rellotge
+🕥 dos quarts d’onze 10.30 22.30 hora rellotge
+🕚 les onze en punt 11 11.00 23 hora rellotge
+🕦 dos quarts de dotze 11.30 23.30 hora rellotge
+🌑 lluna nova fosc fosca
+🌒 lluna en quart creixent espai somnis
+🌓 lluna en el primer quart creixent espai
+🌔 lluna gibosa creixent espai
+🌕 lluna plena espai
+🌖 lluna gibosa minvant espai
+🌗 lluna en l’últim quart minvant espai
+🌘 lluna minvant espai
+🌙 lluna creixent espai ramadà
+🌚 cara de lluna nova espai
+🌛 lluna en el primer quart amb cara creixent espai
+🌜 lluna en l’últim quart amb cara fase lunar minvant somnis
+🌡️ termòmetre temperatura temps
+☀️ sol assolellat brillant clar espai raigs solejat temps
+🌝 lluna plena amb cara brillant
+🌞 sol amb cara assolellat calor clar dia llum del temps
+🪐 planeta amb anell anells saturn saturní saturnià saturniana
+⭐ estrella astronomia estel estels mitjana blanca estrelles
+🌟 estrella brillant brillantor brillar centellejar espurna nit victòria
+🌠 estel fugaç cel espai estrella pluja d’estels
+🌌 via làctia espai temps
+☁️ núvol ennuvolat temps
+⛅ sol darrere un núvol ennuvolat temps
+⛈️ núvol amb llamp i pluja temps tro tronada
+🌤️ sol darrere d’un núvol petit temps
+🌥️ sol darrere d’un núvol gran temps
+🌦️ sol darrere d’un núvol amb pluja temps
+🌧️ núvol amb pluja temps
+🌨️ núvol amb neu fred temps
+🌩️ núvol amb llamp temps
+🌪️ tornado núvol remolí de vent temps
+🌫️ boira núvol temps
+🌬️ vent bufar cara de núvol
+🌀 cicló mareig marejada marejat remolí temps tifó tornado
+🌈 arc de sant martí bisexual gai gènere no-binari lgbt lgbtia lgbtq natura orgull pluja queer temps transgènere transsexual
+🌂 paraigua tancat pluja
+☂️ paraigua pluja
+☔ paraigua amb gotes de pluja gota meteorologia temps
+⛱️ para-sol a la sorra pluja sol
+⚡ alta tensió elèctric elèctrica electricitat fulminar llamp llampec natura perill tro voltatge
+❄️ floc de neu fred temps volva
+☃️ ninot de neu fred nevada
+⛄ ninot de neu sense fred
+☄️ cometa espai
+🔥 foc calent calenta cremar eina encès encesa flama genial
+💧 gota aigua còmic fred llàgrima natura suor temps trist trista
+🌊 onada aigua mar natura oceà ona surf surfista
+🎃 carabassa de halloween carbassa celebració llanterna
+🎄 arbre de nadal celebració
+🎆 focs d’artifici bum celebració entreteniment artificials només es viu una vegada
+🎇 bengala bum celebració espurna foc focs artificials pirotècnia
+🧨 petard dinamita espurna explosiu foc focs d’artifici llum
+✨ espurnes * brillar centellejar espurna estrella màgia
+🎈 globus aniversari celebració celebrar
+🎉 tub de confeti celebració emocionada emocionat festa genial hurra! tatxam visca!
+🎊 bola de confeti celebració celebrar festa
+🎋 arbre dels desitjos de tanabata celebració japonès pancarta
+🎍 decoració de pi bambú celebració japonès
+🎎 nines japoneses celebració festival
+🎏 banderins de carpes carpa celebració
+🎐 campaneta de vent celebració
+🎑 cerimònia de la lluna celebració
+🧧 sobre vermell bona sort diners hóngbāo lai see regal
+🎀 llaç celebració cinta
+🎁 regal embolicat aniversari caixa celebració llaç nadal sorpresa
+🎗️ llaç commemoratiu celebració cinta commemorar
+🎟️ bitllet d’entrada accés admissió bitllets entrada
+🎫 tiquet admissió entrada resguard
+🎖️ medalla militar celebració condecoració condecorar premi
+🏆 trofeu campió campiona esport guanyar premi victòria
+🏅 medalla esportiva esport guanyador guanyadora or premi
+🥇 medalla d’or or posició primer
+🥈 medalla de plata argent posició segon
+🥉 medalla de bronze posició tercer
+⚽ pilota de futbol esport
+⚾ pilota de beisbol esport
+🥎 pilota de softbol esports guant mà baixa
+🏀 pilota de bàsquet cistella esport
+🏐 pilota de voleibol bola joc partit
+🏈 pilota de futbol americà esport super bowl
+🏉 pilota de rugbi esport
+🎾 tennis pilota raqueta i de tenis
+🥏 disc volador esport frisbee plat a gol ultimate
+🎳 bitlles bola esport joc de ple
+🏏 criquet bat bola joc partit
+🏑 hoquei sobre herba estic joc pilota
+🏒 hoquei sobre gel disc estic joc
+🥍 lacrosse esports estic gol pilota
+🏓 tennis de taula joc ping-pong raqueta tenis
+🏸 bàdminton joc partit raqueta volant
+🥊 guant de boxa esport
+🥋 quimono d’arts marcials arts judo karate taekwondo uniforme
+🥅 porteria esport gol xarxa
+⛳ banderí al forat esport golf
+⛸️ patinatge sobre gel patí patinar patins
+🎣 canya de pescar entreteniment esport peix
+🤿 ulleres de busseig immersió lleugera submarinisme amb tub
+🎽 samarreta per córrer atletisme banda de tirants
+🎿 esquís esport esquiar neu
+🛷 trineu lliscar neu
+🥌 pedra de cúrling esport gel joc
+🎯 dards dard diana entreteniment joc punteria
+🪀 io-io fluctuar joguina
+🪁 estel enlairar enlairar-se fer volar grua
+🔫 pistola d’aigua arma de foc eina revòlver
+🎱 bola de billar 8 negra joc vuit
+🔮 bola de vidre conte fades fantasia fortuna futur màgia sort
+🪄 vareta màgica bruixa bruixot màgia
+🎮 videojoc comandament consola entreteniment joc videoconsola
+🕹️ palanca de control joystick videojoc
+🎰 màquina escurabutxaques apostar apostes atzar casino joc
+🎲 daus dau entreteniment joc de
+🧩 peces de trencaclosques encaixar peça pista puzle
+🧸 os de peluix joc joguina pelfa
+🪅 pinyata caramels celebració festa mexicà
+🪩 bola de miralls ballar brillant discoteca festa
+🪆 nines russes matrioixca nina russa
+♠️ pal de piques carta cartes coll joc partida
+♥️ pal de cors cartes coll emoció joc partida
+♦️ pal de diamants cartes coll joc partida
+♣️ pal de trèvols carta coll joc partida
+♟️ peó d’escacs escacs prescindible sacrificable
+🃏 comodí carta cartes joc partida
+🀄 drac vermell de mahjong joc
+🎴 cartes de les flors hanafuda japonès joc
+🎭 arts interpretatives actor dramàtic actriu dramàtica entreteniment interpretació màscara shakespeare teatre
+🖼️ quadre emmarcat art marc amb museu pintura
+🎨 paleta d’artista art artista artístic artística creatiu creativa entreteniment museu pintor pintora pintura
+🧵 fil bobina cordill cosir enfilar rodet
+🪡 agulla de cosir brodat costura fil modista puntada sutura
+🧶 llana bola cabdell ganxet mitja
+🪢 nus bramant corda
+👓 ulleres complements roba ull vestuari
+🕶️ ulleres de sol fosques ull
+🥽 ulleres de piscina busseig natació protecció dels ulls ocular soldadura submarinisme
+🥼 bata de laboratori blanca científic doctor dr. experiment roba
+🦺 armilla salvavides de seguretat emergència
+👔 corbata camisa empleat roba seriós
+👕 samarreta camiseta cap de setmana coll compres informal roba verd vestit
+👖 texans cap de setmana compres informal pantaló pantalons roba texana
+🧣 bufanda abrigar-se coll fred
+🧤 guants mà
+🧥 abric abrigar-se brrr fred jaqueta
+🧦 mitjons mitges mitja mitjó
+👗 vestit compres elegant roba vestida
+👘 quimono còmoda còmode japonès roba vestit
+🥻 sari peça de roba vestit
+🩱 banyador vestit de bany d’una peça
+🩲 eslip banyador roba interior una peça vestit de bany
+🩳 pantalons curts banyador pantaló roba interior vestit de bany
+👙 biquini banyador nedar piscina platja roba vestit de bany
+👚 roba de dona brusa camisa coll compres senyora vestimenta
+🪭 ventall aire calor dansa vano vent ventar vergonya
+👛 moneder accessori bossa de mà compres luxe moneda roba vestimenta
+👜 bossa de mà accessori compres roba senyora
+👝 bossa accessori de mà roba vestimenta
+🛍️ bosses de compres bossa compra equipatge hotel
+🎒 motxilla d’escola bossa educació escola
+🩴 xancleta de dit platja
+👞 sabata d’home calçat compres home marró peu peus roba sabates
+👟 sabatilla de córrer bambes calçat esportiu compres ràpid sabatilles
+🥾 bota de muntanya a l’aire lliure acampada càmping excursionisme sabata marró senderisme trekking tresc viatjar amb motxilla
+🥿 sabata plana ballarina calçat còmode sabatilla xinel·la
+👠 sabata de taló calçat compres dona moda sabates d’agulla talons alts vestit
+👡 sandàlia de dona calçat
+🩰 sabatilles de ballet dansa
+👢 bota de dona botina amb taló calçat compres roba sabata sabates vestimenta
+🪮 pinta afro cabell pinça recollir
+👑 corona cap complement família reial rei reialesa reina roba victòria
+👒 barret de dona accessori barrets festa al jardí roba
+🎩 barret de copa formal luxe màgia roba sofisticat
+🎓 barret de graduació acadèmic acadèmica birret celebració educació
+🧢 gorra beisbol amb la visera corbada de
+🪖 casc militar exèrcit guerrer soldat
+⛑️ casc amb creu blanca ajuda cara de rescatador rescatadora emergència urgència
+📿 rosari collaret granadura oració religió
+💄 pintallavis cita cosmètics maquillatge
+💍 anell brillant casada casament casat compromís diamant promès promesa
+💎 gemma aventura amorosa casament compromís diamant diners joia
+🔇 altaveu desactivat silenci silenciar silenciat so
+🔈 altaveu amb el volum baix so suau
+🔉 altaveu amb el volum mitjà so
+🔊 altaveu amb el volum alt fort música so
+📢 altaveu de megafonia alt comunicació so
+📣 megàfon animació animar aplaudiments so
+📯 corn de posta postilló corneta correus símbol trompa
+🔔 campana descans església so timbre
+🔕 campana silenciada ratllada no prohibit silenci so
+🎼 pentagrama música nota partitura
+🎵 nota musical música so
+🎶 notes musicals música nota so
+🎙️ micròfon d’estudi estudi música
+🎚️ control lliscant de nivell música
+🎛️ botons de control música
+🎤 micròfon cantar karaoke música so
+🎧 auricular auriculars so
+📻 ràdio entreteniment
+🎷 saxofon instrument música saxo saxòfon
+🎺 trompeta instrument música vent
+🪗 acordió concertina instrument música
+🎸 guitarra corda instrument música rock stratocaster
+🎹 teclat musical instrument música piano
+🎻 violí corda instrument música
+🪕 banjo corda de música
+🥁 tambor baquetes música timbal
+🪘 conga instrument percussió ritme timbal
+🪇 maraques ball diversió festa instrument música percussió ritme sacsejar sonall
+🪈 flauta dolça flautista instrument de vent fusta música orquestra
+🪉 arpa amor cupido instrument música orquestra
+📱 telèfon mòbil comunicació
+📲 telèfon mòbil amb fletxa comunicació rebre trucar
+☎️ telèfon
+📞 auricular de telèfon comunicació voip
+📟 buscapersones cercapersones comunicació
+📠 fax comunicació
+🔋 bateria càrrega
+🪫 bateria baixa electrònica esgotada poca
+🔌 endoll connexió elèctric electricitat
+💻 ordinador portàtil equip oficina pc personal
+🖥️ ordinador d’escriptori equip escriptori monitor de sobretaula pc
+🖨️ impressora ordinador
+⌨️ teclat ordinador pc
+🖱️ ratolí d’ordinador ordinador
+🖲️ ratolí de bola ordinador pc
+💽 minidisc disc de pc equip òptic
+💾 disquet desar disc equip ordinador pc
+💿 disc òptic cd dvd equip ordinador pc
+📀 dvd blu-ray cd disc equip òptic ordinador pc
+🧮 àbac càlcul calculadora
+🎥 càmera cinematogràfica bollywood cinema enregistrar hollywood pel·lícula
+🎞️ fotograma de pel·lícula cinema fotogrames
+📽️ projector cinematogràfic cinema pel·lícula vídeo
+🎬 claqueta acció cinema pel·lícula
+📺 televisió televisor tv vídeo
+📷 càmera autofoto foto instagram instantània viatge vídeo
+📸 càmera amb flaix vídeo
+📹 càmera de vídeo videocàmera
+📼 videocasset antiga cinta vhs vídeo
+🔍 lupa cap a l’esquerra augment buscar ciència eina esquerra laboratori lent d’augment recerca
+🔎 lupa cap a la dreta augment buscar ciència contacte eina laboratori lent d’augment
+🕯️ espelma cera flama llum
+💡 bombeta còmic electricitat idea llum
+🔦 llanterna eina elèctric elèctrica electricitat llum
+🏮 fanal de paper vermell bar fanalet japonès llum restaurant
+🪔 llum d’oli ble bricolatge làmpada llàntia oli
+📔 quadern amb coberta decorativa educació escola escriptura llibre llibreta
+📕 llibre tancat educació
+📖 llibre obert biblioteca coneixement educació fantasia lectura novel·les
+📗 llibre verd biblioteca educació fantasia lectura
+📘 llibre blau biblioteca educació fantasia lectura
+📙 llibre taronja biblioteca educació fantasia lectura
+📚 llibres biblioteca coneixement educació escola estudi fantasia lectura llibre novel·les
+📓 llibreta quadern
+📒 llibre de comptabilitat
+📃 pàgina que es cargola cargolada document
+📜 pergamí escriptura paper pell
+📄 pàgina amunt document cap
+📰 diari comunicació notícies
+🗞️ diari enrotllat notícies
+📑 marcadors fitxa marca marcador punt de llibre punts
+🔖 punt de llibre marcador
+🏷️ etiqueta
+🪙 moneda diners dòlar euro metall or plata ric tresor
+💰 bossa de diners banc cost dòlar efectiu ric rica
+💴 bitllets de ien banc diners divisa moneda signe
+💵 bitllets de dòlar banc bitllet divisa moneda signe
+💶 bitllets d’euro euro signe
+💷 bitllets de lliura banc diners divisa efectiu lliures milions moneda signe
+💸 diners amb ales banc bilió bitllet efectiu milió pagar volar
+💳 targeta de crèdit banc càrrec cobrar diners efectiu pagar
+🧾 rebut comptabilitat factura llibres prova tiquet
+💹 gràfic d’augment amb el signe del ien augment cap amunt creixement mercat moneda tendència
+✉️ sobre carta correu electrònic mail
+📧 correu electrònic carta mail
+📨 sobre que arriba carta correu electrònic entrada enviant enviat rebre recepció
+📩 sobre amb fletxa avall comunicació correu electrònic enviar enviat sortint
+📤 safata de sortida bústia carta correu electrònic enviats
+📥 safata d’entrada bústia carta correu electrònic entrada rebre a zero
+📦 paquet caixa comunicació enviament lliurament repartiment
+📫 bústia tancada amb la bandera aixecada comunicació correu
+📪 bústia tancada amb la bandera abaixada correu
+📬 bústia plena amb la bandera aixecada oberta correu
+📭 bústia oberta amb la bandera abaixada correu
+📮 bústia carta correu
+🗳️ urna amb vot papereta votació
+✏️ llapis
+✒️ ploma negra bolígraf
+🖋️ ploma estilogràfica
+🖊️ bolígraf
+🖌️ pinzell brotxa pintar pintura
+🖍️ llapis de color
+📝 nota comunicació llapis mitjà notes
+💼 maletí oficina
+📁 carpeta de fitxers arxius d’arxius
+📂 carpeta de fitxers oberta arxiu arxius d’arxius fitxer
+🗂️ separadors per a organitzador de targetes targeta
+📅 calendari data
+📆 calendari de bloc
+🗒️ bloc de notes d’espiral espiral
+🗓️ calendari d’espiral bloc espiral
+📇 organitzador de targetes fitxer rotatiu vella escola
+📈 gràfic d’augment a l’alça amunt i cap la dreta augment creixement dades tendència
+📉 gràfic de disminució a la baixa cap avall dades descendent negatiu tendència
+📊 gràfic de barres dades
+📋 portanotes clip llista de tasques pendents notes petjapapers porta-retalls
+📌 xinxeta agulla collage
+📍 xinxeta rodona mapa ubicació
+📎 clip
+🖇️ clips enganxats clip
+📏 regle angle matemàtiques recte de vora recta
+📐 esquadra angle cartabó matemàtiques regle de càlcul triangle
+✂️ tisores eina paper retall tall tallar
+🗃️ arxivador de targetes arxiu caixa dossier targeta
+🗄️ arxivador armari dossier moble
+🗑️ paperera cubell
+🔒 cadenat tancat privat tancar
+🔓 cadenat obert obrir tancar
+🔏 cadenat amb ploma tancat privacitat privadesa tinta
+🔐 cadenat tancat amb clau bloqueig segur
+🔑 clau bloqueig bloquejar important claus contrasenya desbloqueig desbloquejar
+🗝️ clau antiga pany tancar
+🔨 martell eina reforma de la llar reparacions
+🪓 destral clivellar cop de llenya tallar
+⛏️ pic eina martell mineria
+⚒️ martell i pic eina
+🛠️ martell i clau anglesa eina
+🗡️ daga arma ganivet
+⚔️ espases creuades arma
+💣 bomba bum calent calenta còmic explosió perillós perillosa
+🪃 bumerang aborigen arma austràlia rebot repercussió
+🏹 arc i fletxa arquer arquera eina sagitari tir amb zodíac
+🛡️ escut arma
+🪚 xerrac eina fuster llenyataire serra tallar
+🔧 clau anglesa eina fixa reforma de la llar
+🪛 tornavís eina punta plana útil vis
+🔩 cargol i femella eina reforma de la llar
+⚙️ engranatge eina marxa
+🗜️ serjant cargol d’aplacar d’estrènyer de banc compressió eina
+⚖️ balança (aparell) aparell balances eina justícia pes zodíac
+🦯 bastó per a invidents accessibilitat cec cega invident
+🔗 enllaç anella anelles baula cadena enllaçar
+⛓️‍💥 cadena trencada baula llibertat malbé manilla trencar
+⛓️ cadenes cadena
+🪝 ham atrapar corba ganxo pescar punt de venda
+🧰 caixa d’eines vermella eines mecànic
+🧲 imant atracció ferradura forma d’u magnètic positiu negatiu
+🪜 escala de mà esglaó graó pujar
+🪏 pala cavar forat
+⚗️ alambí eina instrument química
+🧪 tub d’assaig ciència experiment laboratori químic química
+🧫 placa de petri bacteri biòleg biòloga biologia cultiu laboratori
+🧬 adn biòleg biòloga evolució gen genètica vida
+🔬 microscopi augment ciència eina laboratori
+🔭 telescopi augment ciència contacte eina extraterrestre instrument
+📡 antena de satèl·lit ciència contacte extraterrestres plat
+💉 xeringa agulla doctor doctora injecció contra la grip instrument mèdic malalt malalta medicina metge vacuna vacunació
+🩸 gota de sang donació ferida lesió medicina menstruació sagnar
+💊 píndola malalt malalta medicada medicaments medicat medicina metge pastilla píndoles vitamina
+🩹 tireta bena adhesiva
+🩼 crossa ajuda a la mobilitat bastó discapacitat lesió
+🩺 estetoscopi cor doctor medicina
+🩻 radiografia diagnòstic esquelet medicina ossos
+🚪 porta armari del darrere principal
+🛗 ascensor accessibilitat muntacàrregues
+🪞 mirall espill maquillatge reflector reflex
+🪟 finestra aire fresc marc obertura transparent vista
+🛏️ llit dormir hotel
+🛋️ sofà i làmpada hotel llum
+🪑 cadira seient seure
+🚽 lavabo bany inodor tassa vàter
+🪠 desembossador embós lampista lavabo succió
+🚿 dutxa aigua
+🛁 banyera bany
+🪤 ratera atreure formatge parany rata ratolí trampa
+🪒 maquineta d’afaitar afaitada afaitar-se afilada esmolada navalla
+🧴 ampolla de crema hidratant loció protecció solar suavitzant xampú
+🧷 imperdible punk rock
+🧹 escombra bruixa escombrar neteja netejar
+🧺 cistella bugada cultiu granja pícnic
+🧻 rotlle de paper vàter higiènic tovalloleta tovalloletes
+🪣 cubell galleda
+🧼 sabó bany bombolles ensabonar-se higiene net neta neteja netejar pastilla sabonera
+🫧 bombolles bombolla flotant net perla sabó subaquàtic submarí
+🪥 raspall de dents dental higiene lavabo rentar
+🧽 esponja absorbent absorbir amarar neteja netejar porosa
+🧯 extintor apagar extingir foc
+🛒 carretó compra
+🚬 cigarreta fumar
+⚰️ taüt mort vampir
+🪦 làpida cementiri rip tomba
+⚱️ urna funerària cendres funeral incineració incinerar mort
+🧿 nazar amulet blau pedra del mal d’ull talismà
+🪬 mà de fàtima amulet fortuna guia hamsa míriam palmell protecció
+🗿 moai cara de pedra estàtua viatge
+🪧 pancarta cartell manifestació placa protesta senyal targeta
+🪪 targeta d’identificació carnet credencials document id identificació seguretat
+🏧 signe de caixer automàtic atm banc diners efectiu
+🚮 signe de paperera brossa escombraries llençar senyal
+🚰 aigua potable aixeta got vas
+♿ símbol de cadira rodes accés accessible discapacitat
+🚹 lavabo d’homes homes servei wc
+🚺 lavabo de dones servei wc
+🚻 lavabos lavabo servei tocador wc
+🚼 símbol de nadó bebè canviador per a nadons canviar
+🚾 vàter bany lavabo servei wc
+🛂 control de passaports passaport
+🛃 duana equipatge
+🛄 recollida d’equipatges arribada avió bosses equipatge equipatges facturat maleta trajecte viatge viatjar
+🛅 consigna armari equipatge maleta maletes servei de
+⚠️ advertència advertiment alerta avís cautela precaució
+🚸 nens que creuen creuant trànsit vianant
+⛔ prohibit entrar direcció prohibida entrada no passeu prohibició trànsit
+🚫 prohibit accés entrada fumar no passeu prohibició
+🚳 bicicletes prohibides bici bicis prohibició
+🚭 prohibit fumar no prohibició
+🚯 prohibit llençar brossa no prohibició
+🚱 aigua no potable prohibit
+🚷 prohibit el pas als vianants no prohibició
+📵 prohibits els telèfons mòbils mòbil no prohibició prohibit l’ús de telèfon
+🔞 prohibit a menors d’edat 18 divuit ningú menor de anys no prohibició restricció
+☢️ radioactiu radioactiva senyal
+☣️ risc biològic perill senyal
+⬆️ fletxa cap amunt cardinal direcció nord punt
+↗️ fletxa cap amunt a la dreta direcció intercardinal nord-est
+➡️ fletxa cap a la dreta cardinal direcció est punt
+↘️ fletxa cap avall a la dreta direcció intercardinal sud-est
+⬇️ fletxa cap avall cardinal direcció punt sud
+↙️ fletxa cap avall a l’esquerra direcció intercardinal sud-oest
+⬅️ fletxa cap a l’esquerra cardinal direcció esquerra oest punt
+↖️ fletxa cap amunt a l’esquerra direcció intercardinal nord-oest
+↕️ fletxa cap amunt i avall
+↔️ fletxa cap a l’esquerra i la dreta esquerra
+↩️ fletxa dreta que gira cap a l’esquerra esquerra gir
+↪️ fletxa esquerra que gira cap a la dreta gir
+⤴️ fletxa dreta que gira cap amunt gir
+⤵️ fletxa dreta que gira cap avall gir
+🔃 fletxes que giren cap a la dreta actualitzar fletxa verticals en sentit horari gir tornar carregar
+🔄 botó de fletxes que giren cap a l’esquerra actualitzar nou déjà vu esquerra fletxa en sentit antihorari gir rebobinar
+🔙 fletxa amb la paraula back
+🔚 fletxa amb la paraula end
+🔛 fletxa amb la paraula on!
+🔜 fletxa amb la paraula soon aviat de camí torno
+🔝 fletxa amb la paraula top
+🛐 lloc de culte oració religió
+⚛️ símbol d’àtom atea ateisme ateu àtom
+🕉️ símbol d’om hindú hinduisme om religió
+✡️ estrella de david judaisme jueu jueva religió
+☸️ roda del dharma budisme budista religió
+☯️ yin-yang daoisme daoista difícil religió tao taoisme taoista total vides yin i yang
+✝️ creu llatina crist cristià cristiana cristianisme religió
+☦️ creu ortodoxa cristià cristiana cristianes cristians religió
+☪️ creixent lunar i estel estrella islam islamisme lluna musulmà ramadà religió
+☮️ símbol de la pau curació curatiu curativa pacífic pacífica pacifisme pacifista
+🕎 canelobre de set braços judaisme jueu jueva menorà religió
+🔯 estrella de sis puntes amb punt fortuna judaisme jueu jueva
+🪯 khanda fe religió sikh sikhisme
+♈ àries be horòscop marrà zodíac
+♉ taure bou brau horòscop toro zodíac
+♊ bessons gèmini horòscop zodíac
+♋ càncer cranc horòscop zodíac
+♌ lleó horòscop zodíac
+♍ verge horòscop virgo zodíac
+♎ balança bàscula horòscop justícia zodíac
+♏ escorpió escorpí horòscop zodíac
+♐ sagitari arquer horòscop zodíac
+♑ capricorn cabra horòscop zodíac
+♒ aquari aigua horòscop portador zodíac
+♓ peixos horòscop peix zodíac
+⛎ ofiüc portador serp serpentari zodíac
+🔀 botó de reproducció aleatòria creuada fletxa
+🔁 botó de repetició fletxa fletxes en sentit horari
+🔂 botó de repetició única fletxa fletxes en sentit horari una vegada
+▶️ botó de reproducció dreta fletxa cap a la reproduir triangle
+⏩ botó d’avançar ràpidament avançar doble dues fletxes fletxa
+⏭️ botó de pista següent escena fletxa triangle
+⏯️ botó de pausa o reproducció dreta fletxa posar en reproduir triangle
+◀️ botó de retrocedir esquerra fletxa cap a l’esquerra
+⏪ botó de retrocedir ràpidament doble dues fletxes fletxa
+⏮️ botó de pista anterior d’última escena fletxa triangle
+🔼 botó d’anar amunt d’apujar fletxa vermell
+⏫ botó d’anar amunt ràpidament d’apujar doble dues fletxes fletxa
+🔽 botó d’anar avall abaixar fletxa vermell
+⏬ botó d’anar avall ràpidament d’abaixar doble dues fletxes fletxa
+⏸️ botó de pausa doble dues barres posar en vertical
+⏹️ botó d’aturada aturada aturar quadrat
+⏺️ botó d’enregistrar cercle enregistrar
+⏏️ botó d’expulsar expulsar
+🎦 cinema càmera film pel·lícula
+🔅 botó d’atenuar la brillantor abaixar atenuar
+🔆 botó d’augmentar la brillantor apujar augmentar brillant clar llum
+📶 barres de cobertura comunicació mòbil senyal telèfon
+🛜 sense fil banda ampla connectivitat internet ordinador telèfon intel·ligent wi-fi xarxa
+📳 mode de vibració comunicació mòbil telèfon
+📴 telèfon mòbil desactivat apagat desconnectat
+♀️ símbol femení dona femella
+♂️ símbol masculí home mascle
+⚧️ símbol transgènere trans
+✖️ signe de multiplicar × cancel·lar multiplicació x
+➕ signe de sumar + matemàtiques més gruixut
+➖ signe de restar - − matemàtiques menys gruixut
+➗ signe de dividir ÷ divisió matemàtiques gruixut
+🟰 signe d’igual gran és igual a igualtat matemàtiques resposta gruixut
+♾️ infinit il·limitat per sempre universal
+‼️ signe d’exclamació doble ! !! exclamació puntuació
+⁉️ signe d’exclamació i d’interrogació ! !? ? exclamació interrogació pregunta amb puntuació
+❓ signe d’interrogació vermell ? interrogació puntuació
+❔ signe d’interrogació blanc ? interrogació perfilat puntuació
+❕ signe d’exclamació blanc ! exclamació perfilat puntuació
+❗ signe d’exclamació vermell ! exclamació puntuació
+〰️ guió ondulat puntuació
+💱 canvi de divisa banc diners moneda
+💲 signe de dòlar gran bilió càrrec cobrar diners divisa efectiu mil milions miliard milió moneda pagar
+⚕️ símbol mèdic asclepi esculapi medicina personal serp
+♻️ símbol de reciclatge reciclar
+⚜️ flor de lis cavallers
+🔱 marca de trident àncora eina emblema posidó vaixell
+📛 etiqueta identificadora identificació nom
+🔰 símbol japonès de principiant eina full galó groc verd
+⭕ cercle buit vermell gran gruixut o
+✅ botó de marca verificació ✓ arreglat completat fet marcat selecció
+☑️ casella amb marca de verificació ✓ fet marcat quadre selecció votació
+✔️ marca de verificació ✓ fet vistiplau gruixuda marcar marcat selecció
+❌ marca de creu × cancel·lar multiplicació multiplicar x
+❎ botó de creu × marca multiplicació multiplicar quadrat x
+➰ llaç arrissat bucle
+➿ bucle doble enrotllat llaç
+〽️ signe d’alternança alternança marca de la part
+✳️ asterisc de vuit radis *
+✴️ estrella de vuit puntes *
+❇️ espurna *
+©️ drets d’autor copyright
+®️ marca registrada
+™️ marca comercial registrada símbol de tm
+🫟 esquitx holi pintura taca vessament
+#️⃣ tecla: # tecla
+*️⃣ tecla: * tecla
+0️⃣ tecla: 0 tecla zero
+1️⃣ tecla: 1 tecla u
+2️⃣ tecla: 2 dos tecla
+3️⃣ tecla: 3 tecla tres
+4️⃣ tecla: 4 quatre tecla
+5️⃣ tecla: 5 cinc tecla
+6️⃣ tecla: 6 sis tecla
+7️⃣ tecla: 7 set tecla
+8️⃣ tecla: 8 tecla vuit
+9️⃣ tecla: 9 nou tecla
+🔟 tecla: 10 tecla
+🔠 botó de lletres llatines en majúscules abcd
+🔡 botó de lletres llatines en minúscules abcd entrada
+🔢 botó de números 1234 dígits entrada per introduir xifres
+🔣 botó de símbols 〒♪&% entrada per introduir
+🔤 botó de lletres llatines abc alfabet entrada
+🅰️ botó a (grup sanguini) grup sanguini
+🆎 botó ab (grup sanguini) grup sanguini
+🅱️ botó b (grup sanguini) grup sanguini
+🆑 botó cl esborrar quadre
+🆒 botó cool paraula quadre
+🆓 botó free paraula quadre
+ℹ️ informació i punt d’informació
+🆔 botó id identificació identitat símbol d’identificació
+Ⓜ️ lletra m en cercle encerclada
+🆕 botó new nou paraula quadre
+🆖 botó ng paraula quadre
+🅾️ botó o (grup sanguini) grup sanguini
+🆗 botó ok d’acord paraula
+🅿️ botó p aparcament lletra pàrquing
+🆘 botó sos ajuda auxili emergència socors
+🆙 botó amb la paraula up!
+🆚 botó vs contra versus vs.
+🈁 botó japonès "aquí" en katakana koko quadre
+🈂️ botó japonès "càrrec per servei" en katakana quadre sa
+🈷️ botó japonès "import mensual" "quantitat en ideograma kanji
+🈶 botó japonès "de pagament" ideograma kanji
+🈯 botó japonès "reservat" en ideograma kanji
+🉐 botó japonès "ganga" en ideograma kanji
+🈹 botó japonès "descompte" ideograma kanji quadre
+🈚 botó japonès "gratis" en ideograma kanji
+🈲 botó japonès "prohibit" en ideograma kanji prohibició prohibit
+🉑 botó japonès "acceptable" acceptable "acceptable en japonès" ideograma kanji
+🈸 botó japonès "aplicació" aplicar ideograma kanji
+🈴 botó japonès "qualificació d’aprovat" en ideograma kanji
+🈳 botó japonès "plaça lliure" en buit ideograma kanji plaça lliure
+㊗️ botó japonès "enhorabona" en enhorabona ideograma kanji
+㊙️ botó japonès "secret" en ideograma kanji
+🈺 botó japonès "negoci obert" en ideograma kanji obert
+🈵 botó japonès "cap plaça lliure" en cap lliure ideograma kanji ple
+🔴 cercle vermell circumferència vermella geometria
+🟠 cercle taronja circumferència geometria
+🟡 cercle groc circumferència groga geometria
+🟢 cercle verd circumferència verda geometria
+🔵 cercle blau circumferència blava geometria
+🟣 cercle lila circumferència morada geometria morat
+🟤 cercle marró circumferència geometria
+⚫ cercle negre circumferència negra geometria
+⚪ cercle blanc circumferència blanca geometria
+🟥 quadrat vermell roig targeta vermella
+🟧 quadrat taronja
+🟨 quadrat groc targeta groga
+🟩 quadrat verd
+🟦 quadrat blau
+🟪 quadrat lila morat violeta
+🟫 quadrat marró
+⬛ quadrat gran negre geometria
+⬜ quadrat gran blanc geometria
+◼️ quadrat mitjà negre geometria
+◻️ quadrat mitjà blanc geometria
+◾ quadrat negre petit-mitjà geometria
+◽ quadrat blanc petit-mitjà geometria
+▪️ quadrat negre petit geometria
+▫️ quadrat blanc petit geometria
+🔶 rombe gran taronja geometria
+🔷 rombe gran blau geometria
+🔸 rombe petit taronja geometria
+🔹 rombe petit blau geometria
+🔺 triangle vermell cap amunt geometria
+🔻 triangle vermell cap avall geometria
+💠 rombe amb punt flor geometria interior pètals
+🔘 botó d’opció geometria opció
+🔳 botó de quadrat blanc geometria perfilat
+🔲 botó de quadrat negre geometria
+🏁 bandera de quadres automobilisme banderes cursa curses cotxes esport joc meta motor nascar victòria
+🚩 bandera triangular banderí construcció golf pal
+🎌 banderes creuades celebració japó japoneses
+🏴 bandera negra oneig onejant
+🏳️ bandera blanca oneig
+🏳️‍🌈 bandera de l’arc sant martí arc bisexual gai gènere no binari lesbiana lgbt lgbtq lgbtqia orgull queer trans transgènere
+🏳️‍⚧️ bandera transgènere blanc blau cel rosa trans
+🏴‍☠️ bandera pirata botí jolly roger tresor
+🇦🇨 bandera: illa de l’ascensió bandera
+🇦🇩 bandera: andorra bandera
+🇦🇪 bandera: emirats àrabs units bandera
+🇦🇫 bandera: afganistan bandera
+🇦🇬 bandera: antigua i barbuda bandera
+🇦🇮 bandera: anguilla bandera
+🇦🇱 bandera: albània bandera
+🇦🇲 bandera: armènia bandera
+🇦🇴 bandera: angola bandera
+🇦🇶 bandera: antàrtida bandera
+🇦🇷 bandera: argentina bandera
+🇦🇸 bandera: samoa americana bandera
+🇦🇹 bandera: àustria bandera
+🇦🇺 bandera: austràlia bandera
+🇦🇼 bandera: aruba bandera
+🇦🇽 bandera: illes åland bandera
+🇦🇿 bandera: azerbaidjan bandera
+🇧🇦 bandera: bòsnia i hercegovina bandera
+🇧🇧 bandera: barbados bandera
+🇧🇩 bandera: bangladesh bandera
+🇧🇪 bandera: bèlgica bandera
+🇧🇫 bandera: burkina faso bandera
+🇧🇬 bandera: bulgària bandera
+🇧🇭 bandera: bahrain bandera
+🇧🇮 bandera: burundi bandera
+🇧🇯 bandera: benín bandera
+🇧🇱 bandera: saint-barthélemy bandera
+🇧🇲 bandera: bermudes bandera
+🇧🇳 bandera: brunei bandera
+🇧🇴 bandera: bolívia bandera
+🇧🇶 bandera: carib neerlandès bandera
+🇧🇷 bandera: brasil bandera
+🇧🇸 bandera: bahames bandera
+🇧🇹 bandera: bhutan bandera
+🇧🇻 bandera: illa bouvet bandera
+🇧🇼 bandera: botswana bandera
+🇧🇾 bandera: belarús bandera
+🇧🇿 bandera: belize bandera
+🇨🇦 bandera: canadà bandera
+🇨🇨 bandera: illes cocos (keeling) bandera
+🇨🇩 bandera: congo - kinshasa bandera
+🇨🇫 bandera: república centreafricana bandera
+🇨🇬 bandera: congo - brazzaville bandera
+🇨🇭 bandera: suïssa bandera
+🇨🇮 bandera: côte d’ivoire bandera
+🇨🇰 bandera: illes cook bandera
+🇨🇱 bandera: xile bandera
+🇨🇲 bandera: camerun bandera
+🇨🇳 bandera: xina bandera
+🇨🇴 bandera: colòmbia bandera
+🇨🇵 bandera: illa clipperton bandera
+🇨🇶 bandera: sark bandera
+🇨🇷 bandera: costa rica bandera
+🇨🇺 bandera: cuba bandera
+🇨🇻 bandera: cap verd bandera
+🇨🇼 bandera: curaçao bandera
+🇨🇽 bandera: illa christmas bandera
+🇨🇾 bandera: xipre bandera
+🇨🇿 bandera: txèquia bandera
+🇩🇪 bandera: alemanya bandera
+🇩🇬 bandera: diego garcia bandera
+🇩🇯 bandera: djibouti bandera
+🇩🇰 bandera: dinamarca bandera
+🇩🇲 bandera: dominica bandera
+🇩🇴 bandera: república dominicana bandera
+🇩🇿 bandera: algèria bandera
+🇪🇦 bandera: ceuta i melilla bandera
+🇪🇨 bandera: equador bandera
+🇪🇪 bandera: estònia bandera
+🇪🇬 bandera: egipte bandera
+🇪🇭 bandera: sàhara occidental bandera
+🇪🇷 bandera: eritrea bandera
+🇪🇸 bandera: espanya bandera
+🇪🇹 bandera: etiòpia bandera
+🇪🇺 bandera: unió europea bandera
+🇫🇮 bandera: finlàndia bandera
+🇫🇯 bandera: fiji bandera
+🇫🇰 bandera: illes falkland bandera
+🇫🇲 bandera: micronèsia bandera
+🇫🇴 bandera: illes fèroe bandera
+🇫🇷 bandera: frança bandera
+🇬🇦 bandera: gabon bandera
+🇬🇧 bandera: regne unit bandera
+🇬🇩 bandera: grenada bandera
+🇬🇪 bandera: geòrgia bandera
+🇬🇫 bandera: guaiana francesa bandera
+🇬🇬 bandera: guernsey bandera
+🇬🇭 bandera: ghana bandera
+🇬🇮 bandera: gibraltar bandera
+🇬🇱 bandera: groenlàndia bandera
+🇬🇲 bandera: gàmbia bandera
+🇬🇳 bandera: guinea bandera
+🇬🇵 bandera: guadalupe bandera
+🇬🇶 bandera: guinea equatorial bandera
+🇬🇷 bandera: grècia bandera
+🇬🇸 bandera: illes geòrgia del sud i sandwich bandera
+🇬🇹 bandera: guatemala bandera
+🇬🇺 bandera: guam bandera
+🇬🇼 bandera: guinea bissau bandera
+🇬🇾 bandera: guyana bandera
+🇭🇰 bandera: hong kong (rae xina) bandera
+🇭🇲 bandera: illes heard i mcdonald bandera
+🇭🇳 bandera: hondures bandera
+🇭🇷 bandera: croàcia bandera
+🇭🇹 bandera: haití bandera
+🇭🇺 bandera: hongria bandera
+🇮🇨 bandera: illes canàries bandera
+🇮🇩 bandera: indonèsia bandera
+🇮🇪 bandera: irlanda bandera
+🇮🇱 bandera: israel bandera
+🇮🇲 bandera: illa de man bandera
+🇮🇳 bandera: índia bandera
+🇮🇴 bandera: territori britànic de l’oceà índic bandera
+🇮🇶 bandera: iraq bandera
+🇮🇷 bandera: iran bandera
+🇮🇸 bandera: islàndia bandera
+🇮🇹 bandera: itàlia bandera
+🇯🇪 bandera: jersey bandera
+🇯🇲 bandera: jamaica bandera
+🇯🇴 bandera: jordània bandera
+🇯🇵 bandera: japó bandera
+🇰🇪 bandera: kenya bandera
+🇰🇬 bandera: kirguizstan bandera
+🇰🇭 bandera: cambodja bandera
+🇰🇮 bandera: kiribati bandera
+🇰🇲 bandera: comores bandera
+🇰🇳 bandera: saint kitts i nevis bandera
+🇰🇵 bandera: corea del nord bandera
+🇰🇷 bandera: corea del sud bandera
+🇰🇼 bandera: kuwait bandera
+🇰🇾 bandera: illes caiman bandera
+🇰🇿 bandera: kazakhstan bandera
+🇱🇦 bandera: lao bandera
+🇱🇧 bandera: líban bandera
+🇱🇨 bandera: saint lucia bandera
+🇱🇮 bandera: liechtenstein bandera
+🇱🇰 bandera: sri lanka bandera
+🇱🇷 bandera: libèria bandera
+🇱🇸 bandera: lesotho bandera
+🇱🇹 bandera: lituània bandera
+🇱🇺 bandera: luxemburg bandera
+🇱🇻 bandera: letònia bandera
+🇱🇾 bandera: líbia bandera
+🇲🇦 bandera: marroc bandera
+🇲🇨 bandera: mònaco bandera
+🇲🇩 bandera: moldàvia bandera
+🇲🇪 bandera: montenegro bandera
+🇲🇫 bandera: saint martin bandera
+🇲🇬 bandera: madagascar bandera
+🇲🇭 bandera: illes marshall bandera
+🇲🇰 bandera: macedònia del nord bandera
+🇲🇱 bandera: mali bandera
+🇲🇲 bandera: myanmar (birmània) bandera
+🇲🇳 bandera: mongòlia bandera
+🇲🇴 bandera: macau (rae xina) bandera
+🇲🇵 bandera: illes marianes del nord bandera
+🇲🇶 bandera: martinica bandera
+🇲🇷 bandera: mauritània bandera
+🇲🇸 bandera: montserrat bandera
+🇲🇹 bandera: malta bandera
+🇲🇺 bandera: maurici bandera
+🇲🇻 bandera: maldives bandera
+🇲🇼 bandera: malawi bandera
+🇲🇽 bandera: mèxic bandera
+🇲🇾 bandera: malàisia bandera
+🇲🇿 bandera: moçambic bandera
+🇳🇦 bandera: namíbia bandera
+🇳🇨 bandera: nova caledònia bandera
+🇳🇪 bandera: níger bandera
+🇳🇫 bandera: illa norfolk bandera
+🇳🇬 bandera: nigèria bandera
+🇳🇮 bandera: nicaragua bandera
+🇳🇱 bandera: països baixos bandera
+🇳🇴 bandera: noruega bandera
+🇳🇵 bandera: nepal bandera
+🇳🇷 bandera: nauru bandera
+🇳🇺 bandera: niue bandera
+🇳🇿 bandera: nova zelanda bandera
+🇴🇲 bandera: oman bandera
+🇵🇦 bandera: panamà bandera
+🇵🇪 bandera: perú bandera
+🇵🇫 bandera: polinèsia francesa bandera
+🇵🇬 bandera: papua nova guinea bandera
+🇵🇭 bandera: filipines bandera
+🇵🇰 bandera: pakistan bandera
+🇵🇱 bandera: polònia bandera
+🇵🇲 bandera: saint-pierre-et-miquelon bandera
+🇵🇳 bandera: illes pitcairn bandera
+🇵🇷 bandera: puerto rico bandera
+🇵🇸 bandera: territoris palestins bandera
+🇵🇹 bandera: portugal bandera
+🇵🇼 bandera: palau bandera
+🇵🇾 bandera: paraguai bandera
+🇶🇦 bandera: qatar bandera
+🇷🇪 bandera: reunió bandera
+🇷🇴 bandera: romania bandera
+🇷🇸 bandera: sèrbia bandera
+🇷🇺 bandera: rússia bandera
+🇷🇼 bandera: ruanda bandera
+🇸🇦 bandera: aràbia saudí bandera
+🇸🇧 bandera: illes salomó bandera
+🇸🇨 bandera: seychelles bandera
+🇸🇩 bandera: sudan bandera
+🇸🇪 bandera: suècia bandera
+🇸🇬 bandera: singapur bandera
+🇸🇭 bandera: santa helena bandera
+🇸🇮 bandera: eslovènia bandera
+🇸🇯 bandera: svalbard i jan mayen bandera
+🇸🇰 bandera: eslovàquia bandera
+🇸🇱 bandera: sierra leone bandera
+🇸🇲 bandera: san marino bandera
+🇸🇳 bandera: senegal bandera
+🇸🇴 bandera: somàlia bandera
+🇸🇷 bandera: surinam bandera
+🇸🇸 bandera: sudan del sud bandera
+🇸🇹 bandera: são tomé i príncipe bandera
+🇸🇻 bandera: el salvador bandera
+🇸🇽 bandera: sint maarten bandera
+🇸🇾 bandera: síria bandera
+🇸🇿 bandera: eswatini bandera
+🇹🇦 bandera: tristan da cunha bandera
+🇹🇨 bandera: illes turks i caicos bandera
+🇹🇩 bandera: txad bandera
+🇹🇫 bandera: terres australs antàrtiques franceses bandera
+🇹🇬 bandera: togo bandera
+🇹🇭 bandera: tailàndia bandera
+🇹🇯 bandera: tadjikistan bandera
+🇹🇰 bandera: tokelau bandera
+🇹🇱 bandera: timor-leste bandera
+🇹🇲 bandera: turkmenistan bandera
+🇹🇳 bandera: tunísia bandera
+🇹🇴 bandera: tonga bandera
+🇹🇷 bandera: turquia bandera
+🇹🇹 bandera: trinidad i tobago bandera
+🇹🇻 bandera: tuvalu bandera
+🇹🇼 bandera: taiwan bandera
+🇹🇿 bandera: tanzània bandera
+🇺🇦 bandera: ucraïna bandera
+🇺🇬 bandera: uganda bandera
+🇺🇲 bandera: illes menors allunyades dels estats units bandera
+🇺🇳 bandera: nacions unides bandera
+🇺🇸 bandera: estats units bandera
+🇺🇾 bandera: uruguai bandera
+🇺🇿 bandera: uzbekistan bandera
+🇻🇦 bandera: ciutat del vaticà bandera
+🇻🇨 bandera: saint vincent i les grenadines bandera
+🇻🇪 bandera: veneçuela bandera
+🇻🇬 bandera: illes verges britàniques bandera
+🇻🇮 bandera: illes verges dels estats units bandera
+🇻🇳 bandera: vietnam bandera
+🇻🇺 bandera: vanuatu bandera
+🇼🇫 bandera: wallis i futuna bandera
+🇼🇸 bandera: samoa bandera
+🇽🇰 bandera: kosovo bandera
+🇾🇪 bandera: iemen bandera
+🇾🇹 bandera: mayotte bandera
+🇿🇦 bandera: sud-àfrica bandera
+🇿🇲 bandera: zàmbia bandera
+🇿🇼 bandera: zimbàbue bandera
+🏴󠁧󠁢󠁥󠁮󠁧󠁿 bandera: anglaterra bandera
+🏴󠁧󠁢󠁳󠁣󠁴󠁿 bandera: escòcia bandera
+🏴󠁧󠁢󠁷󠁬󠁳󠁿 bandera: gal·les bandera

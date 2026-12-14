@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Camera Mockup</title>
+<style>
+@font-face{font-family:Inter;src:url(../assets/inter.woff2);font-weight:100 900}
+:root{--on:#D5DCFA;--sub:#A7AED2;--acc:#7AA2F7;--dark:#16161E;--chip:#2A2D3E;--rec:#F7768E}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+body{background:#1B1E33;color:var(--on);font:500 16px/1.5 Inter,sans-serif;display:flex;flex-wrap:wrap;gap:56px;justify-content:center;align-items:flex-start;padding:32px}
+.i{width:24px;height:24px;display:block}
+#body{width:423px;height:920px;background:#000;border:8px solid #2B2D33;border-radius:9px;box-shadow:0 20px 60px #0009,0 0 0 1px #5A5E69;padding:15px 10px 0;flex:none}
+#s{position:relative;width:387px;height:852px;background:#000;border-radius:13px 13px 15px 15px;overflow:hidden;user-select:none;touch-action:none}
+#notch{position:absolute;z-index:50;left:0;top:0;pointer-events:none}
+#vf{position:absolute;left:0;top:44px;width:387px;height:516px;border-radius:16px;overflow:hidden;background:#111;transition:height .28s cubic-bezier(.2,.8,.2,1),top .28s cubic-bezier(.2,.8,.2,1)}
+#vf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .2s}
+#s[data-ratio="16:9"] #vf,#s[data-mode=video] #vf{height:680px}#s[data-ratio="1:1"]:not([data-mode=video]) #vf{height:387px;top:108px}
+#grid{position:absolute;inset:0;opacity:0;transition:opacity .15s;background:linear-gradient(90deg,transparent calc(33.33% - .5px),#fff8 0,#fff8 calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),#fff8 0,#fff8 calc(66.66% + .5px),transparent 0),linear-gradient(transparent calc(33.33% - .5px),#fff8 0,#fff8 calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),#fff8 0,#fff8 calc(66.66% + .5px),transparent 0)}
+.grid #grid{opacity:1}
+#blink{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.top{position:absolute;top:10px;height:24px;z-index:5;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:650}.top .i{width:16px;height:16px}
+#focus{position:absolute;width:76px;height:76px;margin:-38px;border:1.5px solid #fff;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+#focus.on{opacity:1}#ev{position:absolute;width:32px;height:120px;margin:-60px 0 0 46px;opacity:0;transition:opacity .2s;pointer-events:none}#ev.on{opacity:1}
+#ev i{position:absolute;left:15px;top:0;width:2px;height:120px;border-radius:1px;background:#fff8}#ev b{position:absolute;left:4px;top:48px;width:24px;height:24px;color:#fff;filter:drop-shadow(0 0 3px #000)}
+#hint{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:#16161ECC;border-radius:16px;padding:4px 14px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s;white-space:nowrap;z-index:6;pointer-events:none}#hint.on{opacity:1}
+#qr{position:absolute;left:24px;right:24px;bottom:72px;height:56px;border-radius:20px;background:#16161EE6;display:none;align-items:center;gap:12px;padding:0 8px 0 16px;font-size:15px}#qr.on{display:flex}#qr span{flex:1;min-width:0}#qr small{display:block;color:var(--sub);font-size:12px;line-height:1.2}#qr button{height:40px;padding:0 16px;border-radius:20px;background:var(--acc);color:var(--dark);font-weight:650}
+#zoom{position:absolute;left:0;right:0;top:500px;display:flex;justify-content:center;z-index:6;transition:top .28s cubic-bezier(.2,.8,.2,1)}
+#zoom div{display:flex;gap:4px;background:#16161E8C;border-radius:24px;padding:4px}
+#zoom button{width:40px;height:40px;border-radius:50%;font-size:13px;font-weight:650;color:#fff}#zoom .on{background:#16161ECC;color:var(--acc)}
+#panel{position:absolute;left:0;right:0;bottom:0;height:292px;z-index:7}
+#s[data-mode=video] #panel,#s[data-ratio="16:9"] #panel{background:linear-gradient(#0000,#000A 18px,#000C)}#s[data-mode=video] #modes button:not(.on),#s[data-ratio="16:9"] #modes button:not(.on){color:var(--on)}
+#modes{position:absolute;top:8px;left:50%;display:flex;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+#modes button{width:78px;height:44px;font-weight:600;font-size:15px;color:var(--sub);transition:color .15s}#modes .on{color:var(--acc)}
+#row{position:absolute;top:64px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+#thumb{width:56px;height:56px;border-radius:16px;overflow:hidden;background:var(--chip)}#thumb img{width:100%;height:100%;object-fit:cover;display:block}#thumb.pop{animation:pop .26s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{0%{transform:scale(.6)}}
+#shut{position:relative;width:84px;height:84px;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center}
+#shut i{width:66px;height:66px;border-radius:50%;background:#fff;transition:transform .08s,border-radius .2s,width .2s,height .2s,background .2s}#shut.down i{transform:scale(.88)}
+#s[data-mode=video] #shut i,.rec #shut i{background:var(--rec)}.rec #shut i{width:34px;height:34px;border-radius:10px}
+#shut svg{position:absolute;inset:-8px;transform:rotate(-90deg)}#shut circle{fill:none;stroke:var(--acc);stroke-width:4;stroke-dasharray:277;stroke-dashoffset:277}
+.round{width:56px;height:56px;border-radius:50%;background:var(--chip);display:flex;align-items:center;justify-content:center}.round:active{background:var(--acc);color:var(--dark)}
+#tools{position:absolute;top:176px;left:16px;right:16px;display:flex;gap:8px}
+#tools button{flex:1;height:64px;border-radius:20px;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--on)}#tools .i{width:22px;height:22px}#tools .set{background:var(--acc);color:var(--dark)}#tools button:active{filter:brightness(1.15)}
+#s[data-mode=video] #tools button,#s[data-ratio="16:9"] #tools button,#s[data-mode=video] .round,#s[data-ratio="16:9"] .round{background-color:#2A2D3ECC}#s #tools button.set{background:var(--acc)}
+#pro{position:absolute;top:176px;left:16px;right:16px;display:none}#s[data-mode=pro] #pro{display:block}#s[data-mode=pro] #tools{display:none}
+#pro .tabs{display:flex;gap:8px}#pro .tabs button{flex:1;height:44px;border-radius:16px;background:var(--chip);font-size:12px;line-height:1.25;color:var(--sub)}#pro .tabs b{display:block;color:var(--on);font-size:14px;font-weight:650}#pro .tabs .on{box-shadow:inset 0 0 0 2px var(--acc)}
+#dial{position:relative;height:40px;margin-top:6px;border-radius:16px;overflow:hidden;background:var(--chip);touch-action:none;cursor:ew-resize}#dial i{position:absolute;inset:10px 0;background:repeating-linear-gradient(90deg,var(--sub) 0 1.5px,transparent 0 12px)}#dial::after{content:"";position:absolute;left:50%;top:5px;bottom:5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--acc)}
+.homebar{position:absolute;bottom:7px;left:50%;width:130px;height:4px;margin-left:-65px;border-radius:2px;background:#fff;z-index:40;pointer-events:none}
+#roll{position:absolute;inset:0;background:#000;z-index:30;transform:translateY(100%);visibility:hidden;transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility .26s}#roll.on{transform:none;visibility:visible}
+#strip{position:absolute;top:110px;left:0;height:516px;display:flex;transition:transform .24s cubic-bezier(.2,.8,.2,1)}#strip img{width:387px;height:516px;object-fit:cover}
+#roll .head{position:absolute;top:36px;left:16px;right:16px;display:flex;align-items:center;gap:12px}#roll .head .round{width:44px;height:44px}#roll .head span{line-height:1.25}#roll .head small{display:block;color:var(--sub);font-size:13px}
+#roll .acts{position:absolute;left:16px;right:16px;bottom:40px;display:flex;gap:8px}#roll .acts button{flex:1;height:64px;border-radius:20px;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600}#roll .acts .on{color:var(--rec)}
+aside{width:400px;max-width:100%}h1{font-size:28px;line-height:1.2}h2{font-size:18px;margin:28px 0 8px}aside p{color:var(--sub);margin-top:8px}ul{padding-left:20px}li{margin:6px 0;color:var(--sub)}li b{color:var(--on);font-weight:650}
+.demo{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.demo button{height:44px;padding:0 18px;border-radius:22px;background:#32374F;font-weight:600}.demo button:hover{background:#3E4563}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<div id="body"><div id="s" data-mode="photo" data-ratio="4:3">
+ <svg id="notch" width="387" height="852" viewBox="0 0 1032 2272"><path d="M272 0A38 38 0 0 1 310 38A28 28 0 0 0 338 66H696A28 28 0 0 0 724 38A38 38 0 0 1 762 0Z" fill="#000"/><circle cx="517" cy="20" r="20" fill="#0B0D12" stroke="#23262E" stroke-width="5"/></svg>
+ <div class="top" id="tl" style="left:18px"></div><div class="top" style="right:18px" id="tr">1,240 left</div>
+ <div id="vf"><img id="view" alt="" src="photos/1.jpg" draggable="false"><div id="grid"></div><div id="focus"></div><div id="ev"><i></i><b>{{filled/sun}}</b></div><div id="qr">{{outline/qrcode}}<span>sailfishos.org<small>QR Code</small></span><button>Open</button></div><div id="blink"></div></div>
+ <div id="hint" role="status"></div>
+ <div id="zoom"><div><button data-z=".5">.5</button><button data-z="1" class="on">1×</button><button data-z="2">2</button><button data-z="5">5</button></div></div>
+ <div id="panel">
+  <div id="modes"><button data-m="video">Video</button><button data-m="photo" class="on">Photo</button><button data-m="night">Night</button><button data-m="pro">Pro</button></div>
+  <div id="row"><button id="thumb" aria-label="Last Photo"><img alt="" src="photos/7.jpg"></button><button id="shut" aria-label="Take Photo"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="44"/></svg><i></i></button><button class="round" id="flip" aria-label="Switch Camera">{{outline/refresh}}</button></div>
+  <div id="tools"><button data-t="flash">{{outline/bolt}}<span>Auto</span></button><button data-t="timer">{{outline/stopwatch}}<span>Off</span></button><button data-t="ratio">{{outline/aspect-ratio}}<span>4:3</span></button><button data-t="grid">{{outline/grid-3x3}}<span>Grid</span></button><button data-t="set">{{outline/settings}}<span>More</span></button></div>
+  <div id="pro"><div class="tabs"></div><div id="dial"><i></i></div></div>
+ </div>
+ <div id="roll"><div class="head"><button class="round" id="back" aria-label="Back to Camera">{{outline/chevron-left}}</button><span id="when"></span></div><div id="strip"></div><div class="acts"><button>{{outline/share-2}}Share</button><button id="fav">{{outline/heart}}Favorite</button><button>{{outline/adjustments}}Edit</button><button id="del">{{outline/trash}}Delete</button></div></div>
+ <div class="homebar"></div>
+</div></div>
+<aside><h1>Camera</h1><p>A clickable mockup in the phone's real proportions. The photos are samples and nothing is recorded.</p>
+<h2>Try It</h2><ul>
+<li><b>Take a photo:</b> press the shutter, as fast as you like.</li>
+<li><b>Video at once:</b> hold the shutter in Photo mode. Let go to stop.</li>
+<li><b>Change mode:</b> swipe left or right over the picture.</li>
+<li><b>Zoom:</b> tap a number, or drag over the numbers. The mouse wheel stands in for pinching.</li>
+<li><b>Focus and brightness:</b> tap the picture, then drag up or down.</li>
+<li><b>Switch camera:</b> the round button, or double-tap the picture.</li>
+<li><b>Look at photos:</b> tap the small picture. Swipe sideways, and down to go back.</li></ul>
+<div class="demo"><button id="showqr">Show a QR Code</button><button id="scene">Other Scene</button></div>
+<h2>The Idea</h2><ul>
+<li><b>Everything in thumb reach.</b> Nothing to press at the top, next to the notch there is only information.</li>
+<li><b>Never wait.</b> The photo is taken on touch and saved in the background. The shutter is never locked.</li>
+<li><b>Four modes, no menus.</b> What you change often is one tap away, with its value on the button.</li>
+<li><b>QR codes by themselves,</b> in Photo mode, without a separate app.</li></ul></aside>
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],S=$("#s"),M=["video","photo","night","pro"];
+let mode="photo",zoom=1,front=false,ev=0,scene=1,rec=0,recAt=0,roll=[7,2,3,4,8],at=0,busy=false;
+const T={flash:["Auto","On","Off"],timer:["Off","3 s","10 s"],ratio:["4:3","16:9","1:1"],grid:["Grid","Grid"]},v={flash:0,timer:0,ratio:0,grid:0};
+const P={iso:["ISO",["Auto",50,100,200,400,800,1600,3200]],time:["Shutter",["Auto","1/1000","1/250","1/60","1/15","1/4","1 s","4 s"]],wb:["White",["Auto","3200 K","4500 K","5500 K","6500 K","7500 K"]],foc:["Focus",["Auto","10 cm","30 cm","1 m","3 m","∞"]]},pv={iso:0,time:0,wb:0,foc:0};let pk="iso";
+const wait=ms=>new Promise(r=>setTimeout(r,ms));let ht;
+function hint(t,ms=1200){$("#hint").textContent=t;$("#hint").classList.add("on");clearTimeout(ht);ht=setTimeout(()=>$("#hint").classList.remove("on"),ms)}
+function look(){const px=[0,-.25,-.5,-.75,0,.2,.45,.7][pv.iso]||0,e=mode=="pro"?px+pv.time*.12-(pv.time?.4:0):0;
+ $("#view").src=`photos/${front?6:scene}.jpg`;$("#view").style.transform=`scale(${Math.max(1,zoom*1.35/(zoom<1?1.35*zoom:1))}) ${front?"scaleX(-1)":""}`;
+ $("#view").style.filter=`brightness(${Math.max(.25,(mode=="night"?.5:1)*(1+ev*.6+e))}) ${mode=="pro"&&pv.wb?`sepia(${Math.abs(pv.wb-3)*.12}) hue-rotate(${(3-pv.wb)*6}deg)`:""}`}
+function draw(){S.dataset.mode=mode;S.dataset.ratio=T.ratio[v.ratio];S.classList.toggle("grid",!!v.grid);
+ const n=M.indexOf(mode);$("#modes").style.transform=`translateX(${-(n*78+39)}px)`;$$("#modes button").forEach(b=>b.classList.toggle("on",b.dataset.m==mode));
+ const tall=mode=="video"||v.ratio==1;$("#zoom").style.top=(v.ratio==2&&mode!="video"?439:500)+"px";
+ $$("#zoom button").forEach(b=>{const z=+b.dataset.z,best=$$("#zoom button").map(x=>+x.dataset.z).filter(x=>x<=zoom+.01).pop()||.5,on=z==best;b.classList.toggle("on",on);b.textContent=on?(+zoom.toFixed(1)+"×").replace(/^0/,""):(""+z).replace(/^0/,"")});
+ $$("#tools button").forEach(b=>{const k=b.dataset.t;if(T[k]){b.querySelector("span").textContent=T[k][v[k]];b.classList.toggle("set",k=="flash"?v[k]==1:v[k]>0)}});
+ $("#tl").innerHTML=rec?`<span style="color:var(--rec)">●</span> ${clock()}`:mode=="night"?"Night 2 s":mode=="video"?"1440p 30":"12 MP";
+ $("#tr").textContent=mode=="video"?"3 h left":"1,240 left";
+ $("#pro .tabs").innerHTML=Object.entries(P).map(([k,[n,o]])=>`<button data-p="${k}" class="${k==pk?"on":""}">${n}<b>${o[pv[k]]}</b></button>`).join("");$("#dial i").style.backgroundPositionX=-pv[pk]*36+"px";look()}
+const clock=()=>{const s=Math.floor((Date.now()-recAt)/1e3);return `${Math.floor(s/60)}:${(""+s%60).padStart(2,"0")}`};
+function setMode(m){if(rec)return;mode=m;draw()}
+async function shoot(){if(busy)return;const sec=[0,3,10][v.timer];
+ if(sec){busy=true;for(let i=sec;i;i--){hint(i,1100);await wait(1000)}busy=false}
+ if(mode=="night"){busy=true;hint("Hold Still",2000);const c=$("#shut circle");c.style.transition="stroke-dashoffset 2s linear";c.style.strokeDashoffset=0;await wait(2000);c.style.transition="none";c.style.strokeDashoffset=277;busy=false}
+ $("#blink").animate([{opacity:.75},{opacity:0}],{duration:110});roll.unshift(front?6:scene);$("#thumb img").src=$("#view").src;const t=$("#thumb");t.classList.remove("pop");t.offsetWidth;t.classList.add("pop")}
+function record(on){if(on==!!rec)return;if(on){recAt=Date.now();rec=setInterval(()=>draw(),500);S.classList.add("rec")}else{clearInterval(rec);rec=0;S.classList.remove("rec");roll.unshift(front?6:scene);$("#thumb img").src=$("#view").src;hint("Video Saved")}draw()}
+let hold,held=false;const sh=$("#shut");
+sh.onpointerdown=e=>{sh.setPointerCapture(e.pointerId);sh.classList.add("down");held=false;if(mode=="photo")hold=setTimeout(()=>{held=true;record(true)},380)};
+sh.onpointerup=()=>{sh.classList.remove("down");clearTimeout(hold);if(held)record(false);else if(mode=="video")record(!rec);else shoot()};sh.onpointercancel=()=>{sh.classList.remove("down");clearTimeout(hold);if(held)record(false)};
+sh.onkeydown=e=>{if(e.key==" "||e.key=="Enter"){e.preventDefault();if(!e.repeat)mode=="video"?record(!rec):shoot()}};
+$("#modes").onclick=e=>e.target.dataset.m&&setMode(e.target.dataset.m);
+$("#tools").onclick=e=>{const k=e.target.closest("button")?.dataset.t;if(!k)return;if(k=="set")return hint("Location, Sounds, Photo Size…");v[k]=(v[k]+1)%T[k].length;draw();hint({flash:"Flash ",timer:"Timer ",ratio:"Size ",grid:"Grid "}[k]+(k=="grid"?v[k]?"On":"Off":T[k][v[k]]))};
+const flip=()=>{if(rec)return;front=!front;zoom=1;$("#view").animate([{filter:"blur(14px)",opacity:.4},{filter:"blur(0)",opacity:1}],{duration:220});draw()};$("#flip").onclick=flip;
+let zx,zz,moved;const Z=$("#zoom div");Z.onpointerdown=e=>{zx=e.clientX;zz=zoom;moved=false};
+addEventListener("pointermove",e=>{if(zx==null)return;const d=e.clientX-zx;if(Math.abs(d)>6)moved=true;if(moved){zoom=Math.min(8,Math.max(.5,zz*Math.pow(2,d/60)));draw()}});
+addEventListener("pointerup",e=>{if(zx!=null&&!moved&&e.target.dataset?.z){zoom=+e.target.dataset.z;draw()}zx=null});
+const V=$("#vf");let d0,last=0,ft;V.onwheel=e=>{e.preventDefault();zoom=Math.min(8,Math.max(.5,zoom*(e.deltaY<0?1.1:1/1.1)));draw()};
+V.onpointerdown=e=>{if(e.target.closest("#qr"))return;V.setPointerCapture(e.pointerId);const r=V.getBoundingClientRect();d0={x:e.clientX,y:e.clientY,l:e.clientX-r.left,t:e.clientY-r.top,ev,way:0,f:$("#focus").classList.contains("on")}};
+V.onpointermove=e=>{if(!d0)return;const dx=e.clientX-d0.x,dy=e.clientY-d0.y;if(!d0.way&&Math.hypot(dx,dy)>8)d0.way=Math.abs(dx)>Math.abs(dy)?1:2;if(d0.way==2&&d0.f){ev=Math.max(-1,Math.min(1,d0.ev-dy/160));$("#ev b").style.top=48-ev*48+"px";fade();look()}};
+function fade(){clearTimeout(ft);ft=setTimeout(()=>{$("#focus").classList.remove("on");$("#ev").classList.remove("on")},2600)}
+V.onpointerup=e=>{if(!d0)return;const dx=e.clientX-d0.x,q=d0;d0=null;if(q.way==1){const n=M.indexOf(mode)+(dx<0?1:-1);if(M[n])setMode(M[n]);return}if(q.way)return;const now=Date.now();if(now-last<280){last=0;$("#focus").classList.remove("on");$("#ev").classList.remove("on");return flip()}last=now;ev=0;$("#ev b").style.top="48px";for(const i of ["#focus","#ev"]){$(i).style.left=q.l+(i=="#ev"&&q.l>290?-124:0)+"px";$(i).style.top=q.t+"px";$(i).classList.add("on")}$("#focus").animate([{transform:"scale(1.4)"},{transform:"none"}],{duration:180,easing:"cubic-bezier(.2,.8,.2,1)"});fade();look()};
+$("#pro .tabs").onclick=e=>{const b=e.target.closest("button");if(b){pk=b.dataset.p;draw()}};let px,pv0;$("#dial").onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);px=e.clientX;pv0=pv[pk]};$("#dial").onpointermove=e=>{if(px==null)return;pv[pk]=Math.max(0,Math.min(P[pk][1].length-1,Math.round(pv0-(e.clientX-px)/36)));draw()};$("#dial").onpointerup=()=>px=null;
+function rolls(){$("#strip").innerHTML=roll.map(i=>`<img alt="" draggable="false" src="photos/${i}.jpg">`).join("");$("#strip").style.transform=`translateX(${-at*387}px)`;$("#when").innerHTML=`${at?"Earlier Today":"Just Now"}<small>${at+1} of ${roll.length}</small>`;$("#fav").classList.remove("on")}
+$("#thumb").onclick=()=>{if(rec)return;at=0;rolls();$("#roll").classList.add("on")};const close=()=>$("#roll").classList.remove("on");$("#back").onclick=close;$("#fav").onclick=e=>e.currentTarget.classList.toggle("on");
+$("#del").onclick=()=>{if(roll.length<2)return hint("Last Sample Photo");roll.splice(at,1);at=Math.min(at,roll.length-1);$("#thumb img").src=`photos/${roll[0]}.jpg`;rolls()};
+let r0;$("#strip").onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);r0=[e.clientX,e.clientY]};$("#strip").onpointerup=e=>{if(!r0)return;const dx=e.clientX-r0[0],dy=e.clientY-r0[1];r0=null;if(dy>70&&dy>Math.abs(dx))return close();if(Math.abs(dx)>40){at=Math.max(0,Math.min(roll.length-1,at+(dx<0?1:-1)));rolls()}};
+$("#showqr").onclick=()=>{setMode("photo");$("#qr").classList.toggle("on")};$("#qr button").onclick=()=>{$("#qr").classList.remove("on");hint("Opens in the Browser")};$("#scene").onclick=()=>{scene=[1,2,3,4,7,8][([1,2,3,4,7,8].indexOf(scene)+1)%6];front=false;draw()};
+const want=new URLSearchParams(location.search);if(want.get("mode"))mode=want.get("mode");if(want.get("scene"))scene=+want.get("scene");draw();if(want.has("roll"))$("#thumb").click();
+</script></html>

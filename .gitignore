@@ -1,0 +1,35 @@
+# Jolla's own files and anything made from them: never in the repo
+/stock-*/
+/phone/build/
+/home/build/
+/design/assets/stock/
+/design/screens/
+/design/progress/
+/design/wallpapers/*.jpg
+__pycache__/
+/design/assets/*.jpg
+/phone/package/sync/target/
+
+# What builds on Jolla's interface quotes it: it stays on this computer, in a repository of its own (C:/src/jolla-private/sharan.git, see private.py)
+/phone/patch.py
+/phone/silica.py
+/phone/settings.py
+/phone/people.py
+/phone/texts.py
+/phone/looks.py
+/phone/original.py
+/phone/stock.py
+/phone/keyboard/keyboard.py
+/phone/keyboard/trial.py
+/phone/keyboard/test.js
+/phone/keyboard/trial/
+/phone/keyboard/qml/
+/phone/silica/
+/phone/settings/
+/phone/package/settings/
+/phone/Remote.qml
+/phone/FakeDialog.qml
+/phone/test_drawn.py
+/private.py
+/design/readme/preview.html
+/test.py

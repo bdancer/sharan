@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jolla home screen mock</title>
+<link rel="stylesheet" href="mock.css">
+<body>
+<main>
+  <div id="stage"><div id="phone"><div id="screen" aria-label="Phone screen">
+    <div id="wall"></div>
+    <div id="home">
+      <div id="pager"></div>
+      <button id="dots" aria-label="Search"></button>
+      <div id="dock"></div>
+    </div>
+    <div id="dim"></div>
+    <div id="folder" class="sheet"><h2></h2><div id="fgrid"></div></div>
+    <div id="search" class="sheet"><label><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input placeholder="Search" aria-label="Search apps"></label><div id="results"></div></div>
+    <div id="wins"></div>
+    <div id="lock"><div id="lclock"></div><div class="notes"></div>
+      <div id="lbtns"><button data-do="torch" aria-label="Torch"></button><button data-do="cam" aria-label="Camera"></button></div></div>
+    <div id="nc" class="pull"><div class="pclock"></div><div class="notes"></div></div>
+    <div id="cc" class="pull"></div>
+    <div id="menu"></div>
+    <div id="ghost"></div>
+    <div id="toast" role="status"></div>
+    <div id="status"><span id="time"></span><span id="done" role="button" tabindex="0">Done</span><svg viewBox="0 0 70 14" id="sicons"><g fill="currentColor"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="4.6" y="6.5" width="3" height="6.5" rx="1"/><rect x="9.2" y="4" width="3" height="9" rx="1"/><rect x="13.8" y="1.5" width="3" height="11.5" rx="1"/><path d="M30 12.6l2.6-3.1a4 4 0 0 0-5.2 0z"/><rect x="44" y="3.2" width="15" height="7.6" rx="2"/><rect x="65" y="5" width="1.8" height="4" rx=".9"/></g><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M25.2 7a7.3 7.3 0 0 1 9.6 0M22.8 4a11 11 0 0 1 14.4 0"/><rect x="42" y="1.2" width="21.4" height="11.6" rx="3.8" stroke-width="1.1" opacity=".6"/></g></svg></div>
+    <div id="cutout"></div>
+    <div id="bar"></div>
+    <div id="finger"></div>
+  </div></div></div>
+  <section id="side">
+    <h1>Your new home screen</h1>
+    <p>Use the phone with your mouse as if it were your finger. Click a row to watch the gesture.</p>
+    <table><thead><tr><th>You want to</th><th>New gesture</th><th>Sailfish today</th></tr></thead><tbody id="gest"></tbody></table>
+    <div id="opts">
+      <fieldset><legend>App icons</legend><label><input type="radio" name="ic" value="tile" checked>One shape for all</label><label><input type="radio" name="ic" value="stock">Jolla's originals</label></fieldset>
+      <fieldset><legend>Wallpaper</legend><label><input type="radio" name="wp" value="ruska" checked>Ruska (yours now)</label><label><input type="radio" name="wp" value="glacial">Glacial</label><label><input type="radio" name="wp" value="silent">Silent</label></fieldset>
+    </div>
+  </section>
+</main>
+<script src="mock.js"></script>
+</body>
+</html>

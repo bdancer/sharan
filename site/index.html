@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Sharan for Sailfish OS</title>
+<meta name="description" content="A home screen, Settings, Browser, Camera and Gallery for Sailfish OS.">
+<meta property="og:title" content="Sharan for Sailfish OS">
+<meta property="og:description" content="A home screen, Settings, Browser, Camera and Gallery for Sailfish OS.">
+<meta property="og:image" content="https://sailfish.bnblab.io/hero.webp">
+<link rel="icon" href="sharan.png">
+<style>
+@font-face { font-family: Inter; src: url(inter.woff2); font-weight: 100 900; font-display: swap }
+* { box-sizing: border-box }
+html, body { overflow-x: clip }       /* nothing scrolls sideways, whatever the browser and its text size */
+body { margin: 0; background: #16161e; color: #d5dcfa; font: 500 17px/1.55 Inter, sans-serif }
+main { max-width: 880px; margin: auto; padding: 24px 20px 64px }
+header { display: flex; gap: 20px; align-items: center; margin-bottom: 12px }
+header img { width: 64px; height: 64px }
+header p { margin: 2px 0 0 }
+h1 { font-size: clamp(26px, 6vw, 32px); line-height: 1.15; margin: 0 }
+h2 { font-size: 28px; line-height: 1.2; margin: 0 0 4px }
+h3 { font-size: 20px; margin: 40px 0 4px }
+section { padding-top: 64px; scroll-margin-top: 16px }
+p { margin: 8px 0; max-width: 62ch; color: #a9b1d6 }
+.hero { display: block; width: 100%; height: auto; border-radius: 24px; margin-top: 20px }
+/* the first picture ends with the window: its own background goes on beside it */
+#home { padding-top: 24px; scroll-margin-top: 58px }
+#home p { margin: 4px 0 }
+.first { max-height: max(320px, calc(100svh - 312px)); object-fit: contain; background: linear-gradient(#434e8a, #181c2f); margin-top: 16px }
+.strip { margin: 20px -20px 0; padding: 0 20px }
+.strip .hero { margin-top: 0 }
+#home .strip:first-of-type { margin-top: 16px }
+nav { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; margin: 0 -20px; padding: 10px 20px; background: #16161e }
+/* more tabs than fit in one row take a second one */
+nav a { flex: none; padding: 10px 16px; border-radius: 22px; color: #a9b1d6; text-decoration: none }
+nav a:hover { color: #d5dcfa }
+nav a[aria-current] { background: #7aa2f7; color: #16161e; font-weight: 650 }
+html { scroll-behavior: smooth }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+a { color: #7aa2f7 }
+kbd { font: inherit; font-weight: 650; color: #d5dcfa; white-space: nowrap }       /* something to type: never broken at a hyphen */
+/* as in guide.css: never wider than the page. Every command is a <code>: what does not fit goes on indented below it */
+pre { background: #20222f; border-radius: 16px; padding: 16px 20px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.7 }
+pre.cmd { white-space: normal }
+pre.cmd code { display: block; white-space: pre-wrap; font: inherit; padding-left: 2ch; text-indent: -2ch }
+pre.cmd code + code { margin-top: 6px }
+pre.cmd span { display: inline-block; max-width: 100%; text-indent: 0 }       /* a word of a command, made by the script below: it is not broken at its hyphen */
+.get { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: #20222f; border-radius: 20px; margin-top: 20px }
+.get > img { width: 56px; height: 56px }
+.get > div { flex: 1; min-width: 0 }
+.get b, .get > div > span { display: block }
+.get b { color: #d5dcfa; font-weight: 650 }
+.get > small { font-size: 15px; color: #a9b1d6; white-space: nowrap }
+.button { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0 10px; align-items: baseline; margin-top: 14px; padding: 11px 24px; border-radius: 24px; background: #7aa2f7; color: #16161e; font-weight: 650; text-decoration: none }
+.button span { font-weight: 500 }
+.button:hover { background: #9ab8fa }
+.file { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; margin-top: 6px; font-size: 15px; color: #a9b1d6 }
+.file span { overflow-wrap: anywhere }
+.file summary { padding: 6px 0; color: #7aa2f7; cursor: pointer }
+.file details[open] { flex-basis: 100% }
+.file code { display: block; font: 13px/1.7 ui-monospace, Consolas, monospace; overflow-wrap: anywhere }
+footer { margin-top: 56px; font-size: 15px }
+@media (max-width: 600px) {
+  .get { flex-wrap: wrap }
+  .get > small { margin: -8px 0 0 72px; flex-basis: 100% }
+  /* nothing scrolls sideways: the pictures are as wide as the screen, and the tabs take more rows */
+  .strip { padding: 0 8px }
+  nav { position: static; flex-wrap: wrap; gap: 0; padding: 10px 20px 10px 10px }
+  nav a { padding: 8px 10px; font-size: 15px }
+}
+</style>
+<main>
+<header><img src="sharan.png" alt=""><div><h1>Sharan</h1><p>A home screen, Settings, Browser, Camera and Gallery for Sailfish OS.</p></div></header>
+<nav aria-label="Sections"><a href="#home">Home Screen</a><a href="#settings">Settings</a><a href="#keyboard">Keyboard</a><a href="#browser">Browser</a><a href="#camera">Camera</a><a href="#gallery">Gallery</a><a href="#install">Install</a></nav>
+<section id="home">
+<h2>Home Screen</h2>
+<p>Swipe up to go home. The forecast is one tap away, search finds an app as you type, and what you missed waits behind one swipe.</p>
+<div class="strip"><img class="hero first" src="hero.webp" width="1600" height="1040" alt="The home screen, the lock screen and the quick controls"></div>
+<div class="strip"><img class="hero" src="more.webp" width="1600" height="1040" loading="lazy" alt="The weather, the search and the notifications"></div>
+<h3>12 Themes</h3>
+<p>Home screen, Settings and all Sharan apps change together, and every theme brings its own wallpapers.</p>
+<div class="strip"><img class="hero" src="themes.webp" width="1600" height="1040" loading="lazy" alt="The theme chooser between a home screen in Gruvbox Dark and one with drawn icons"></div>
+<div class="strip"><img class="hero" src="five.webp" width="1600" height="720" loading="lazy" alt="The same home screen in Tokyo Night, Nord, Gruvbox Dark, Catppuccin Mocha and GitHub Light"></div>
+<h3>Easy to Undo</h3>
+<p>It is an early version that one phone uses so far. It starts as a trial of three minutes, and the original home screen stays on the phone. When the new one doesn't start, the original comes back by itself. <a href="install.html#home">How to turn it on and off</a></p>
+<div class="get"><img src="sharan.png" alt=""><div><b>Sharan</b><span>Home screen, lock screen, notifications, quick controls, weather, keyboard and Settings. <a href="https://github.com/bdancer/sharan">Source code</a></span>{{sharan}}</div><small data-package="sharan"></small></div>
+</section>
+<section id="settings">
+<h2>Settings</h2>
+<p>Wi-Fi, display, sound, battery and the rest in one place, with one search for all of it. It comes with the <a href="#home">home screen</a>, and also works beside the original one. This is an early version too.</p>
+<div class="strip"><img class="hero" src="settings.webp" width="1600" height="1040" loading="lazy" alt="Battery, the first page, themes and wallpapers"></div>
+</section>
+<section id="keyboard">
+<h2>Keyboard</h2>
+<p>It offers words as you type, and changes one only when you tap it. Slide on the space bar to move the cursor. Emoji are one tap away, with search, and the keys have the colors of your theme. It has 56 layouts, and the globe key switches between the ones you turn on.</p>
+<div class="strip"><img class="hero" src="keyboard.webp" width="1600" height="1040" loading="lazy" alt="Emoji, and letters with three words to choose from"></div>
+<p>It is Sharan's own, written from nothing, and comes with the home screen. The original keyboard is one command away: <kbd>sharan keyboard off</kbd>.</p>
+</section>
+<section id="browser">
+<h2>Browser</h2>
+<p>The address, the tabs and the menu are at the bottom, where your thumb is. Ads are blocked.</p>
+<div class="strip"><img class="hero" src="browser.webp" width="1600" height="1040" loading="lazy" alt="Six open tabs, the article about the carp with the address bar below it, and the switch of the ad blocker"></div>
+<div class="get"><img src="browser.png" alt=""><div><b>Sharan Browser</b><span>Built on Helium, a Chromium browser. <a href="https://github.com/bdancer/sharan_browser">Source code</a></span>{{sharan-browser}}</div><small data-package="sharan-browser"></small></div>
+</section>
+<section id="camera">
+<h2>Camera</h2>
+<p>Tap, and the photo is taken. Videos and manual controls are one swipe away.</p>
+<div class="strip"><img class="hero" src="camera.webp" width="1600" height="1040" loading="lazy" alt="Video mode, Photo mode and Pro mode"></div>
+<div class="get"><img src="camera.png" alt=""><div><b>Sharan Camera</b><span>Photos, videos and manual controls. <a href="https://github.com/bdancer/sharan_camera">Source code</a></span>{{sharan-camera}}</div><small data-package="sharan-camera"></small></div>
+</section>
+<section id="gallery">
+<h2>Gallery</h2>
+<p>Your photos by day and by album. Swipe, zoom, and choose many at once.</p>
+<div class="strip"><img class="hero" src="gallery.webp" width="1600" height="1040" loading="lazy" alt="Photos by day, one photo on the whole screen, and the albums"></div>
+<div class="get"><img src="gallery.png" alt=""><div><b>Sharan Gallery</b><span>Photos, videos and albums. <a href="https://github.com/bdancer/sharan_gallery">Source code</a></span>{{sharan-gallery}}</div><small data-package="sharan-gallery"></small></div>
+</section>
+<section id="install">
+<h2>Install</h2>
+<p>Download the files above on the phone, or add the package source in the phone's Terminal and get updates too. <a href="install.html">All steps</a></p>
+<pre class="cmd"><code>devel-su ssu ar sharan https://sailfish.bnblab.io/</code>
+<code>devel-su ssu ur</code>
+<code>devel-su pkcon refresh</code>
+<code>devel-su pkcon install sharan sharan-browser sharan-camera sharan-gallery</code></pre>
+<p>The apps are there right away. The home screen stays off until you turn it on, without <kbd>devel-su</kbd>:</p>
+<pre class="cmd"><code>sharan on</code></pre>
+<p>It runs as a trial of three minutes: tap <b>Keep</b>, or the original home screen comes back. <kbd>sharan off</kbd> brings it back at any time. <a href="install.html#commands">All commands</a></p>
+<p><b>No warranty:</b> you use Sharan at your own risk, and nobody is responsible if something on your phone breaks. <a href="install.html#home">Read this first</a></p>
+<p>The packages are signed with the key <b>Sharan Packages</b>, and the updates in Sharan's Settings check it before they install. <a href="install.html#check">More about the key</a>. When something goes wrong, <a href="install.html#help">these are the ways back</a>.</p>
+</section>
+<footer><p>For Sailfish OS 5.2. Tested on the Jolla Phone (2026) only, so other phones may have problems. Sharan is an independent project, not made or supported by the maker of Sailfish OS. Questions and faults: <a href="https://github.com/bdancer/sharan/issues">the issues page</a>.</p>
+<p>For the weather, the coordinates of your places, rounded to about a kilometer, and the names you search for go to Open-Meteo. The home screen and Settings send nothing else. This site counts how often each package is downloaded, not by whom.</p>
+<p>The home screen in the pictures was drawn by the program on a computer, the rest by the phone, with made-up names, messages and weather, sample photos from Unsplash and articles from Wikipedia. Weather data by <a href="https://open-meteo.com">Open-Meteo</a>, CC BY 4.0.</p></footer>
+</main>
+<script>
+// made on the server, see server/downloads.py
+fetch("downloads.json", { cache: "no-cache" }).then(function (r) { return r.json() }).then(function (sums) {
+  [].forEach.call(document.querySelectorAll("[data-package]"), function (e) {
+    var n = (sums[e.dataset.package] || 0) + (e.dataset.package === "sharan" && sums["sharan-home"] || 0)       // its name before
+    if (n) e.textContent = n.toLocaleString("en-US") + (n === 1 ? " download" : " downloads")
+  })
+}).catch(function () {})
+// the tab of the section at the upper edge; nothing here that an older browser doesn't know
+var tabs = [].slice.call(document.querySelectorAll('nav a[href^="#"]')), bar = document.querySelector("nav")
+function mark() {
+  var end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  var now = end ? tabs[tabs.length - 1] : tabs.slice().reverse().find(function (a) { return document.querySelector(a.hash).getBoundingClientRect().top < innerHeight / 3 })
+  if (now === tabs.now) return
+  tabs.now = now
+  tabs.forEach(function (a) { if (a === now) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current") })
+  bar.scrollTo({ left: now ? now.offsetLeft - (bar.clientWidth - now.offsetWidth) / 2 : 0 })
+}
+addEventListener("scroll", mark, { passive: true }); mark()
+// a command goes on in the next line between two words only, never inside one
+Array.prototype.forEach.call(document.querySelectorAll("pre.cmd code"), function (c) { c.innerHTML = c.innerHTML.split(" ").map(function (w) { return "<span>" + w + "</span>" }).join(" ") })
+</script>
+</html>

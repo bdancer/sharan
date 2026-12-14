@@ -1,0 +1,12 @@
+Checks: >
+  -*,bugprone-*,performance-*,clang-analyzer-*,modernize-*,misc-unused-*,
+  -bugprone-easily-swappable-parameters,
+  -modernize-use-trailing-return-type,-modernize-use-nodiscard,-modernize-avoid-c-arrays,-modernize-use-ranges,
+  -modernize-use-designated-initializers,-modernize-use-integer-sign-comparison,
+  -clang-analyzer-optin.core.EnumCastOutOfRange
+WarningsAsErrors: '*'
+HeaderFilterRegex: '/home/src/'
+CheckOptions:
+  performance-inefficient-string-concatenation.StrictMode: true
+  performance-unnecessary-value-param.AllowedTypes: ''
+  bugprone-dangling-handle.HandleClasses: 'std::basic_string_view;std::experimental::basic_string_view;QStringRef;QLatin1String'

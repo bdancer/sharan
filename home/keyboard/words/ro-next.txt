@@ -1,0 +1,966 @@
+# Counted in the sentences of Common Voice, public domain (CC0): what often comes after a word, and how often, of 255.
+a	fost 84	fi 6	avut 6	doua 6	făcut 5	început 4	devenit 4	sosit 4
+avea	loc 99	o 20	rezultate 12	un 12	nevoie 7	pe 7	succes 7	consecințe 5
+mult	mai 56	timp 34	pentru 29	decât 17	succes 15	de 13	prea 13	să 6
+toată	lumea 175	inima 19	atenția 9	țara 9
+avut	loc 42	o 30	de 19	două 8	dreptate 8	patru 8	în 8	deloc 8
+mai	mult 25	multe 22	bine 10	sunt 8	departe 7	important 7	mare 7	multă 7
+succes	în 206	la 24
+în	acest 29	această 24	favoarea 19	mod 12	prezent 5	special 4	aplicare 3	considerare 3
+tot	ce 59	ceea 43	mai 31	sprijinul 20	timpul 16	posibilul 12	felul 8
+dreptul	la 108	să 69	de 39
+să	fie 32	ne 27	se 18	nu 14	vă 12	fac 9	le 8	luăm 7
+ia	cuvântul 93	în 23	măsuri 23	amploare 23
+și	de 7	simplu 7	în 7	o 7	să 6	mai 6	la 5	nu 5
+un	lucru 21	răspuns 9	pas 9	acord 6	alt 6	aspect 6	exemplu 5	raport 5
+încrederea	că 85
+comis	o 128
+o	problemă 18	chestiune 7	întrebare 6	altă 5	astfel 5	dată 4	dezbatere 4	mare 4
+împotriva	acestui 80	raportului 40	acestei 29	acesteia 11	lor 7	acestuia 7	acestor 7
+că	nu 26	acest 26	este 24	aceasta 15	am 12	trebuie 10	acesta 10	această 9
+fost	o 22	un 14	foarte 11	de 7	deja 7	una 5	în 4	întotdeauna 3
+de	asemenea 12	aceea 11	ce 10	la 9	acord 9	acest 7	a 7	fapt 6
+devenit	o 51	un 26	de 26
+evident	că 109	și 36
+doua	problemă 46	chestiune 18	mea 18	oară 18	întrebare 18
+chestiune	de 75	este 29	foarte 17	extrem 12	importantă 12	nu 12	care 12	politică 12
+este	o 37	un 29	vorba 8	foarte 8	important 6	nevoie 5	de 5	în 5
+cea	mai 152	bună 49	care 18	a 13
+politica	de 41	agricolă 41	externă 41	economică 25	în 16	comercială 16
+luptă	este 51	grea 51	pentru 51
+mea	este 49	în 33	de 25	a 25	să 25	întrebare 16	maternă 16
+întrebare	foarte 46	este 36	pentru 36	suplimentară 18	aici 18
+are	nevoie 37	o 26	un 22	loc 13	dreptul 11	dreptate 9	mai 7	multe 7
+legătură	cu 206
+cu	toate 42	adevărat 16	o 12	această 8	un 8	acest 8	siguranță 6	nerăbdare 6
+problemă	foarte 24	de 22	este 19	a 17	cu 15	gravă 12	importantă 10	în 10
+apare	din 85	pe 85
+se	referă 25	va 18	află 16	întâmplă 16	poate 14	pare 13	vor 9	întâmple 9
+referă	la 230	doar 13
+durat	până 102
+până	acum 89	la 64	în 39	când 14	atunci 11	și 7	pe 7
+convins	că 159
+aceste	lucruri 25	motive 17	probleme 14	două 14	aspecte 12	întrebări 10	măsuri 8	țări 7
+mod	clar 26	de 21	corespunzător 18	activ 15	evident 12	constant 9	frecvent 9	just 6
+existat	o 39
+lipsă	de 255
+fi	un 18	o 12	foarte 8	de 7	mai 7	trebuit 6	în 3	fost 3
+înainte	de 196
+constituie	o 102
+foarte	mult 47	important 21	bine 19	importantă 14	multe 14	clar 11	bun 7	importante 6
+cuprinde	o 102
+nu	este 44	a 16	trebuie 13	există 13	se 11	putem 10	sunt 10	am 9
+aceasta	este 158	nu 28	a 11	ar 8	trebuie 6	va 6	se 5	înseamnă 3
+poate	fi 75	că 20	continua 12	spune 9	face 8	exista 8	să 7	avea 5
+idee	bună 85	foarte 64
+pentru	acest 25	a 21	noi 12	că 11	mine 11	această 10	aceasta 9	care 6
+măsuri	în 27	sunt 18	vor 18	de 18	concrete 13	este 9	nu 9	pentru 9
+aproape	că 51	o 26	jumătate 26
+la	acest 11	această 10	fel 9	o 8	un 8	vot 7	aceste 6	nivel 6
+cazul	de 46
+tare	decât 128
+ca	să 29	acest 12	un 10	o 7	fiind 7	acesta 7	nu 7	înainte 7
+prin	urmare 206	a 6	acest 4	această 2	apel 2	aceste 1	aceasta 1	fapte 1
+mijloace	de 128
+pe	care 37	deplin 13	scurt 11	această 8	termen 6	lângă 6	o 4	de 4
+unele	dintre 42	aspecte 19	persoane 19	date 9	măsuri 9	schimbări 9	țări 9	au 9
+greu	de 153
+ea	nu 46	este 23	în 15	se 15	poate 15	de 15	importantă 15
+ultima	vreme 51	perioadă 34	mea 34
+important	să 126	pentru 26	decât 13	aspect 13	lucru 13	de 7	înainte 7	element 7
+făcut	acest 39	o 39	referire 15	în 15	un 12	la 12	deja 6	temele 6
+cât	mai 79	de 68	și 11	sunt 11	suntem 11	timp 11	va 11
+simplu	nu 65	o 24	un 12
+cultură	și 102	a 102
+număr	de 153	mare 51
+iar	acest 30	acum 30	noi 22	cel 15	lucrurile 15
+îi	place 22	mulțumesc 22	acordăm 16	afectează 11	poate 11	fie 11	fac 11
+erau	la 27
+acest	lucru 143	sens 15	raport 14	aspect 11	motiv 9	domeniu 6	fapt 5	caz 4
+politică	a 28	energetică 21	ar 14	foarte 14
+decizie	foarte 40	bună 27	a 27	în 27
+dezbatere	importantă 44	foarte 33	este 33	publică 22
+dovadă	de 191
+care	este 29	sunt 19	trebuie 16	ne 16	a 13	nu 11	se 10	au 10
+dar	nu 55	să 13	este 11	eu 11	trebuie 11	aceasta 8	am 6	ce 6
+persoană	care 73
+plăcere	să 170
+pus	în 76	de 26
+pusă	în 170	la 64
+problema	este 28	în 19	nu 19	a 14	energiei 14	aici 9	lipsei 9
+statele	membre 204	unite 11
+însă	nu 38	să 29	la 14	doar 9	în 9	de 9	și 9	câteva 6
+singura	soluție 46	bucurie 46
+decis	să 178
+după	cum 67	părerea 42	ce 25	aceea 11	o 11	care 8	câteva 8	doi 6
+rezultatul	este 44	acestui 33	a 33	final 22	unui 22
+fiind	spuse 73
+totuși	o 46
+deosebit	de 255
+mare	de 26	parte 19	măsură 15	succes 11	problemă 11	ajutor 8	căutare 8	a 8
+pas	înainte 61	în 55	important 22	foarte 11	spre 11	cu 11
+direcția	cea 59	bună 59	corectă 39
+adevărat	că 55	o 12	un 12	foarte 12	să 12	ceea 12
+al	doilea 96	treilea 29	acestei 20	problemei 9	tuturor 6
+proces	de 38	este 26	nu 26
+vorba	despre 111	de 69	doar 20	în 13	numai 10	aici 7
+despre	acest 32	o 21	ce 15	aceasta 12	acestea 7	un 7	asta 6	care 4
+arme	pentru 128
+două	aspecte 37	mii 15	lucruri 15	motive 12	probleme 11	întrebări 9	chestiuni 9	exemple 7
+anul	trecut 98	acesta 88	viitor 49
+greșeală	de 128
+referire	la 204
+înseamnă	că 56	acest 42	a 32	să 28	aceasta 9
+timpul	să 125	pentru 19	alocat 19	ca 14	este 14	pe 9
+jucat	un 109
+venit	momentul 39	timpul 20	cu 20
+luat	în 40	act 32	deja 24	măsuri 24	această 16	notă 16
+câteva	aspecte 34	minute 22	lucruri 19	luni 15	dintre 15	exemple 15	cuvinte 12	întrebări 7
+din	acest 31	păcate 23	nou 17	aceste 14	această 11	nefericire 8	urmă 5	cauza 5
+mers	acolo 85
+acolo	unde 70	este 46	locuiesc 23	nu 23	de 23
+face	acest 27	în 20	parte 18	cu 14	să 10	o 8	din 8	pentru 8
+singură	voce 64
+câte	un 57
+ușor	de 96
+decât	să 49	atât 20	prin 10	o 10	a 7	un 7	pe 7	în 7
+cultura	europeană 57
+rândul	său 51
+ajute	aceste 128
+fel	de 201	ca 22	și 11
+redus	în 128
+necesar	să 170
+doar	o 34	să 28	un 24	două 17	de 13	că 13	câteva 10	la 8
+sosit	momentul 191	timpul 48
+momentul	să 184	de 28	potrivit 14
+luăm	măsuri 57	în 51	o 28	acest 17	exemplul 17	decizii 11
+spus	că 88	deja 42	în 16	pentru 10	acesta 10	nimic 10
+cel	mai 156	care 32	bun 18	puțin 14	al 11	de 7
+te	face 21	temi 21	întâmpină 21	faci 21
+mândri	de 198	cu 57
+fără	îndoială 29	un 17	precedent 13	sens 8	întârziere 8	doar 8	rezerve 8	creștere 8
+moment	de 119
+șase	sute 48	luni 32	de 32
+asupra	acestui 125	a 14	unei 9	unui 9	acestor 9
+trebuit	să 238
+acestui	raport 67	lucru 45	acord 18	aspect 16	text 13	fapt 11	subiect 8	document 6
+facă	acest 85	o 26	treaba 17	mai 17	dreptate 17	asta 17
+afla	în 102
+sunt	de 18	foarte 17	în 12	încântat 5	extrem 4	încă 4	o 4	importante 4
+favoarea	acestui 88	acestei 42	raportului 37	sa 14	acestuia 11	acesteia 8	acestor 6	acordului 6
+treia	oară 85	problemă 85
+uitat	acest 102
+ci	doar 46	o 23
+urmat	o 64
+perioadă	de 118	dificilă 59
+rol	de 32
+voi	fi 14	vota 14	încheia 11	da 11	reveni 11	încerca 11	referi 10	face 10
+ai	dreptate 28	dori 28
+ar	trebui 135	fi 66	putea 27	însemna 4	exista 2	avea 2	reprezenta 1	urma 1
+însemna	să 85
+vorbit	despre 167	foarte 26
+început	să 79	în 26	de 18	problema 18	cu 18
+devină	mai 51	o 34
+învățat	din 46
+abia	dacă 64	acum 64
+dacă	nu 73	da 22	se 14	le 11	este 11	îmi 8	acest 8	mai 6
+noastră	este 55	de 30	trebuie 21	din 13	va 13	a 8	se 8	în 8
+trebuie	să 217	făcut 3	luate 1	făcute 1	luată 1	oprită 1	analizat 1	tratate 1
+fie	o 23	foarte 10	obiectivul 10	un 10	astfel 7	mai 7	în 5	unul 5
+trebui	să 220	interzis 3	și 3
+acestor	măsuri 20	două 20	norme 13	fonduri 13	țări 13	persoane 13
+vot	va 51	nu 34	favorabil 34
+reprezintă	o 97	un 90	doar 7
+astfel	de 182	se 22	la 5	că 5	în 5
+realizat	multe 55	cu 36	deja 27	un 27	în 18	astăzi 18	foarte 18	acest 18
+europene	care 85
+scop	în 170
+accesul	la 191
+dialog	trebuie 102
+drept	de 49	fundamental 24	urmare 24	trebuie 24
+pot	fi 52	să 37	spune 11	face 7	rămâne 6	înțelege 6	doar 6	sprijini 6
+viitorul	apropiat 51	întregii 51	este 51
+siguranță	nu 39
+muncă	foarte 32	este 32
+parte	din 102	a 68	de 28	este 17
+realizarea	acestui 128
+săptămâna	trecută 255
+una	dintre 94	foarte 34	din 13	de 13	nouă 8	sau 8
+dintre	aceste 53	acestea 48	ele 28	noi 22	cele 20	principalele 8	elementele 8	aceștia 8
+multe	de 26	lucruri 18	ori 15	probleme 14	state 8	aspecte 8	în 8	exemple 8
+lipsit	de 204
+ultimii	ani 102
+permis	să 153
+alte	cuvinte 50	state 19	măsuri 19	aspecte 19	cazuri 13	probleme 13	lucruri 9	domenii 9
+solidaritate	între 73
+orice	caz 57	propunere 14	altceva 14	astfel 14
+putea	fi 49	să 33	face 16	continua 8	provoca 5	discuta 5	pune 5	duce 5
+nevoie	de 221	să 15	acum 5	urgent 2	și 2
+continuă	să 185
+opinia	mea 97	publică 24
+urmă	cu 98
+trei	puncte 22	aspecte 20	lucruri 15	întrebări 12	motive 12	probleme 8	elemente 8	minute 8
+probleme	de 27	cu 27	sunt 18	comune 18	majore 14	în 14	importante 14	foarte 9
+dorește	să 142
+ceea	ce 255
+era	de 25	un 25	foarte 15	o 15	mult 10	clar 10	necesar 10
+ideea	este 57	nu 57	unei 57
+propunere	de 46	nu 27	trebuie 27	pentru 18	este 18	foarte 18
+alegerea	dumneavoastră 85	corectă 85
+patru	aspecte 21	dintre 21	luni 14	motive 14	minute 14	sute 14	ani 14	mii 14
+importantă	pentru 74	și 25	a 16	bază 16
+ce	se 23	este 22	nu 19	am 17	ne 12	trebuie 11	înseamnă 11	ar 8
+am	fost 18	avut 12	spus 8	văzut 8	ajuns 7	făcut 7	auzit 6	realizat 6
+dorit	să 200	acest 36
+astăzi	este 28	aici 24	am 24	trebuie 19	au 14	avem 14	nu 14	la 14
+publicul	european 109
+ne	aflăm 43	putem 18	va 16	arată 10	face 8	oferă 8	este 8	oprim 7
+va	fi 86	avea 30	trebui 14	întâmpla 11	exista 7	continua 6	face 5	ajuta 4
+putem	face 31	să 21	permite 17	accepta 17	fi 14	continua 8	vedea 8	vorbi 6
+totul	de 70	este 44	altă 18	va 18	a 18	se 18
+altă	parte 64	problemă 56
+datoria	noastră 96	să 48	de 32
+grupul	meu 166	nostru 64
+dorința	de 128
+energia	nucleară 204
+numărul	de 159	unu 64
+unu	doi 36	a 24	octombrie 24	și 24	virgulă 24	unu 24
+timp	de 73	pentru 27	la 27	înainte 18	a 18
+exact	acest 36	ceea 36	aceasta 27	care 18	lucrul 18	asta 18
+nivel	înalt 36	de 36	european 36
+stă	la 85
+necesară	o 153	acum 51
+acum	la 33	trebuie 21	avem 16	este 13	în 12	să 12	o 9	a 9
+activitate	este 128
+calea	cea 85
+europeană	în 48	este 32	a 32
+extrem	de 251
+dezvoltare	durabilă 73
+formă	de 191
+adresa	mea 102
+provocare	majoră 109
+măsură	de 58	este 35	va 35	să 23	în 23
+gravă	este 73
+noi	nu 40	am 20	vă 17	trebuie 17	toți 10	în 10	provocări 7	putem 7
+responsabilitate	comună 85
+sarcină	pentru 73	foarte 73
+data	de 116	aceasta 93	viitoare 46
+complet	de 36	nefondate 24
+situație	nu 46	trebuie 35	este 23
+total	de 85
+drepturilor	omului 216	de 39
+partea	cea 32	noastră 21	lor 21
+bună	dreptate 49	a 24
+privire	la 240
+sute	de 166	cincizeci 22
+prima	dată 28	se 28	întrebare 21	este 14
+primul	rând 59	pas 25	este 20	aspect 15	loc 10	an 10	plan 10	nivel 10
+această	problemă 26	privință 24	chestiune 12	propunere 10	situație 10	dezbatere 10	întrebare 9	decizie 7
+cele	mai 109	două 60	trei 20	din 13	spuse 10	bune 10	de 7
+părerea	mea 227
+realitatea	este 170
+comună	în 46	nu 46
+unei	femei 18	persoane 18
+există	o 42	un 25	multe 19	și 11	încă 11	trei 9	două 8	probleme 8
+toate	acestea 166	aceste 35	statele 8	cele 3	domeniile 3	celelalte 3	aspectele 2	problemele 2
+situația	este 88	nu 35	din 35	aceasta 18
+starea	de 255
+fapt	este 42	actuală 14	reprezintă 14	se 14	de 14	care 14
+noastre	sunt 39	de 33	nu 20	trebuie 13	au 13	este 13	se 13
+zi	de 76	este 76
+sine	o 85
+rezultat	excelent 51	pozitiv 51	foarte 51
+ni	se 255
+tuturor	pentru 78	celor 29	să 29	statelor 20	acestor 20
+schimbare	a 85	de 68	în 51
+multă	flexibilitate 28	vreme 21	muncă 21	minte 14
+include	în 102
+mă	voi 52	bucur 32	opun 26	gândesc 23	interesează 14	scuzați 12	conduce 9	obligă 6
+conduce	la 223
+ultimul	meu 57	punct 57
+meu	este 37	a 31	nu 25	de 19	la 12	va 12
+necesită	o 60	mult 30	încă 30
+deloc	de 58	o 35
+acesta	este 151	nu 24	a 17	ar 13	va 10	trebuie 7	un 4	reprezintă 3
+vina	pe 102
+lor	este 23	se 23	nu 23	sunt 15
+legată	de 230
+schimbările	climatice 159	sunt 64
+numai	atunci 29	o 25	pentru 16	să 16	prin 12	de 12	că 12	două 8
+pur	și 239
+procedură	de 76
+mi	se 244
+pare	că 81	rău 19	o 12	a 12	de 12	un 12	să 12
+nimic	nu 61	mai 36	din 36	în 31	de 20	nou 10	despre 10
+neapărat	să 102
+banii	nu 51
+cum	am 37	putem 26	ar 24	se 22	să 20	poate 13	vor 11	a 9
+ajuns	la 91	în 46	acum 27	să 27	aici 18
+întregii	lumi 128
+unui	acord 13	partid 13
+bază	de 51	este 51
+sarcina	noastră 85
+reduce	la 128
+întâmplă	acest 52	în 45	cu 38	încă 15
+state	membre 181	vor 21
+femeile	sunt 57
+scară	largă 128
+rezolva	problema 73
+vreau	să 181	ca 16	doar 16	numai 16
+spun	că 54	un 27	câteva 22	ceva 22	acest 18	prin 9	doar 9	trei 9
+locuri	de 255
+tinerii	sunt 64	se 64
+pierde	din 73
+vedere	acest 58	tehnic 23
+află	în 90	pe 66	la 25	încă 16
+atitudine	este 51
+aduce	o 28	aminte 28	înapoi 28
+reală	în 64	de 64
+date	de 57
+apoi	au 27	mai 27
+cale	lungă 42	de 42	este 28	să 28
+luna	mai 64	octombrie 64
+nou	pentru 42	început 30	în 18	aceste 12	despre 12	acest 12
+criză	a 64	este 42	reprezintă 21
+departe	de 191
+aibă	loc 48	prioritate 32
+directivă	este 36	nu 36	se 36
+douăzeci	și 121	de 81	la 27
+sau	nu 64	două 13	trei 13	care 8	de 8	cu 8	rele 8	cum 8
+piața	internă 106	unică 42
+idei	noi 76
+stat	membru 51	la 34
+merită	să 58	cu 29	mai 22	toată 15	tot 15	subliniat 15
+făcută	de 102
+moarte	nu 128
+duce	la 200	nicăieri 36
+nouă	sute 17
+ocazie	de 128
+alt	aspect 39	exemplu 39	motiv 15	subiect 15	mod 15	fel 15
+încă	o 36	nu 27	un 18	multe 18	în 16	două 11	aceste 9	de 7
+dovedit	a 182
+practică	trebuie 64
+precum	și 128
+ani	de 51	mai 26	întregi 17	au 17	la 17
+prea	mult 64	multe 29	târziu 21	multă 18	mare 12	devreme 9	lent 6	bine 6
+atenția	noastră 128	asupra 85
+motiv	de 60	am 60	este 26	pentru 26	se 17
+aflat	pe 51
+lista	de 116
+clară	în 73
+numeroase	dezbateri 39	probleme 39	puncte 39
+vine	să 96
+transmite	un 146	mai 73
+mesaj	foarte 39	clar 39
+politic	este 51
+destul	de 248
+curs	de 219
+plină	de 212
+stare	de 162	să 46
+lucrurilor	pe 128
+stradă	cu 191
+sens	unic 76	are 51
+unic	în 109
+punctul	de 80	meu 48	nostru 32
+clar	că 71	acest 42	în 28	de 14
+pune	în 67	capăt 27
+aceeași	direcție 70	situație 46
+acel	moment 78	care 39
+trecut	prin 22	în 22	zece 22	au 22
+guvernul	a 46	italian 46	american 46
+lucru	este 70	nu 39	trebuie 12	se 10	va 9	în 9	ar 8	bun 8
+valabil	și 113	pentru 85
+aplică	în 159
+obiectiv	este 68
+același	lucru 136
+vor	fi 74	avea 17	face 8	lua 7	să 7	exista 6	primi 5	deveni 5
+lua	în 51	act 38	cuvântul 38	decizii 26
+cuvântul	în 60	pe 30	împotriva 30	pentru 30
+au	fost 87	avut 9	nevoie 9	făcut 8	existat 7	dreptul 5	mai 3	loc 3
+loc	în 64	la 38	de 22	pentru 15	pe 8	prin 8	al 8	un 8
+acord	cu 158	în 21	asupra 16	este 9	merită 5	important 5	de 5	că 5
+sprijinul	nostru 70	dumneavoastră 62	meu 26	acordat 18
+aspect	este 68	trebuie 20	se 20	important 20	a 12	al 12	nu 12	fundamental 8
+discutat	despre 55	deloc 36	astăzi 36
+oarecare	măsură 102
+unul	dintre 63	din 21	foarte 13	se 13	este 8	pentru 8	și 8
+le	va 20	voi 16	mulțumesc 16	mai 12	avem 12	face 8	cer 8	revine 8
+caz	nu 61	în 36	de 24	izolat 24
+comisar	va 55	este 55	pentru 36
+compromis	satisfăcător 64
+cont	de 185	propriu 46
+document	cu 51
+deja	acest 17	de 14	în 14	o 14	am 14	un 10	se 10	cu 7
+anumit	nivel 102
+domeniu	este 78	ar 59	de 39
+dosar	a 102
+mele	sunt 64
+bazează	pe 219
+grup	de 46	sanitar 46
+își	amintește 29	vor 22	va 15	au 15	aduce 15
+prezenta	în 42	directivă 42	o 42
+rezultatele	au 96
+condus	la 191
+ajută	să 102
+interesul	nostru 102
+arată	că 51
+chiar	mai 35	nu 25	și 18	acum 11	dacă 11	o 11	avem 7	cred 7
+privind	votul 49	această 36	acest 24	aceste 24
+depinde	de 184	în 42
+absolut	nimic 36	necesară 24	esențial 24	corect 24	de 24
+atât	de 185	mai 26	am 18
+categoric	împotriva 85
+ceva	ce 35	în 22	despre 17	de 17	timp 17	mai 17	nou 13	foarte 13
+bun	venit 38	simț 22	decât 15	pentru 15	nu 15	exemplu 15	de 15	și 15
+îndoială	în 128
+ambele	părți 32	lucruri 32
+legat	de 255
+menționat	acest 70	aici 46
+puțin	în 36
+sub	semnul 28	control 28
+susținut	acest 57
+întotdeauna	în 30
+bine	că 26	acest 22	să 22	în 15	la 11	mai 11	cu 11	primită 8
+scopul	nostru 42	acestui 28
+doresc	să 183	mult 14	doar 9	o 7	ca 5	tuturor 5	însă 5	succes 5
+permite	să 82	acest 71
+posibil	să 142	acest 28
+intră	în 212
+întâmplat	cu 66	în 28	încă 28
+peste	tot 51	două 41	cap 20	noi 20	noapte 20
+întâmpla	acest 67	cu 44	la 22	în 22
+văzut	de 20	acest 20	că 20	și 20
+vă	rog 79	mulțumesc 50	voi 25	doresc 18	dau 14	pot 11	va 8	spun 7
+spune	că 98	nimic 11	multe 11	ea 11	un 11	de 11
+serie	de 239
+special	la 80	două 48	trei 32
+realiza	acest 73
+fondurile	structurale 109
+fiecare	dintre 26	zi 20	stat 20	palier 10	criză 10	sezon 10	an 10
+analizat	mai 128
+lăsat	de 128
+semnal	important 51	puternic 51
+contribui	la 182
+crearea	de 96	unei 64	unui 64
+rezultate	pozitive 48	bune 48	mai 32	în 32
+da	un 57	roade 28
+rolul	de 85
+ajuta	să 85	în 57
+toți	cei 34	au 34
+îmi	place 68	plac 45	voi 22	mai 22	pare 15	pot 15
+acești	oameni 109	bani 91	lucrători 36
+avem	nevoie 110	o 26	un 9	de 9	în 5	multe 4	dreptul 3	ocazia 3
+oamenii	nu 47	sunt 34	au 34	care 20	de 20	se 13
+luate	măsuri 70	în 70	mai 46
+lumea	a 44	să 22	se 22	cunoaște 22	arabă 15	vorbește 15	este 15
+constă	în 204
+creștere	economică 128
+aspecte	sunt 22	de 22	aici 22	care 22	principale 15	negative 15	nu 15	suplimentare 15
+prezentat	un 57
+plan	de 70
+procent	din 128
+raport	este 51	nu 17	are 13	foarte 13	anual 8	se 8	plin 8	cu 8
+puncte	de 42	în 28	importante 28	din 28	pozitive 28
+cere	scuze 85
+elaborat	un 102
+sistem	de 67	mai 27	financiar 27
+sprijin	în 34	această 34
+subiect	foarte 47	este 38	de 28
+text	este 76
+tip	de 209
+oferă	o 46	ajutor 46	această 46
+oprit	din 73	de 73
+ajutat	la 102
+adoptat	un 57
+obiectivul	nostru 136
+principal	al 85
+acestei	propuneri 35	dezbateri 23	rezoluții 19	probleme 19	chestiuni 15	directive 8	recomandări 8	situații 8
+răspuns	la 68	în 42	clar 17	simplu 17
+obținut	un 64
+sistemul	de 51	actual 26	trebuie 26
+economică	a 60	este 30
+punct	de 92	se 49	este 22	pe 16	final 11
+nostru	este 50	de 21	principal 14	comun 14	a 14
+urma	să 55	urmelor 36	acesteia 36
+începutul	procesului 73
+mii	de 123	nouă 26	patru 26	opt 18
+grea	încercare 85	pentru 85
+vrem	să 158
+doilea	aspect 61	punct 55	comentariu 18	se 18	pas 12	element 12	exemplu 12	lucru 12
+prim	pas 106	plan 42
+drumul	cel 78
+direct	spre 64	la 64
+spre	viitor 70	mine 23
+rămâne	o 27	un 20	cu 20	mereu 13	să 13	cel 13	în 13	doar 13
+procesului	de 102	legislativ 102
+lucrul	de 64	pe 64	acesta 42
+îl	reprezintă 46	pot 23
+raportului	de 57	în 57
+modul	în 139	de 116
+aflăm	în 76	acum 26	la 26	încă 26
+nivelul	de 159
+deplin	de 60	acest 45	această 30	în 30
+prețul	scade 73
+ajunge	la 73	acolo 36	nicăieri 36
+răspunsul	la 46	meu 39	este 39	dumneavoastră 15	se 15	nostru 15	dat 15
+sectorul	financiar 42	privat 42	public 28	agricol 28
+către	viitor 48	un 32
+textul	în 64	pe 42	a 42
+act	de 164	legislativ 36
+gând	să 159
+plin	de 128
+esențial	să 153
+dificil	să 113	pentru 57
+exemplu	este 51	de 26
+hotărât	în 96	să 64
+precedent	foarte 128
+program	foarte 42	la 42
+semn	de 128	bun 76	al 51
+importante	pentru 48	în 48	obiective 32
+mari	dificultăți 26
+cartea	verde 128
+an	de 39
+libertatea	de 106	religioasă 42
+reușit	să 153
+corect	să 73
+joc	aici 51	cu 34	și 34
+ale	acestui 42	omului 21
+european	de 64	este 42	trebuie 42
+beneficia	de 204
+ajungă	în 85	la 85
+baza	acestui 59
+fața	noastră 51
+locul	în 55	de 36	aici 36
+puse	în 219
+drepturile	omului 134
+cazuri	de 57	în 57
+chestiuni	trebuie 34
+tratate	în 204
+cifre	sunt 64	vorbesc 64
+vorbesc	despre 90	de 45
+dau	un 49	doar 39	câteva 29	naștere 20
+teme	principale 102	de 102
+cuvinte	despre 153
+dezbateri	sunt 102
+legate	de 191	între 48
+lucruri	sunt 34	nu 29	în 29	de 29	trebuie 15	au 15	despre 10	se 10
+membre	nu 42	au 34	sunt 26	individuale 17	se 17	vor 17
+strâns	legate 73
+bucurat	să 153
+felicitări	pentru 128
+forme	de 191
+informații	despre 102
+rămas	în 46	prea 46
+instrumente	sunt 46
+necesare	de 51
+motive	pentru 94	în 19	întemeiate 19	am 19
+nici	măcar 35	nu 21	acest 21	un 21	o 17	noi 7	mai 7	că 7
+persoane	au 38
+vedea	în 40	cu 40	ce 27
+numele	pe 36	meu 36
+statelor	membre 255
+prezentate	mai 102
+afectează	în 57
+raportul	este 37	a 19	ne 19	nu 19	meu 12	în 12	are 12	trebuie 12
+propuneri	de 71	în 71
+rapoarte	au 102
+răspunsuri	la 142
+între	ele 44	noi 33	aceste 33	statele 22	cele 22
+sisteme	de 102
+deci	să 59	aceasta 29	în 20	am 20	nu 20
+valori	sunt 128
+întrebări	pentru 27	au 18	foarte 18	specifice 18	referitoare 18
+acestea	sunt 101	au 29	nu 24	vor 17	trebuie 12	se 7	ar 4	reprezintă 4
+rând	de 85
+eu	nu 50	am 42	sunt 27	cred 15	voi 12	și 8	mă 8	una 8
+noua	tehnologie 64
+provin	din 204
+cinci	ani 55	mii 46	de 27
+stau	lucrurile 149	la 42
+atunci	când 43	nu 33	putem 16	va 16	vor 16	a 11	să 11	se 11
+când	au 21	a 17	va 17	am 13	sunt 13	cineva 8	era 8	o 8
+lucrurile	nu 42	se 27	sunt 16	stau 16	au 16	pe 11	ar 11	în 11
+motivele	pentru 76	prezentate 51
+măsurile	de 34	pe 34
+niște	probleme 46
+zilele	următoare 128
+ordinea	de 177	lucrărilor 59
+afara	regiunii 128
+diferite	de 57	în 57
+continua	să 124	în 46	cu 23	activitatea 15	ca 15
+mereu	să 67	în 27
+acestora	nu 146
+acordat	un 57	cuvântul 57
+bani	pentru 60	de 45	erau 30
+sprijini	această 102	în 51
+oameni	sunt 39	au 31	nu 31	care 31	se 15
+primit	răspuns 28
+alături	de 255
+capăt	acestei 96	acestui 80
+discuta	această 64
+aceștia	au 45	nu 30	se 30	sunt 30
+plecat	în 128	de 85
+față	de 73	în 73
+țările	din 102
+condițiile	în 85	de 85
+zece	ani 106	procente 42
+milioane	de 255
+asta	este 48	nu 21	se 21	în 16	am 16	ne 16	înseamnă 11
+unde	este 46	se 35	vor 23	să 17	nu 12	trebuie 12	sunt 12
+acordul	este 36
+activitatea	în 36	sa 36	noastră 36	dumneavoastră 36
+aici	este 38	sunt 19	pe 15	mă 11	despre 11	un 11	nu 8	trebuie 8
+schimbul	de 191
+renunțat	la 204
+dintr-o	dată 128
+dată	pentru 68
+șaizeci	de 182	și 73
+posibilitatea	de 255
+dori	să 231	un 7	doar 5	însă 2	o 2
+primi	un 36
+referitor	la 255
+revin	asupra 102	la 76
+referi	la 146	acum 109
+măcar	nu 128
+suntem	de 63	în 22	foarte 18	cu 13	aici 11	pe 11	la 4	obligați 4
+vorbește	despre 85	de 85
+privim	spre 59	către 39	însă 39
+printr-o	perioadă 109
+teren	propriu 73
+limba	italiană 85	mea 57	engleză 57
+trece	acum 121	la 40	cu 27
+merge	mai 59	pe 39
+ocazia	de 128	să 85
+locurile	de 212
+cauza	acestei 70
+doi	ani 74	copii 25	octombrie 16
+interesat	de 204
+rog	să 231
+sa	nu 39	se 29	te 29	a 20	în 20
+mulți	dintre 41	oameni 41	ani 31	bani 31
+li	se 255
+adevărul	nu 85
+el	a 58	nu 51	reprezintă 15	se 15	la 15
+niciodată	nu 41	de 31	acest 31	la 20
+puterea	de 128
+merg	în 85
+nimeni	nu 217	din 19
+auzit	deja 51	de 34
+adoptarea	acestui 109
+apel	la 177	nominal 59
+făcute	nu 46
+sale	a 57
+dreptate	în 64	să 42
+ei	bine 72	sunt 31	au 22	nu 16	afectați 6	de 6	că 6	vor 6
+agricultura	este 109
+cred	că 243	acest 2	ca 2	cu 2	eu 2
+diferență	de 85	clară 85
+oferi	un 146	câteva 36
+începe	cu 46	să 46	prin 35	de 23
+lupta	împotriva 139	pentru 70
+așa	că 51	cum 45	ceva 45	stau 17	ar 11	este 11	de 11	se 11
+ajung	astfel 85
+ajutorul	pentru 64
+comentariu	se 102
+cadrul	de 102
+treilea	punct 98
+cincizeci	de 200
+vin	din 57	la 57	în 57
+altceva	decât 64	ar 42
+reacția	noastră 128
+imposibil	să 204
+serviciile	noastre 128
+multor	țări 102
+vorbi	despre 102	de 51
+alții	sunt 153
+abordat	acest 73
+ridicat	de 64	această 64
+ales	să 64
+spuse	de 191
+minute	la 64
+trebuia	să 128
+urmează	să 93	a 70	câteva 46
+europa	nu 58	trebuie 58	are 40	se 31	este 18	a 13
+luni	de 64
+nerăbdare	să 78	această 39	o 39	răspunsul 39
+ultimele	câteva 57
+crezut	că 153
+căzut	de 128
+dat	vina 38	cuvântul 26
+copii	și 64
+depind	de 191
+salut	acest 51	această 26	și 26
+știm	că 51
+referitoare	la 255
+dus	la 191
+evaluare	a 102
+ore	de 85
+privința	acestei 102
+gata	să 153
+ele	vor 49	nu 41	sunt 33	au 25	reprezintă 16	trebuie 16
+eforturi	în 51
+intrat	în 153
+lansat	o 191
+notă	de 212
+considerare	acest 142
+lucrat	împreună 70
+împreună	cu 128	în 76
+dumneavoastră	în 85	a 24	nu 24
+ultimă	remarcă 85
+domnul	comisar 255
+participat	la 128
+patruzeci	și 153	de 102
+revenit	la 153	în 102
+sprijinit	raportul 109	acest 109
+simțit	cum 85
+solicitat	acest 73
+stabilit	pentru 57
+fac	o 59	două 45	câteva 21	trei 14	un 14	referire 10	apel 10	pe 10
+mine	este 70
+vrea	să 232
+bune	practici 36	sau 36	pentru 24	de 24	rezultate 24	în 24
+greșit	în 128
+place	să 49	foarte 36	de 24
+lucrăm	în 94	la 54	împreună 40	cu 27
+încercat	să 182
+șapte	sute 64
+încredere	în 107	că 94
+termen	lung 136	de 34	scurt 34
+presupun	că 128
+ambii	au 128
+agricolă	comună 128
+analiza	anuală 85
+ora	douăzeci 102
+responsabil	pentru 153
+cetățenilor	să 128
+mei	au 102
+subliniat	deja 102
+știu	să 39	că 39
+joacă	un 116	cu 46
+nevoia	de 204
+unii	dintre 51	au 20	se 20	vor 20
+solicită	azil 102
+exista	o 85	un 32	întotdeauna 21
+termenul	limită 128
+procesul	de 120	nu 45	a 30
+existe	o 96	un 32
+serios	acest 128
+grijă	de 128
+continuare	la 57
+inițiativa	în 102	cetățenilor 102
+seama	de 116	că 46	cum 46
+economia	mondială 70
+arta	este 102
+mediu	a 153
+cei	care 76	mai 41	de 34	doi 28	din 21	ce 14	trei 14
+doamnă	comisar 255
+tatăl	meu 73	ei 73
+acțiuni	specifice 73
+lecții	de 128
+munca	noastră 76	unui 51	depusă 51
+oferit	un 57	o 57
+votul	va 89	final 38	meu 32	asupra 19	de 13	acestui 13
+opt	de 57
+aș	dori 193	vrea 18	putea 10	fi 8	spune 5	face 5
+schimba	ceva 85
+rapid	și 85
+probabil	că 121
+soluția	potrivită 64
+schimbări	majore 51
+nenumărate	ori 128
+optzeci	și 191
+având	în 128
+primele	zile 64
+țări	nu 70	au 46
+susțin	această 68	acest 51	pe 34	poziția 34
+așadar	să 109	un 36
+capacitatea	de 153
+aceea	am 59	trebuie 41	avem 33	este 22	sunt 18	nu 11	spun 7
+jucătorii	de 191
+legi	foarte 102
+crede	acest 85
+exemple	de 70
+cineva	a 70	să 58	care 35	cu 23
+domenii	clare 73
+clare	de 128
+energetică	comună 85	este 85
+economie	de 128
+transparență	totală 73
+uniune	economică 102
+listă	lungă 128
+lungă	de 128	durată 85
+felul	de 102	acesta 102
+voie	să 255
+treizeci	de 159	și 64
+soluție	ar 64
+celor	săraci 39	care 39
+adaug	încă 64	un 64	câteva 32	ceva 32
+scurt	câteva 68	timp 68	trei 34
+remarcă	generală 85	finală 85
+ultim	lucru 85	aspect 85
+singur	lucru 76	exemplu 51
+trec	la 102
+cer	să 46	un 46
+încep	cu 177	prin 39
+văd	mai 30	acest 30
+regulamentul	nu 128	de 85
+domnia	sa 255
+lucra	în 170
+perspectivă	în 57
+aduc	în 85
+mulțumesc	foarte 78	pentru 73	tuturor 26	încă 21	că 16	din 10	și 10
+propune	o 73
+argument	este 128
+bucuros	să 102
+continue	să 73
+pregătit	să 128	un 51
+statul	de 102
+ba	din 128
+aruncat	în 128
+jumătate	de 128	din 128
+lipsa	de 153
+schimbat	în 80	de 32	nimic 32
+poziția	noastră 146
+casa	de 153
+alternativă	la 128
+viața	mea 64
+bugetul	european 128
+participă	la 128
+activ	aceste 73	în 73
+pregătiți	să 191
+meci	de 102
+cunosc	foarte 57
+fii	bun 85
+vota	în 76	împotriva 76	pentru 57
+totalitate	acest 64
+punerea	în 212
+energiei	nucleare 128
+vei	primi 73
+intenționați	să 255
+ascunde	în 85
+progres	semnificativ 73
+rezolvă	problemele 73	nimic 73
+întâmple	acest 209
+vârstă	de 128
+pescuitul	excesiv 128
+sună	cam 102
+omul	de 85
+interesează	să 102
+buni	în 102
+valorează	nimic 128
+sigur	că 162	de 46
+mijloc	de 128
+prezenți	la 128
+săturat	de 128	să 128
+opun	categoric 64	acestui 42
+copiii	sunt 64
+china	nu 128
+sută	la 51
+cine	va 43	este 27	dorește 22	se 22	ar 16	are 16	nu 16	le 11
+plăti	pentru 153
+tocmai	de 73	am 49	a 36
+declarat	că 191
+pregătită	să 191
+fiscală	este 128	nu 128
+înțeles	cu 73
+adecvată	de 128
+actuale	trebuie 85	sunt 85
+prezintă	o 128
+realizează	această 128
+consiliul	nu 116	a 46
+afectați	de 102
+poată	fi 153
+aproximativ	o 64	două 64
+mie	de 46	nouă 46	mi 46	nu 46
+par	să 153
+sursă	de 255
+respectat	aceste 85
+ambelor	părți 102
+umană	este 128
+printre	noi 57	care 57
+afectat	de 85
+final	este 96
+rămân	multe 73	încă 36
+bucur	că 227
+accepta	acest 68	această 51	un 34
+încântat	că 170	să 42	de 28
+mingea	este 128
+iată	ce 49	ceea 39	de 39	cum 29
+proceda	în 73	astfel 73	la 73
+reveni	asupra 85	mai 42	la 42
+vrei	să 255
+social	este 153
+confruntă	cu 230
+lângă	aceasta 57	acestea 57
+întru	totul 255
+dați	seama 153
+faci	o 57
+adus	o 64
+sta	lucrurile 204
+oprim	aici 146
+ferm	această 102
+datele	statistice 102
+programat	pentru 128
+propun	să 159
+plac	oamenii 73
+răspunde	la 106	de 42
+habar	nu 255
+mecanisme	de 128
+majore	în 128
+deocamdată	nu 96
+dincolo	de 255
+sănătatea	nu 76
+noul	instrument 85
+cuvânt	al 85
+istoria	noastră 68	a 34	europeană 34
+zero	procent 191
+târziu	decât 73	să 73	la 73
+trăiesc	în 128
+odată	cu 73
+omului	sunt 109
+afirmă	că 102
+înapoi	în 102
+păcat	că 191
+om	de 76
+egalitatea	de 102	trebuie 102
+zile	nu 102
+plăcut	foarte 85	să 85
+uita	niciodată 191
+rău	că 102
+faptul	că 204
+centrul	ei 128
+perfect	de 128
+acordăm	o 102
+diferită	în 128
+serviciul	tehnic 102
+spună	nici 128
+ziua	de 153
+suficient	de 90	să 60	timp 45
+angajament	clar 128
+poartă	în 128
+grecia	este 85	nu 85
+asemănătoare	au 128
+italia	este 102
+tolera	o 73
+si	tu 102
+acela	care 153
+plăcea	să 153	foarte 102
+teamă	că 146
+prieteni	sunt 102
+lucrează	în 109	la 73
+gândesc	în 109	la 73
+aminti	de 128
+programul	nostru 85
+societatea	noastră 128
+unică	este 128
+regret	că 170
+ridica	la 102
+conta	pe 191
+acorda	cuvântul 191
+lucrărilor	este 128
+urgent	această 85
+ruga	să 255
+încerca	să 232
+sincer	că 93	tuturor 46
+îndemn	să 128
+uniunea	monetară 128

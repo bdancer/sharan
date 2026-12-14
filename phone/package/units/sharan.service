@@ -1,0 +1,11 @@
+# Before the user's session starts: lays Sharan's look for the original apps out and links it to /run/sharan, if it is switched on and fits this phone.
+[Unit]
+Description=Sharan: the look of the original apps
+After=local-fs.target
+Before=start-user-session.service autologin@100000.service user@100000.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/sharan/helper boot
+TimeoutStartSec=120

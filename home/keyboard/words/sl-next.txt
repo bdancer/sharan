@@ -1,0 +1,268 @@
+# Counted in the sentences of Common Voice, public domain (CC0): what often comes after a word, and how often, of 255.
+naj	bi 30	se 18	vam 18	vas 18	vem 12	rečem 12	bo 12	naredimo 12
+bi	bilo 24	lahko 22	to 18	se 16	bil 12	rad 10	jo 10	ga 8
+bil	je 29	na 15	sem 10	v 10
+kdo	bi 54	je 54	ti 27
+lahko	to 16	bilo 16	bi 10	postane 10	bil 7	je 7	tudi 7	v 7
+ali	lahko 27	je 12	kaj 12	si 12	mi 9	to 9	me 9	ste 9
+ga	je 51	ne 31	videl 12	nihče 8	le 8	lahko 8	videli 8
+nekaj	zasebnosti 20
+je	bilo 10	bila 8	to 8	bil 7	kot 6	v 4	treba 3	zelo 3
+le	enkrat 20	redko 20
+ker	si 46	je 46
+da	je 45	bi 34	se 29	sem 12	ga 6	ne 6	mi 5	boste 5
+sem	se 34	na 12	te 9	si 9	ti 9	ga 9	lahko 6	spala 6
+jaz	sem 51	bom 34
+že	dolgo 16	ves 16
+mi	je 73	ni 20	lahko 17	ne 13	to 10	povedala 7	bilo 7	več 7
+boš	naredil 26	v 18	šel 18
+do	zdaj 26	srca 17	smrti 17
+mu	je 54	ni 23	ne 15	posodi 15
+z	njim 26	mano 20	menoj 14	njimi 11	glavo 8	nižjim 6	ušesi 6	očmi 6
+govori	z 64	resnico 64
+na	to 7	dan 7	tla 5	voljo 5	zmenek 4	druge 4	takšen 2	stopnicah 2
+in	se 15	je 14	kaj 9	to 4	nič 4	potem 4	ne 4	v 4
+sploh	ni 109
+imaš	prav 51
+ampak	to 35	zakaj 26	ne 18
+danes	je 59
+povedal	ji 85
+si	me 12	to 12	rekel 10	bil 10	lahko 10	mi 8	ga 8	se 8
+se	je 48	ne 20	začne 4	z 4	lahko 4	na 4	mi 3	v 3
+to	je 76	ni 23	pomeni 10	pa 7	sploh 5	mi 5	storil 5	bo 4
+ni	bilo 21	mogoče 10	nič 8	bil 8	treba 8	všeč 8	tako 8	bila 4
+zdaj	in 36	pa 36	je 24
+poln	želodec 85
+bila	je 41	bi 10	moja 10	hrana 10	v 10	polna 10	poleg 10
+prav	tako 34
+boste	tudi 42
+kar	je 23	se 17	dobro 12	v 12	lahko 12	si 12	na 12
+bova	morala 102
+pa	je 39	ne 33	res 12	se 10	v 8	naj 6	bi 6	vendar 6
+sama	ne 57	ponuja 57
+brez	ljubezni 27	dejanj 16	dvoma 11
+dolgo	življenje 27	boš 27
+sva	bila 42
+daj	mi 128	no 42
+bom	storil 24
+torej	je 51
+dobro	vino 35	jutro 18	zanj 18	plačilo 18	za 18
+veliko	besed 12	ve 12	je 12	dela 12
+potem	pa 42	v 42	je 42
+v	redu 7	tem 7	očeh 6	ljubezni 6	vojni 5	življenju 4	bistvu 3	jezi 3
+tako	je 36	sem 13	se 13	dolga 9	kot 9	vroča 9	lahko 9	ali 9
+en	dan 64	korak 32
+dan	se 27	je 27	brez 27
+za	izdelavo 7	vraga 5	ljubezen 5	kaj 5	danes 4	to 4	srečo 4	kruhom 4
+jo	je 57
+ne	bo 12	vem 11	bi 11	moreš 9	more 9	morem 8	da 6	bodi 5
+kaj	je 53	pa 22	si 20	naj 18	se 13	bi 11	hočeš 8	lahko 8
+saj	veš 73
+sta	potrebna 29	mi 20	se 20	dva 20	bila 20
+nisem	vedel 39
+grem	v 128
+po	svoje 10	navadi 10	lepi 10	ulici 10
+oba	sta 109
+šla	je 85
+če	se 31	ne 26	bi 24	je 22	si 12	hočeš 10	mu 7	ti 7
+hočeš	prijatelja 51
+hvala	za 113	ti 57
+še	ni 25	vedno 13	ne 13	tako 13	lahko 13	enkrat 8	zmeraj 8	petelin 8
+me	je 49	ne 29	lahko 20
+moja	žena 38	mama 26	teta 26
+zelo	pozorno 20	dobro 20	pomembno 20
+imel	sem 57
+imeli	smo 109
+smo	se 38
+kako	je 41	si 31	se 28	lahko 17	ti 17	dolgo 14	naj 14	bi 10
+bilo	tako 31	to 19	na 15	spoznati 12	treba 12	je 12	vse 8	pa 8
+verjetno	se 128
+zakaj	pa 42	ne 30	si 30	to 24	bi 24	je 24	se 12	so 12
+toda	kaj 36
+jih	je 32	ne 21
+ti	je 38	to 25	si 17	povedal 13	ni 13	bo 8
+jutri	grem 57
+bo	pomagal 8	nikoli 8	šel 8	on 8
+s	tem 36	seboj 13	trebuhom 9	časom 9	palico 9	temi 9	svojimi 9
+ji	je 73	povedal 24	ne 24	bom 24
+vse	je 45	to 26	življenje 19	se 13	leto 13
+nekdo	je 102
+vam	ni 57	je 57	lahko 57
+kakšna	je 142	škoda 57
+kakšno	je 73
+del	je 85
+kdaj	boš 46
+tem	primeru 42	se 42
+kje	je 78	si 59	so 49	pa 29
+ko	se 62	je 35	sem 9	si 9	ga 9	smo 9
+rad	bi 67	bil 27	imam 27
+kot	je 11	deset 6	v 6	zemlja 4	se 4	ogenj 4	velik 4	solza 4
+takrat	je 128
+koliko	je 42
+bolj	se 23	je 23
+iz	te 10	glave 10	svojih 10	vseh 10
+lepo	te 55	vreme 55
+te	je 32	bo 16	datoteke 16
+ste	ga 26	vedeli 26	to 26	spoznali 18	prepričani 18
+ljubezen	je 94	ne 24	se 24	ni 16	brez 8	v 8	in 8	ima 8
+mislil	sem 212
+naslednji	teden 153
+ob	tebi 32
+imajo	tudi 34
+bolje	je 89	pozno 26
+moj	brat 33	oče 22	bog 22	najljubši 22
+prihaja	na 73	iz 73
+moral	bi 170
+moram	iti 55
+od	kod 18	srca 13	rok 9	besed 9	nobenega 9	njegovega 9
+ki	je 38	se 21	jo 17	ga 14	so 14	si 10	jih 7	ni 7
+nas	bo 73
+malo	besed 29	in 20
+nam	je 93
+moški	v 73
+seveda	sem 85	je 85
+mojo	dušo 128
+nihče	ne 119	ni 68
+nikoli	ne 116	dovolj 23	več 23	ni 23
+pravkar	sem 153
+tega	ne 55	pa 33
+nič	ne 73	ni 36	se 15	takšnega 15	reči 15
+res	ne 55	tako 36
+delo	je 73	ima 36
+stvari	v 64
+on	je 113	ni 42
+vedno	ne 20	sem 20
+obstaja	pot 73
+preveč	si 51	sreče 51
+pri	delu 22	hiši 22
+pride	na 39
+njeno	ime 85
+kakor	hočeš 27
+tudi	jaz 14	to 10	ogenj 10	ti 10	proti 10	v 10
+veš	kaj 146
+samo	enkrat 20	v 20	en 13	ena 13	na 13
+čez	ograjo 51	eno 34	prag 34	jezero 34
+eno	leto 57
+vsi	so 34	se 34
+sliši	se 191
+so	se 23	kot 15	bili 13	bile 6	najbolj 6	v 6	prišli 6	jih 4
+kjer	je 73	lahko 24	se 24	vlada 24
+morem	verjeti 64
+tam	je 102
+nova	ljubezen 85
+dober	človek 51
+nima	nobenega 46	oči 46
+ljudje	so 64	ne 32	v 32
+nazaj	na 96
+ena	od 39
+vas	je 73	bo 73
+tukaj	je 113
+življenje	je 128	se 21	brez 21
+več	kot 35	ne 18	je 18	časa 18
+všeč	mi 162
+tvoj	prijatelj 51	oče 51
+greš	v 73
+kam	pa 45	boš 45	se 30
+šel	v 64	je 42	z 42
+žal	mi 191
+čas	je 55	v 36
+vojna	ima 32	je 32	prinese 32	zahteva 32
+vino	je 55	ne 36
+sreča	je 74	na 13	se 13	in 13
+sonce	je 64	sije 64
+vsak	dan 31	človek 31	ptič 20
+kdor	se 26	ne 20	je 13	veliko 13	živi 8	ga 8	ima 5	dolgo 5
+jezik	je 102
+ima	svoj 28	svojo 14	prav 14	dolg 9	zmeraj 9	več 9	diabetes 9
+dolg	jezik 102
+laž	je 85
+hodi	po 85
+svoj	konec 40	čas 27
+pes	ima 73
+prvi	korak 39
+zakon	ne 128
+stara	ljubezen 76
+lepe	besede 204
+besede	so 81	brez 54
+izkušnja	je 204
+dolga	pot 109	ljubezen 73
+sreče	je 96
+nesreča	jih 57
+ljubezni	je 128	in 28
+oči	so 96
+dobra	volja 42
+naredi	nič 36
+človek	je 96	brez 28	se 28	ne 21	v 14	ni 14
+resnica	je 93	ima 46	ne 46
+boljša	kot 128	od 128
+besed	se 85
+potrebna	dva 191
+lakota	je 191
+najboljši	za 64
+srce	raste 57
+dokler	je 55	medved 36
+duša	je 102
+daleč	od 153
+slabo	vreme 85
+moremo	verjeti 128
+star	les 85
+živi	v 64	od 64
+dejanja	so 102
+ogenj	in 128
+ura	je 153
+nikomur	ne 128
+beseda	je 57	in 57
+kadar	se 46
+srečen	si 85	človek 85
+vrne	se 102
+našel	to 85
+česar	v 64	ne 64
+prijateljstvo	je 128
+račun	je 85
+jabolko	na 102	je 102
+boljši	od 109
+manj	kot 46
+lažje	je 85
+slab	kot 64
+mož	in 64	je 64
+more	biti 85
+biti	zunaj 27	nikoli 27
+denar	je 57
+lepota	je 102
+bogastvo	je 73
+otrok	je 85	se 57
+moreš	imeti 64
+zdi	se 85
+prijatelj	je 128
+vojni	se 102
+k	njemu 57
+vrata	na 64
+modrost	je 191
+svoji	sreči 73
+vlada	ljubezen 102
+ničesar	ne 153
+otroci	so 146
+boj	se 128
+preden	se 64	ga 64
+ves	svet 128	glas 64
+najboljše	stvari 73
+toliko	manj 57	bolj 57
+kakšen	je 139	človek 46
+morajo	biti 153
+mačka	ima 128
+vstal	in 128
+prestrašil	se 128
+nato	je 102
+mladi	otrok 128
+pogledal	me 64	sem 64
+prepričan	sem 255
+želim	biti 85
+oh	ne 128
+uporablja	za 255
+mogel	verjeti 128	pomagati 128
+fant	je 153
+papir	je 128
+pet	evrov 85
+želite	igrati 73
+dobil	novo 128
+paket	je 191

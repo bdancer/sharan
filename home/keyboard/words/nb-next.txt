@@ -1,0 +1,282 @@
+# Counted in the sentences of Common Voice, public domain (CC0): what often comes after a word, and how often, of 255.
+og	en 7	elleve 5	sytten 4	er 3	godt 3	tjuetre 3	sytti 3	nitti 3
+hva	som 93	er 31	slags 15
+du	er 21	har 19	kan 15	må 12	vil 10	kommer 8	ikke 6	skal 6
+i	dag 12	en 10	den 7	morgen 5	de 4	det 4	et 4	tillegg 4
+dag	skal 46
+var	det 21	en 12	den 6	for 6	ikke 6	lite 4	på 4	i 4
+akkurat	som 73
+det	er 77	var 13	ikke 6	som 6	kan 5	blir 4	samme 4	finnes 4
+kan	man 26	du 24	ikke 19	være 14	også 10	det 10	vi 7	jeg 5
+ikke	å 6	i 6	en 6	lenger 5	alle 5	ut 4	være 4	har 4
+gir	ikke 39
+av	en 15	å 10	de 9	det 9	den 7	dem 7	og 3	noe 3
+å	være 9	få 9	gjøre 9	ta 8	se 8	si 7	gå 6	bruke 6
+ute	i 85	på 57
+vil	være 22	ikke 22	ha 9	han 9	gi 9	kunne 9	kjenne 9	også 9
+ha	det 40	blitt 27
+alle	de 37	barna 12	har 12	som 12
+andre	siden 18
+er	det 26	en 18	ikke 13	den 4	bare 4	at 4	veldig 3	viktig 3
+fordi	hun 64
+de	fleste 12	er 11	har 9	siste 8	første 6	ikke 6	andre 6	kan 6
+bare	en 25	noen 25	de 16
+på	en 10	at 8	den 7	skolen 7	å 7	grunn 6	butikken 5	de 5
+som	er 19	har 11	en 9	står 7	var 5	om 5	skal 5	han 5
+grunn	av 191	til 64
+den	er 22	norske 9	som 9	nye 8	har 8	enkelte 8	beste 8	første 8
+ut	som 40	i 34	av 34	til 28	på 17	mot 17
+men	det 36	jeg 16	han 12	vi 8	ikke 8	er 8	på 8
+vi	har 26	må 15	ikke 11	skal 11	kan 11	ser 7	er 7	får 6
+får	en 27	anledning 18	vi 18	ikke 18	jeg 18
+en	tre 11	seks 9	av 8	sju 7	gang 6	to 5	fire 5	stor 4
+ny	teknologi 36
+kanskje	ikke 64
+med	å 16	en 12	et 9	de 7	på 5	ham 5	i 5	sine 5
+til	å 62	en 8	rette 8	det 6	den 5	at 5	med 5	og 4
+har	du 13	vært 10	en 7	de 7	også 6	aldri 6	ingen 6	det 6
+rett	til 113	og 85	inn 57
+like	ved 57
+lett	å 102
+hadde	det 19	vært 19	ingen 12	ikke 12	en 12
+seg	selv 27	å 17	til 14	på 14	inn 10	over 10	og 7	ikke 7
+om	at 19	det 19	å 14	jeg 9	hva 7	en 7	et 7	man 5
+må	man 29	være 21	en 12	leses 8	du 8	det 8	likevel 8
+slik	at 64	det 48
+setninger	er 46
+være	en 35	med 15	mer 10	det 10	til 10	der 10	ute 10
+når	det 41	jeg 31	de 26	du 26	han 26	man 15	er 10
+kommer	til 66	fra 19	i 19
+tror	ikke 54	det 40	at 27	jeg 27
+blir	det 20	man 10	gjort 10	derfor 10
+to	hundre 73	to 23	tre 21	fem 21	sju 18	seks 16	fire 12	åtte 12
+heller	ikke 128	ingen 64
+nå	har 33	er 33	skal 25	at 16
+alt	for 55	er 36	dette 27	som 27
+annet	å 59	enn 39
+ville	ikke 59
+vært	i 18	en 18
+dette	er 75	har 15	gir 8	må 8
+synes	det 59	ikke 39
+sitt	eget 128
+for	å 57	at 10	den 6	meg 6	de 6	en 5	denne 5	det 4
+jeg	er 21	har 18	vet 11	tror 7	skal 7	var 7	ikke 6	trenger 5
+gjort	et 57
+godt	i 30	som 30
+helt	galt 30
+hvert	år 96	eneste 64
+ble	det 17	han 12	jeg 12	en 12	så 12
+ord	og 85	i 85
+alltid	lett 55
+annen	måte 64
+bruk	av 64
+informasjon	om 146
+fire	hundre 76	seks 28	fire 20	fem 17	en 17	to 15	tre 15	sju 15
+ned	i 48	på 32
+senere	i 64
+svært	mange 46
+også	et 19	være 10	mer 10	en 10	mange 10	her 10
+der	er 39	det 29	jeg 20
+din	bror 76
+at	det 35	han 19	den 19	jeg 19	de 13	du 13	man 11	vi 7
+skulle	ønske 36	vise 24	vært 24
+ingen	som 23	av 15	har 15
+ser	ut 59	ikke 29	det 29
+han	er 23	skal 15	har 15	ikke 15	var 10	kan 6	på 6	vet 6
+ti	tusen 85
+enkelte	elev 64
+gjør	det 71	at 28	noe 28
+man	kan 27	må 16	har 11	ikke 11	blir 8	er 5	skal 5	sykle 5
+fikk	han 51	jeg 34
+klare	å 85
+kunne	ha 21	ikke 21
+vet	ikke 108	mer 20	du 20
+hvordan	man 23	hun 23	blir 23	kan 23
+lager	mat 153
+meget	enkel 64
+forslaget	er 255
+mer	enn 67	om 33	tid 22
+tre	hundre 76	seks 25	en 21	sju 21	åtte 21	fire 19	fem 16	to 14
+noen	ganger 37	av 27	kan 16	få 11	som 11	måte 11	land 11	er 11
+noe	som 22	annet 22	mer 13	nyttig 13	om 13	av 9	på 9	for 9
+år	siden 39	har 39
+imidlertid	ikke 76
+barn	er 57	som 57
+fra	de 13	det 13	en 13	før 13
+uten	at 61	å 36
+stadig	flere 170
+tid	er 55	på 36	til 36
+hver	dag 59
+skal	være 21	jeg 18	vi 14	få 7	besøke 7	i 7	ikke 7	møte 7
+lære	seg 70	av 70	meg 46
+ta	til 24	på 24	toget 24	hensyn 24	og 24
+opp	i 61	på 31	og 20
+ved	siden 26
+forteller	oss 85
+før	du 20	jeg 20
+personer	som 102
+rette	for 128
+min	er 51	ble 51
+et	øyeblikk 8	menneske 8	nytt 8	trafikklys 8	bedre 8	annet 5	faktum 5	godt 5
+eller	i 15
+første	gang 36
+tar	opp 36
+best	å 73
+mens	man 146	det 73
+går	på 38	vel 19	ut 19
+høy	kvalitet 128
+deler	av 153
+uttrykk	for 128	i 85
+denne	setningen 20	kvelden 13	gruppen 13	siden 13
+mat	og 102
+blant	annet 162
+lese	på 51
+enn	å 27	det 27	andre 20	ti 13	forventet 13	vi 13	de 13	en 13
+se	på 69	at 20	hvordan 20	gjennom 20
+brukes	til 128
+inn	i 149
+laget	av 85
+aldri	vært 34	sett 34
+bedre	enn 80	med 48
+litt	mat 32
+jobber	på 153
+få	folk 14	et 14	en 14
+siden	av 85
+burde	man 46
+trenger	å 34	ikke 34
+grønnsaker	og 102
+flere	av 25	dager 19	nye 12
+står	i 40	på 27	for 27	nå 27	skrevet 27
+da	jeg 64	det 32
+hvor	mange 45	stor 30	er 30
+hvem	er 98
+så	mange 20	mye 12	jeg 8	godt 8	vet 8	var 8	lenge 8	langt 8
+deg	om 26	til 26
+over	en 24	det 24	i 16	den 16	hele 16
+måtte	de 42
+sin	egen 39
+snakke	med 96
+vanskelig	å 150
+oss	at 28
+eget	land 102
+veldig	vanskelig 30	korte 30
+kjøre	bil 64
+lever	i 128
+vår	egen 93	tid 46
+møte	deg 57
+hoppet	av 128
+hvis	du 85	man 73	det 24
+dem	som 42
+bort	med 102
+satt	seg 57
+sammen	med 76
+salg	av 191
+viktigste	er 102
+tro	at 96
+viser	at 96
+glad	i 102
+etter	en 42	hvert 32	den 21	denne 21
+holde	seg 57
+måten	å 128
+blitt	en 39	for 39	mer 39
+mulig	å 219
+ønsker	å 102	ikke 51
+la	det 96
+kort	tid 102	og 76
+gang	i 51	for 34	med 34
+selv	om 85
+frem	til 93
+mye	til 22	humor 22
+vise	seg 128
+hundre	og 253
+del	av 255
+sønnen	min 102
+fått	det 64
+hele	tatt 39	tiden 39
+altså	ikke 128
+form	for 128	av 64
+komme	inn 39	på 39
+forrige	uke 191
+alene	i 128
+finner	du 128
+sier	han 128	hun 42
+dere	er 42
+resultatet	er 153
+varierer	sterkt 153
+sterkt	i 57
+viss	tid 128
+derfor	er 57
+liker	å 64
+lage	mat 128
+vanlig	å 178
+mange	som 15	av 15	ord 10	flere 10	måter 10	forskjellige 10	mennesker 10	år 10
+mellom	de 51	mennesker 51
+meg	selv 38
+siste	årene 32
+anledning	til 255
+ett	hundre 191	tusen 12
+snart	vil 102
+mennesker	kan 70	som 46
+folk	har 57	som 57	på 28	i 28
+norsk	bokmål 46
+hun	er 32	hadde 20	var 16	har 12	ikke 8	mener 8
+først	og 170
+gøy	å 191
+gjøre	noe 128	det 48
+lov	å 204
+si	det 61	noe 36	at 24
+halvparten	av 191
+lettere	å 255
+finne	på 85
+minst	fire 64	to 64
+gå	på 42	hjemme 42	inn 42
+legge	til 128
+tak	er 102	i 102
+viktig	å 73	i 36	for 36
+ganger	må 39
+tenke	på 255
+finnes	et 42	flere 42
+seks	hundre 85	tre 28	sju 23	en 23	fire 23	fem 21	to 14	åtte 11
+fint	vær 102
+hensyn	til 255
+forhold	til 128
+sju	hundre 85	fire 28	to 21	sju 21	åtte 19	fem 19	en 15	seks 15
+stå	i 191
+betydning	for 191
+løpet	av 204
+fem	hundre 83	fire 30	tre 30	en 23	sju 14	åtte 14	seks 11	fem 11
+visste	du 102
+åtte	hundre 88	sju 35	to 20	en 20	tre 20	fem 18	seks 13	åtte 13
+forskjellen	på 191
+god	i 42
+interessert	i 191
+lyst	på 102	til 102
+former	boligene 128
+snakker	om 109
+her	er 64	kan 40	har 16	på 16
+sett	på 64
+hyggelig	å 191
+gleder	seg 128
+skrev	boken 128
+husk	å 204	at 34
+tolv	tusen 109
+omtrent	en 128
+tusen	og 41	ni 30	to 27	ett 27	tre 26	seks 23	fem 23	sju 20
+hatt	en 73	flere 73
+problemer	med 102
+ni	hundre 227	tusen 17
+åtti	tusen 128
+atten	tusen 204
+elleve	tusen 102	to 102
+seksten	tusen 128
+sytti	tusen 102
+nitti	tusen 159	åtte 96
+førti	tusen 191
+femti	tusen 128
+tjuefire	tusen 128
+tjue	tusen 128
+nitten	tusen 128
+femten	tusen 128
+fjorten	tusen 191
+tretten	tusen 153
+sytten	tusen 204

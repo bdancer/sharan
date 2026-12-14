@@ -1,0 +1,11 @@
+# Brings the original interface back when ours over it does not start, freezes or keeps ending.
+[Unit]
+Description=Sharan: watches the home screen
+After=sharan.service
+ConditionPathExists=/run/sharan
+
+[Service]
+ExecStart=/usr/libexec/sharan/helper guard
+Restart=on-failure
+RestartSec=30
+Nice=10

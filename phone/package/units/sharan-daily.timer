@@ -1,0 +1,8 @@
+# Once an hour while the phone is awake; "sharan daily" looks for updates once a day and on Wi-Fi only.
+[Unit]
+Description=Sharan: when to look for updates
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=30min
+AccuracySec=10min

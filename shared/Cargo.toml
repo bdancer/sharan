@@ -1,0 +1,30 @@
+[workspace]
+resolver = "2"
+members = ["library", "ui", "viewer"]
+
+# every crate takes these with [lints] workspace = true; check.py runs them
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+undocumented_unsafe_blocks = "deny"
+unwrap_used = "deny"                    # outside tests, see clippy.toml
+missing_safety_doc = "deny"
+await_holding_lock = "deny"
+significant_drop_in_scrutinee = "deny"  # a lock held through a whole match or loop by accident
+mem_forget = "deny"
+allow_attributes_without_reason = "deny"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+# a panic unwinds: the camera's thread reports it in plain words instead of taking the app down
+
+# cargo build --profile profiling --features profile: the same program with names for the flame graph
+[profile.profiling]
+inherits = "release"
+strip = false
+debug = "line-tables-only"

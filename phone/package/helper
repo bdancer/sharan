@@ -1,0 +1,382 @@
+#!/bin/sh
+# Root's part of Sharan on the phone: lays Sharan's look for the phone's original apps out at the start and watches it, looks
+# for updates and installs them, and takes everything back. People type "sharan ..." (see there); the package and its services
+# call this file. Nothing of the original apps is ever changed: our folders are copies in /var/lib/sharan/now, and only the
+# user's session sees them in the place of the originals (user@100000.service.d/sharan.conf), when /run/sharan is there.
+# A start without it is always a start with the original interface.
+unset ENV BASH_ENV
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+OURS=/usr/share/sharan          # recipes, parts, files, version, made-for (the one system version they fit), key.asc
+KEEP=/var/lib/sharan            # skin (it is wanted), now, off (why it stays off), tries, latest, checked, told, keys
+RUN=/run/sharan                 # links to the folders that the session gets, the version and the stamp of the recipes
+STATE=/run/sharan.json          # for the page in Sharan Settings
+WHY=/run/sharan-why             # why it is off until the next start
+SOURCE=https://sailfish.bnblab.io
+KEY=ec948598                    # the end of the fingerprint of "Sharan Packages", as rpm prints it
+COMMAND=/usr/bin/sharan
+U=100000
+D=$(getent passwd $U | cut -d: -f1)
+PROGRAMS="sharan sharan-browser sharan-camera sharan-gallery"
+
+user() { su "$D" -s /bin/sh -c "export XDG_RUNTIME_DIR=/run/user/$U DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$U/dbus/user_bus_socket; $1"; }
+now() { date +%s; }
+say() { echo "$1"; logger -t sharan "$1" 2>/dev/null; return 0; }
+first() { head -n 1 "$1" 2>/dev/null; }
+installed() { v=$(rpm -q --qf '%{VERSION}-%{RELEASE}\n' "$1" 2>/dev/null) && echo "$v" | sort -V | tail -n 1; }      # two while one replaces the other
+newer() { [ "$(rpm --eval "%{lua:print(rpm.vercmp('$1','$2'))}")" = 1 ]; }
+active() { systemctl show -p ActiveState user@$U.service | cut -d= -f2; }
+root() { [ "$(id -u)" = 0 ] || { echo "Run this with devel-su."; exit 1; }; }
+system() { ( . /etc/os-release && echo "$VERSION_ID" ); }
+fits() { [ -s $OURS/made-for ] && [ "$(first $OURS/made-for)" = "$(system)" ]; }
+unfit() { echo "It is made for Sailfish OS $(first $OURS/made-for) only, and this phone has $(system)."; }
+wanted() { [ -e $KEEP/skin ]; }
+stamp() { sha256sum < $OURS/recipes | cut -c1-16; }
+
+# Is the home screen that we laid over the original one up and not frozen? Its own main thread has to answer.
+answers() { user "dbus-send --session --print-reply --reply-timeout=10000 --dest=org.phonehome.shell / org.phonehome.shell.alive" 2>/dev/null | grep -q "boolean true"; }
+home_pid() { pgrep -f '^/usr/bin/lipstick ' | head -n 1; }
+# "sharan on" puts a home screen of its own in the place of the original, in which our files are not used. It has a way back of
+# its own, so it is not watched here, unless the one that runs is the original all the same.
+own_home_on() {
+    d="$(getent passwd $U | cut -d: -f6)/.config/systemd/user/lipstick.service.d"
+    [ -e "$d/50-sharan.conf" ] || [ -e "$d/50-sharan-home.conf" ]         # the second one: up to 0.1.5
+}
+own_home() { own_home_on && [ -z "$(home_pid)" ]; }
+# The display service knows every call, also one that rings
+no_call() { dbus-send --system --print-reply --reply-timeout=3000 --dest=com.nokia.mce /com/nokia/mce/request com.nokia.mce.request.get_call_state 2>/dev/null | grep -q '"none"'; }
+
+notify() {      # title, text: without quotes in them
+    user "gdbus call --session --timeout 5 --dest org.freedesktop.Notifications --object-path /org/freedesktop/Notifications --method org.freedesktop.Notifications.Notify \
+        Sharan 0 /usr/share/icons/hicolor/172x172/apps/sharan.png '$1' '$2' '[]' \
+        '{\"x-nemo-preview-summary\": <\"$1\">, \"x-nemo-preview-body\": <\"$2\">}' '@i -1'" > /dev/null 2>&1
+    return 0
+}
+
+# ---------- what the page in Sharan Settings reads ----------
+
+why_off() { wanted || { echo "It is turned off."; return; }; first $KEEP/off; [ -s $KEEP/off ] || first $WHY; }
+state() {       # what is being done, what went wrong
+    have=$(first $OURS/version); run=$(first $RUN/stamp); why=$(why_off); want=$(stamp); [ -z "$why" ] || want=
+    [ "$run" = "$want" ] && again=false || again=true
+    {
+        printf '{"version": "%s", "on": %s, "skin": %s, "why": "%s", "restart": %s, "busy": "%s", "error": "%s", "checked": %s, "programs": [' \
+            "$have" "$([ -n "$run" ] && echo true || echo false)" "$(wanted && echo true || echo false)" "$why" $again "$1" "$2" "$(cat $KEEP/checked 2>/dev/null || echo 0)"
+        comma=
+        for p in $PROGRAMS; do
+            line=$(grep "^$p " $KEEP/latest 2>/dev/null); is=$(installed $p); set -- $line
+            [ -n "$is$2" ] || continue
+            new=; [ -n "$2" ] && { [ -z "$is" ] || newer "$2" "$is"; } && new=$2
+            printf '%s{"name": "%s", "installed": "%s", "new": "%s", "size": %s}' "$comma" $p "$is" "$new" "${3:-0}"; comma=", "
+        done
+        echo "]}"
+    } > $STATE.new && chmod 644 $STATE.new && mv $STATE.new $STATE
+}
+skin_status() {         # one line, the third one of "sharan status"
+    w=$(why_off)
+    if ! wanted; then
+        if fits; then echo "skin off"; else echo "skin off. $(unfit)"; fi
+    elif [ -n "$(first $RUN/stamp)" ] && [ "$(first $RUN/stamp)" = "$(stamp)" ]; then echo "skin on"
+    elif [ -n "$w" ]; then echo "skin on, but not shown: $w"
+    else echo "skin on, from the next start of the session"
+    fi
+}
+
+# ---------- the start ----------
+
+links() {       # what the session will see
+    rm -rf /run/sharan-new
+    mkdir -m 755 /run/sharan-new || return 1
+    for d in $KEEP/now/*; do ln -s "$d" /run/sharan-new/ || return 1; done
+    cp $OURS/version /run/sharan-new/ && stamp > /run/sharan-new/stamp && mv /run/sharan-new $RUN
+}
+keys() {        # a list of keys of our own with the one key in it: what another key has signed is not ours
+    [ -s $OURS/key.asc ] || return 1
+    rm -rf $KEEP/keys.new
+    mkdir -p $KEEP/keys.new && rpmkeys --dbpath $KEEP/keys.new --import $OURS/key.asc 2>/dev/null && rm -rf $KEEP/keys && mv $KEEP/keys.new $KEEP/keys
+}
+boot() {
+    mkdir -p $KEEP
+    rm -f $WHY $KEEP/changed /run/sharan-session; rm -rf $RUN
+    [ -d $KEEP/keys ] || keys
+    # for "rpm -K" by hand; rpm itself is not busy now
+    rpm -q gpg-pubkey-$KEY > /dev/null 2>&1 || rpm --import $OURS/key.asc 2>/dev/null
+    if wanted && [ ! -s $KEEP/off ]; then
+        if [ "$(cat $KEEP/tries 2>/dev/null || echo 0)" -ge 2 ]; then
+            echo "The home screen did not start twice." > $KEEP/off
+        elif ! fits; then
+            unfit > $WHY
+        else
+            changed=$(/usr/libexec/sharan/sync $OURS $KEEP/now 2>&1); r=$?
+            case $r in
+                0) links || echo "The files could not be put in place." > $WHY;;
+                2) echo "$changed" > $KEEP/changed; echo "Sailfish OS has changed. Sharan needs an update, too." > $WHY;;
+                *) echo "The files could not be prepared. Is there enough free space?" > $WHY;;
+            esac
+            say "start: $changed"
+        fi
+    fi
+    state
+    return 0        # a start without Sharan's look is not an error
+}
+
+# ---------- the same start while the phone runs ----------
+
+# In a unit of its own, from a copy: the package, the Terminal and Settings may end meanwhile. One that still waits does it for
+# all. "home": only the home screen starts again, after an update of it; else the session, which gets other folders.
+go() {
+    if [ -e /tmp/os-update-running ] || grep -q ' /usr/share/lipstick-jolla-home-qt5 ' /proc/1/mounts; then return 1; fi      # the phone restarts anyway; a trial version
+    [ "$1" = home ] || : > /run/sharan-session
+    systemctl is-active -q sharan-live.service && return 0
+    cat $0 > /run/sharan-live && systemd-run --collect --unit=sharan-live /bin/sh /run/sharan-live live > /dev/null 2>&1
+}
+packages() { pgrep -x rpm > /dev/null || { pgrep -x packagekitd > /dev/null && gdbus call --system --timeout 5 --dest org.freedesktop.PackageKit --object-path /org/freedesktop/PackageKit --method org.freedesktop.PackageKit.GetTransactionList 2>/dev/null | grep -q "'"; }; }
+live() {
+    sleep 1
+    while packages || ! no_call; do sleep 2; done
+    was=$(active)
+    if [ ! -e /run/sharan-session ]; then       # the home screen alone, as its new version and without a new trial
+        if [ "$was" = active ] && own_home_on && [ -x $COMMAND ]; then
+            notify "Sharan Was Updated" "The home screen starts again. Open apps close."
+            sleep ${SHARAN_NOTE:-5}
+            user "$COMMAND restart" > /dev/null 2>&1
+        fi
+        rm -f /run/sharan-live
+        return 0
+    fi
+    # the user's session ends and starts again, as when the phone changes users
+    rm -f /run/sharan-session
+    if [ "$was" != inactive ]; then
+        if [ -e $OURS/version ] && wanted && [ ! -s $KEEP/off ]; then t="Sharan's Look Starts Now"; else t="Sharan's Look Stops Now"; fi
+        notify "$t" "Open apps close. The screen is dark for a moment."
+        sleep ${SHARAN_NOTE:-5}
+    fi
+    systemctl stop sharan-guard.service 2>/dev/null
+    [ "$was" = inactive ] || systemctl stop user@$U.service autologin@$U.service
+    if [ -e $OURS/version ]; then boot; else rm -rf $RUN $KEEP; rm -f $STATE $WHY /etc/tmpfiles.d/sharan-leave.conf; fi
+    sync
+    if [ "$was" != inactive ]; then
+        systemctl reset-failed user@$U.service autologin@$U.service 2>/dev/null
+        systemctl start autologin@$U.service && systemctl start user@$U.service || { say "The session did not start again. Restarting the phone."; systemctl reboot; exit 1; }
+    fi
+    [ ! -d $RUN ] || systemctl start sharan-guard.service
+    rm -f /run/sharan-live
+}
+
+# ---------- watching it ----------
+
+broken() {      # why: the original interface comes back, after a call
+    until no_call || [ "$(active)" != active ]; do sleep 20; done
+    echo "$1" > $KEEP/off
+    { date; echo "$1"; journalctl -b -n 400 --no-pager; } > $KEEP/log 2>&1
+    sync
+    say "$1 The original interface comes back."
+    go || systemctl reboot
+    exit 0
+}
+guard() {
+    # the session begins when the phone is unlocked for the first time
+    while [ "$(active)" = inactive ]; do sleep 3; done
+    echo $(($(cat $KEEP/tries 2>/dev/null || echo 0) + 1)) > $KEEP/tries; sync
+    t=$(now)
+    until own_home || answers; do
+        [ "$(active)" = failed ] || [ $(($(now) - t)) -gt ${SHARAN_WAIT:-120} ] && broken "The home screen did not start."
+        sleep 2
+    done
+    rm -f $KEEP/tries; sync
+    p=$(home_pid); missed=0; ends=0; since=0
+    while sleep ${SHARAN_EVERY:-60}; do
+        [ "$(active)" = active ] || { missed=0; continue; }        # another user, or the phone is being switched off
+        if own_home; then p=; missed=0; continue; fi
+        q=$(home_pid); p=${p:-$q}       # the first one after the other home screen is no end
+        if [ -n "$q" ] && [ "$q" != "$p" ]; then
+            [ $(($(now) - since)) -gt 600 ] && { since=$(now); ends=0; }
+            ends=$((ends + 1)); p=$q
+            [ $ends -lt 3 ] || broken "The home screen ended three times."
+        fi
+        if answers; then missed=0; else missed=$((missed + 1)); [ $missed -lt 4 ] || broken "The home screen did not answer."; fi
+    done
+}
+
+# ---------- updates ----------
+
+wifi() { gdbus call --system --dest net.connman --object-path / --method net.connman.Manager.GetServices 2>/dev/null | sed "s/(objectpath/\n&/g; s/, ('\/net/\n&/g" | grep "'Type': <'wifi'>" | grep -qE "'State': <'(online|ready)'>"; }
+load() { curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 --connect-timeout 20 --max-time $3 -o "$2" "$1"; }
+# Signed by our key: the list on the server and the sums in it prove nothing, they lie beside the package
+signed() {
+    said=$(rpmkeys --dbpath $KEEP/keys --checksig -v "$1" 2>&1) || return 1
+    echo "$said" | grep -qE "Header V4 RSA/SHA[0-9]+ Signature, key ID $KEY: OK" && ! echo "$said" | grep -qE 'NOT OK|NOKEY|BAD|MISSING'
+}
+fetch() {       # the list of our newest packages: name version-release size sum file
+    load "$SOURCE/latest" $KEEP/latest.new 60 || { rm -f $KEEP/latest.new; return 1; }
+    grep -E '^[a-z-]+ [0-9A-Za-z.~+]+-[0-9A-Za-z.~+]+ [0-9]+ [0-9a-f]{64} [A-Za-z0-9._+-]+\.rpm$' $KEEP/latest.new > $KEEP/latest; rm -f $KEEP/latest.new
+    now > $KEEP/checked
+}
+news() { for p in $PROGRAMS; do set -- $(grep "^$p " $KEEP/latest 2>/dev/null); is=$(installed $p) && [ -n "$2" ] && newer "$2" "$is" && echo "$p $2"; done; return 0; }
+daily() {       # every hour while the phone is awake: once a day, on Wi-Fi only, and only tells
+    [ $(($(now) - $(cat $KEEP/checked 2>/dev/null || echo 0))) -gt 72000 ] && wifi || return 0
+    fetch || return 0
+    state
+    new=$(news)
+    [ -n "$new" ] && [ "$new" != "$(cat $KEEP/told 2>/dev/null)" ] || return 0
+    echo "$new" > $KEEP/told
+    notify "Update Available" "$([ "$(echo "$new" | wc -l)" = 1 ] && echo "There is a new version of a Sharan app." || echo "There are new versions of Sharan apps.")"
+}
+get() {         # one of our programs, from our source only, signed by us, and never an older one
+    case " $PROGRAMS " in *" $1 "*) ;; *) return 1;; esac
+    state "$1"
+    is=$(installed $1)
+    set -- $(grep "^$1 " $KEEP/latest 2>/dev/null); f=$KEEP/$1.rpm; error=
+    if [ -z "$5" ]; then error="Check for updates first."
+    elif [ -n "$is" ] && ! newer "$2" "$is"; then :
+    elif [ "$(df -Pk $KEEP | awk 'END { print $4 }')" -lt $(($3 / 1024 * 5)) ]; then error="There is not enough free space."
+    elif ! load "$SOURCE/$5" "$f" 3600; then error="The download did not finish."
+    elif [ "$(sha256sum "$f" | cut -d' ' -f1)" != "$4" ] || [ "$(rpm -qp --qf '%{NAME}' "$f" 2>/dev/null)" != "$1" ]; then error="The download is damaged."
+    elif ! signed "$f"; then error="The package is not signed by Sharan. It was not installed."
+    elif ! said=$(rpm -U "$f" 2>&1); then say "$said"; error="The phone did not accept the package."; fi
+    rm -f "$f"
+    [ -z "$error" ] || say "$1: $error"
+    exec $0 state "" "$error"       # an update of Sharan has replaced this file
+}
+skin() {        # on, off
+    if [ $1 = on ]; then
+        fits || { say "$(unfit) Nothing is changed."; return 0; }
+        changed=$(/usr/libexec/sharan/sync --check $OURS 2>&1) || { echo "$changed" > $KEEP/changed; say "This phone's files are not the ones Sharan's look was made for. Nothing is changed."; return 0; }
+        : > $KEEP/skin
+    else
+        rm -f $KEEP/skin
+    fi
+    rm -f $KEEP/off $KEEP/tries $KEEP/changed
+    state
+    again
+}
+# The session starts again when it would get other folders than it has
+again() {
+    want=; [ -n "$(why_off)" ] || want=$(stamp)
+    [ "$want" = "$(first $RUN/stamp)" ] || go
+}
+# What Sharan Settings and "sharan skin on" may ask for, see sharan.rules
+ask() {
+    case $1 in
+        check) state check; fetch && state || state "" "Our server can't be reached.";;
+        on|skin-on) skin on;;
+        off|skin-off) skin off;;
+        restart) go || systemctl reboot;;
+        get-*) get "${1#get-}";;
+        *) return 1;;
+    esac
+}
+
+# ---------- taking it back: these run as the user, in a session with the original interface ----------
+
+# The colors of the ambience, which our home screen over the original one has kept: {"theirs":["#..","#..","#..","#..",0],"ours":[...]}. One that was changed since stays.
+colors_back() {
+    kept=$(dconf read /apps/phone-home/ambience)
+    list() { echo "$kept" | sed -n "s/.*\"$1\":\[\([^]]*\)\].*/\1/p" | cut -d, -f$n | tr -cd '#0-9a-z'; }
+    n=0
+    for k in color/primary color/secondary color/highlight color/secondaryHighlight color_scheme; do
+        n=$((n + 1)); t=$(list theirs); o=$(list ours); k=/desktop/jolla/theme/$k
+        [ -n "$t" ] && [ -n "$o" ] || continue
+        [ $n = 5 ] || { t="'$t'"; o="'$o'"; }
+        [ "$(dconf read $k)" = "$o" ] && dconf write $k "$t"
+    done
+    # these three are only set by us
+    [ -n "$(dconf read /apps/phone-home/colors)" ] && for k in highlightDimmer highlightBackground error; do dconf reset /desktop/jolla/theme/color/$k; done
+    dconf reset /apps/phone-home/ambience; dconf reset /apps/phone-home/colors
+}
+# "The Screen Never Turns Off" has its button in our controls only
+blank_back() {
+    key=string:/system/osso/dsm/display/inhibit_blank_mode
+    mce() { dbus-send --system --print-reply --dest=com.nokia.mce /com/nokia/mce/request com.nokia.mce.request.$1 $key $2 2>/dev/null; }
+    mce get_config | grep -q 'int32 3$' || return 0
+    was=$(dconf read /apps/phone-home/stay-on-before); [ "$was" = 1 ] || was=0
+    mce set_config variant:int32:$was > /dev/null
+}
+tidy() { colors_back; blank_back; }
+UNITS=.config/systemd/user
+# Called from a copy in the user's own folder when the package is gone: the last trace, at the first start without Sharan
+leave() {
+    cd || exit
+    tidy
+    own_home_on || dconf reset -f /apps/phone-home/        # the other home screen has its pages and folders there
+    dconf reset -f /apps/phone-keyboard/
+    rm -f .cache/sharan-home/crash.log; rmdir .cache/sharan-home 2>/dev/null       # what the home screen wrote when it fell
+    rm -f $UNITS/user-session.target.wants/sharan-leave.service $UNITS/sharan-leave.service $UNITS/sharan-leave.sh
+    rmdir $UNITS/user-session.target.wants $UNITS .config/systemd 2>/dev/null     # only when nothing else is in them
+    systemctl --user daemon-reload
+}
+leave_later() { # as the user: leave() above, once
+    cd && mkdir -p $UNITS/user-session.target.wants && cat $0 > $UNITS/sharan-leave.sh || return 1
+    cat > $UNITS/sharan-leave.service <<END
+[Unit]
+Description=Takes the last settings of Sharan away
+After=dbus.socket
+Before=lipstick.service
+ConditionPathExists=!$RUN
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh %h/$UNITS/sharan-leave.sh leave
+END
+    ln -sf ../sharan-leave.service $UNITS/user-session.target.wants/
+}
+
+# ---------- called by the package ----------
+
+installed_now() {       # 1: the first time, 2: an update
+    rm -f $KEEP/tries /etc/tmpfiles.d/sharan-leave.conf
+    user "cd && rm -f $UNITS/user-session.target.wants/sharan-leave.service $UNITS/sharan-leave.service $UNITS/sharan-leave.sh; rmdir $UNITS/user-session.target.wants $UNITS .config/systemd 2>/dev/null"
+    mkdir -p $KEEP; keys || say "The key of Sharan's packages could not be stored: updates will be refused."
+    state
+    if wanted && [ ! -s $KEEP/off ]; then
+        # The first time the files are copied now, not while the screen is dark. A trial version hides the original files until the restart.
+        [ -d $RUN ] && how="--check $OURS" || how="$OURS $KEEP/now"
+        if ! fits; then r=2
+        elif grep -q ' /usr/share/lipstick-jolla-home-qt5 ' /proc/mounts; then r=0
+        else /usr/libexec/sharan/sync $how > $KEEP/changed 2>&1; r=$?; fi
+        case $r in
+            0) rm -f $KEEP/changed;;
+            2) say "This version of Sharan's look is not made for this version of Sailfish OS. The original apps stay as they are."; notify "Sharan's Look Is Off" "It is not made for this version of Sailfish OS.";;
+            *) say "The files could not be prepared: $(tail -n 1 $KEEP/changed)"; notify "Sharan's Look Cannot Start" "Free up some space and restart your phone.";;
+        esac
+    fi
+    want=; [ -n "$(why_off)" ] || [ "${r:-0}" != 0 ] || want=$(stamp)
+    if [ "$want" != "$(first $RUN/stamp)" ]; then
+        if go; then say "The session starts again in a moment. Open apps close."; else say "Restart the phone to use this version of Sharan."; notify "Sharan Is Installed" "Restart your phone to start it."; fi
+    elif [ "$1" != 1 ] && own_home_on; then
+        go home && say "Sharan's home screen starts again in a moment. Open apps close."
+    fi
+    return 0
+}
+removed() {
+    systemctl stop sharan-guard.service sharan-daily.timer 2>/dev/null
+    user "sh $0 leave-later"
+    rm -f $STATE $WHY /run/sharan-do.lock
+    # no look in this session: nothing holds the folder, it goes now. Otherwise with the session, or at the next start of the phone
+    if [ ! -d $RUN ]; then rm -rf $KEEP; say "Sharan is removed."; return 0; fi
+    mkdir -p /etc/tmpfiles.d
+    printf 'R! %s\nr! /etc/tmpfiles.d/sharan-leave.conf\n' $KEEP > /etc/tmpfiles.d/sharan-leave.conf
+    if go; then say "The original interface is back in a moment. Open apps close."; else say "Restart the phone to get the original interface back."; notify "Sharan Is Removed" "Restart your phone to get its own interface back."; fi
+}
+# Another package has changed something in the folders that we show: it is followed at once, if these are the recipes that run.
+followed() { [ -d $RUN ] && [ "$(first $RUN/stamp)" = "$(stamp)" ] && /usr/libexec/sharan/sync $OURS $KEEP/now > /dev/null 2>&1; return 0; }
+
+case $1 in
+    skin)
+        case $2 in
+            status) skin_status;;
+            on|off) root; skin $2; skin_status;;
+            *) echo "sharan skin on|off|status"; exit 2;;
+        esac;;
+    status) echo "Sharan $(first $OURS/version)"; skin_status; [ ! -s $KEEP/changed ] || cat $KEEP/changed;;
+    on|off) echo "Type this as the phone's user, without devel-su: sharan $1"; exit 1;;
+    boot|guard|daily) root; $1;;
+    live) root; live;;
+    do) root; ask "$2";;
+    state) root; state "$2" "$3";;
+    installed) root; installed_now "$2";;
+    removed) root; removed;;
+    followed) root; followed;;
+    tidy|leave) $1;;
+    leave-later) leave_later;;
+    *) echo "sharan on|off|status, sharan keyboard on|off|status, sharan skin on|off|status"; exit 2;;
+esac

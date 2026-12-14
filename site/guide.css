@@ -1,0 +1,42 @@
+html, body { overflow-x: clip }       /* nothing scrolls sideways, whatever the browser and its text size */
+@font-face { font-family: Inter; src: url(inter.woff2); font-weight: 100 900; font-display: swap }
+* { box-sizing: border-box }
+body { margin: 0; background: #16161e; color: #d5dcfa; font: 500 17px/1.55 Inter, sans-serif }
+main { max-width: 880px; margin: auto; padding: 48px 20px 64px }
+h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 0 }
+h2 { font-size: 26px; margin: 64px 0 8px }
+h3 { font-size: 19px; margin: 0 0 4px }
+p { margin: 8px 0; max-width: 62ch; color: #a9b1d6 }
+a { color: #7aa2f7 }
+b { color: #d5dcfa; font-weight: 650 }
+kbd { font: inherit; font-weight: 650; color: #d5dcfa; white-space: nowrap }       /* something to type: never broken at a hyphen */
+nav { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; margin: 20px -20px 0; padding: 10px 20px 10px 8px; background: #16161e }
+/* more tabs than fit: the last ones fade out at the edge, and the bar scrolls sideways */
+nav a { flex: none; padding: 10px 12px; border-radius: 22px; color: #a9b1d6; text-decoration: none }
+nav a:hover { color: #d5dcfa; background: #20222f }
+nav a[aria-current] { background: #7aa2f7; color: #16161e; font-weight: 650 }
+[id] { scroll-margin-top: 80px }
+ol { list-style: none; margin: 0; padding: 0; counter-reset: step }
+li { counter-increment: step; display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: 32px; align-items: center; padding: 28px 0 }
+li + li { border-top: 1px solid #292d41 }
+li h3::before { content: counter(step) ". " }
+li img { width: 100%; height: auto; border-radius: 20px; display: block }
+li.plain { grid-template-columns: minmax(0, 1fr) }
+li.one h3::before { content: none }
+.note { background: #20222f; border-radius: 16px; padding: 16px 20px; margin: 24px 0 }
+.note p { margin: 0 }
+/* never wider than the page. In .cmd every command is a <code>: what does not fit goes on indented below it */
+pre { background: #20222f; border-radius: 16px; padding: 16px 20px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.7 }
+pre.cmd { white-space: normal }
+pre.cmd code { display: block; white-space: pre-wrap; font: inherit; padding-left: 2ch; text-indent: -2ch }
+pre.cmd code + code { margin-top: 6px }
+pre.cmd span { display: inline-block; max-width: 100%; text-indent: 0 }       /* a word of a command, made by the page's script: it is not broken at its hyphen */
+footer { margin-top: 56px; font-size: 15px }
+@media (max-width: 700px) { li { grid-template-columns: minmax(0, 1fr); gap: 16px } li img { max-width: 344px } }
+pre { margin: 12px 0 }
+pre.prompt { white-space: pre-wrap; font-family: inherit; border: 1px solid #3d4463 }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 15px }
+td { padding: 12px 16px 12px 0; border-top: 1px solid #292d41; vertical-align: top; color: #a9b1d6 }
+td:first-child { color: #d5dcfa; overflow-wrap: break-word; width: 45% }
+/* on a phone nothing scrolls sideways: the tabs take as many rows as they need */
+@media (max-width: 600px) { nav { position: static; flex-wrap: wrap; gap: 0; padding: 10px 20px 10px 10px } nav a { padding: 8px 10px; font-size: 15px } }

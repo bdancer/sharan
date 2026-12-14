@@ -1,0 +1,2 @@
+# /etc/cron.d/sailfish-downloads: the numbers on sailfish.bnblab.io
+*/5 * * * * caddy test -f /var/log/caddy/sailfish-downloads.log && python3 /usr/local/lib/sailfish/downloads.py /var/log/caddy/sailfish-downloads.log /var/www/sailfish/downloads.json

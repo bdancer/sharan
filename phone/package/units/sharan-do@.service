@@ -1,0 +1,7 @@
+# What Sharan Settings and "sharan skin on" may ask for, see sharan.rules. One after the other: rpm has one lock anyway.
+[Unit]
+Description=Sharan: %i
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flock /run/sharan-do.lock /usr/libexec/sharan/helper do %i

@@ -1,0 +1,7 @@
+[package]
+name = "lipstick"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }
+[workspace]

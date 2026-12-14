@@ -1,0 +1,17 @@
+[package]
+name = "library"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+profile = ["dep:ui", "ui/profile"]   # library-bench only, never in the normal build
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"                                   # MIT or Apache-2.0
+kamadak-exif = "0.6"                           # BSD-2-Clause
+image = { version = "0.25", default-features = false, features = ["gif", "png", "webp"] }   # MIT or Apache-2.0
+ui = { path = "../ui", optional = true }       # only its flame graph
+
+[lints]
+workspace = true

@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jolla screen inventory</title>
+<style>
+@font-face{font-family:Inter;src:url(assets/inter.woff2) format("woff2");font-weight:100 900}
+body{margin:0;background:#eef1f3;color:#17202a;font:15.5px/1.5 Inter,system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:36px 24px 80px}
+h1{font-size:32px;letter-spacing:-.025em;font-weight:650;margin:0 0 8px}p{max-width:70ch;margin:0 0 16px;color:#465360}h2{font-size:21px;font-weight:640;letter-spacing:-.015em;margin:40px 0 8px}
+#key{display:flex;flex-wrap:wrap;gap:8px 26px;margin:18px 0 0}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px;table-layout:fixed}
+th{text-align:left;font-weight:500;font-size:14px;color:#5b6874;padding:0 14px 6px 0}td{vertical-align:top;border-top:1px solid #c9d1d7;padding:11px 14px 11px 0}
+td:first-child{font-weight:610}.s{font-weight:600;white-space:nowrap}.s::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:var(--c)}
+.new{--c:#1769d2}.look{--c:#1b9a78}.keep{--c:#9aa6b0}.ask{--c:#d9822b}td div{color:#55616c}
+</style><main><h1>Every screen the phone has today</h1>
+<p>Built from the home screen code, the Settings pages and the system dialogs on your phone (Sailfish 5.2.0.18). Screenshots are on <a href="screens.html">their own page</a>.</p><div id="key"></div><div id="out"></div></main>
+<script>
+const S={new:"New design",look:"Same job, new look",keep:"Leave as it is",ask:"Your call"};
+const D=[
+["Home and apps",[
+["App grid","Pages of icons, reached by swiping up. Has an optional clock on top and can be pinned half open.","new","Becomes the home screen itself, always there, with a dock. Pinning goes away."],
+["Arranging apps","Long press, then drag to reorder. Drop one app on another to make a folder. A cross uninstalls.","new","Same abilities, iPhone style. Remove from home and uninstall become separate choices."],
+["Folders","Open over the grid. You can rename them and pick one of 16 folder icons.","new","Show a preview of the apps inside. The 16 icons go away."],
+["App being installed or updated","Dimmed icon with a spinner and a percentage.","look","Progress drawn on the icon."],
+["Open apps","Grid of live covers on the home screen. Long press or pull down to close one or all.","new","Cards you swipe through; swipe one up to close it."],
+["Buttons on app covers","Some apps put actions on their cover, such as play or new message.","ask","iPhone has nothing like it. We can drop them or show them on the cards."],
+["App start screen","Temporary cover while an app loads.","new","The app grows out of its icon."],
+["Number badges on icons","The stock grid has none.","new","Needs new work: counted from each app's notifications."],
+["App search","None in the stock grid.","new","Pull down on the home screen."],
+["Partner page","An extra home page a vendor can add beside the open apps.","keep","None is set up on your phone. The code stays."],
+["Picking an app to open a file or link","List of apps that can open it.","look",""]]],
+["Notifications",[
+["Events view","Its own page beside home: date, weather, calendar, system updates, notifications, social feeds.","new","Pull down from the top left shows the notifications."],
+["Weather and calendar widgets","Shown at the top of Events.","ask","Put them on the home screen as widgets, above the notifications, or leave them out of version one."],
+["Social feeds","Posts from accounts such as Mastodon and Nextcloud, in Events.","ask","Keep below notifications, or drop."],
+["Pop-up banner","Expands, swipes away, has action buttons and typed replies.","look","All of it must keep working, replies included."],
+["Grouped notifications","Grouped by app, expandable, with progress bars, swipe to remove, Clear all.","look",""]]],
+["Status and quick controls",[
+["Status bar","Battery, silent, do not disturb, alarm, privacy switch, clock, location, VPN, Bluetooth, hotspot, WLAN, flight mode, signal for one or two SIMs and the network name.","new","Rearranged around the camera cutout. Every icon keeps a place."],
+["Top menu","Pull down from the top: lock and power, ambiences, SIM choice, switches, sliders, shortcuts, users.","new","Control centre, pulled down from the top right."],
+["Switches","WLAN, mobile data, Bluetooth, flight mode, location, hotspot, VPN, proxy, NFC, presence, silent, do not disturb, battery saving, torch, screenshot button, orientation lock, text size, accessory cover.","new","All available. You choose which ones show, as today."],
+["Sliders","Brightness, volume, ringtone volume.","new",""],
+["Shortcuts","Connect to internet, search the web, set an alarm, take a selfie, plus most Settings pages.","new","Kept as extra buttons."],
+["Ambience picker","Changes wallpaper, colours and sounds together.","look","Moves to a long press on the wallpaper or lock screen."],
+["User switcher","Switch between people sharing the phone.","look","Shown only if there is more than one user."],
+["Volume bar","Appears on the volume keys. Has ringtone mode and a loud volume warning.","look",""],
+["Screenshot preview","Thumbnail with share after a screenshot, plus an optional floating button.","look",""]]],
+["Lock screen",[
+["Lock screen","Clock, date, weather, network names, up to four notifications.","new","Large clock, notifications below it."],
+["Music controls","Shown while something plays.","look",""],
+["Ongoing call","Return to the call from the lock screen.","look",""],
+["App shortcuts","Pull down for the apps you picked in Settings.","ask","iPhone style would be two buttons at the bottom. Your picks could fill them."],
+["Camera swipe","Swipe up from the bottom opens the camera.","new","Clashes with swipe up to unlock. Camera moves to a button or a side swipe."],
+["Events without unlocking","Off by default.","look","Follows the same setting."],
+["Security code and fingerprint","Code pad, emergency call, attempts left.","look","Only the look could change. Checking the code stays with Jolla's own code."],
+["Sneak Peek","Dim clock when the phone leaves your pocket.","keep",""],
+["SIM PIN, SIM inserted or removed","Separate full screen prompts.","keep",""]]],
+["Gestures and buttons",[
+["Edge swipe, left or right","Leaves the app for home. Can be set so the left edge opens Events.","new","No longer leaves the app. Left edge means back."],
+["Swipe up from the bottom","Opens the app grid.","new","Goes home. Pause halfway for open apps."],
+["Swipe down from the top","Middle opens the top menu. From the corners it closes the app.","new","Left for notifications, right for control centre. It no longer closes apps."],
+["Back in Android apps","The system sends them a back action.","new","Left edge swipe must trigger it. Needs testing on the phone."],
+["Power key","Lock, and shut down or restart from the top menu.","look",""],
+["First time hints","Animated tips teaching the Sailfish gestures.","new","They would teach the wrong gestures, so they need replacing or turning off."],
+["Landscape","The home screen can rotate if you allow it. Off on your phone.","ask","iPhone home stays upright. I would leave rotation out of version one."]]],
+["System dialogs",[
+["Incoming and ongoing calls","Separate Phone app screens, including answer gestures and keypad.","keep","Change later if you want. A mistake here means missed calls."],
+["Alarm, timer, calendar and call reminders","Separate alarm app.","keep",""],
+["App not responding","Wait or close.","look",""],
+["USB mode","Charging, file transfer, developer mode.","keep",""],
+["Connect to WLAN, VPN sign in","Network list and login forms.","keep",""],
+["Permissions, passwords, Bluetooth pairing, incoming files, NFC tags","Each is its own dialog.","keep",""],
+["Share menu, untrusted app install, public Wi-Fi login","Separate system apps.","keep",""],
+["Keyboard","Separate package.","keep","Not part of the home screen."],
+["Start up, shut down, charging while off, setup wizard","Separate screens.","keep",""]]],
+["Settings that control all this",[
+["Gestures","Left edge opens Events, camera from lock screen, flip to silence, hints.","new","The first two stop making sense and need replacing. Flip to silence stays."],
+["Top menu","Which ambiences, switches, sliders and shortcuts appear.","new","Becomes the control centre list. Your current choices carry over."],
+["Events view","Widgets, and access while locked.","new",""],
+["Lock screen","Picks the app shortcuts.","new",""],
+["Display","Brightness, Sneak Peek, text size, rotating home screen.","keep","Our screens must follow the text size."],
+["Ambiences","Wallpapers and colours.","keep","Our screens use the same wallpaper."],
+["Device lock, do not disturb, users, privacy switch","Change what the home and lock screens show.","keep","Our screens must obey all of them."],
+["Everything else in Settings","Accounts, networks, battery, storage, updates and so on.","keep","Not touched. The Settings app and other Sailfish apps keep their own look, including pull down menus."]]]
+];
+const n={};D.forEach(g=>g[1].forEach(r=>n[r[2]]=(n[r[2]]||0)+1));
+key.innerHTML=Object.keys(S).map(k=>`<span class="s ${k}">${S[k]}: ${n[k]}</span>`).join("");
+out.innerHTML=D.map(([t,r])=>`<h2>${t}</h2><div class="wrap"><table><colgroup><col style="width:21%"><col style="width:33%"><col style="width:15%"><col></colgroup><thead><tr><th>Screen</th><th>Today</th><th>Plan</th><th>What changes</th></tr></thead><tbody>${r.map(x=>`<tr><td>${x[0]}</td><td><div>${x[1]}</div></td><td><span class="s ${x[2]}">${S[x[2]]}</span></td><td><div>${x[3]}</div></td></tr>`).join("")}</tbody></table></div>`).join("");
+</script></html>

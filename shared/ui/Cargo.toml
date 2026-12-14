@@ -1,0 +1,15 @@
+[package]
+name = "ui"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+profile = ["dep:backtrace"]   # never in the normal build
+
+[dependencies]
+swash = { version = "0.2", default-features = false, features = ["std", "scale", "render"] }   # letters to pixels, with kerning; MIT or Apache-2.0
+backtrace = { version = "0.3", optional = true }   # names for addresses, in the profile; MIT or Apache-2.0
+
+[lints]
+workspace = true

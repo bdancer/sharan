@@ -1,0 +1,15 @@
+# The package starts it through sailjail, with the permissions below and those in sharan-settings.profile.
+# %u is the page that the home screen wants to see.
+# Privileged gives the group that the network services listen to, and not the rights of the system. An app needs it to turn on Wi-Fi.
+[Desktop Entry]
+Type=Application
+Name=Sharan Settings
+X-Sharan-Name=Settings
+Icon=sharan-settings
+Exec=/usr/bin/sailjail -p sharan-settings.desktop /usr/bin/sharan-settings %u
+X-Sharan-Replaces=jolla-settings.desktop
+
+[X-Sailjail]
+OrganizationName=io.bnblab.sharan
+ApplicationName=settings
+Permissions=Privileged;Internet;Bluetooth;NFC;Phone;Audio;Location;UDisks;RemovableMedia;UserDirs;ApplicationInstallation

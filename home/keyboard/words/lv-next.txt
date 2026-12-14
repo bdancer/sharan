@@ -1,0 +1,339 @@
+# Counted in the sentences of Common Voice, public domain (CC0): what often comes after a word, and how often, of 255.
+nav	par 10	bijis 8	nekas 6	nekā 6	nemaz 6	labi 4	nozīmes 4	laika 4
+tu	esi 55	to 16	man 15	mani 11	neesi 8	vari 8	viņu 7	tā 6
+to	ES 15	jau 8	pašu 7	vari 5	nevar 5	vairs 4	dzirdēt 4	sauc 4
+viņš	ir 70	man 10	bija 9	nav 9	mani 8	teica 5	to 5	jau 5
+ko	tu 53	ES 30	mēs 13	lai 12	viņš 9	jūs 8	darīt 6	tad 5
+ka	tu 30	ES 20	viņš 17	tas 11	tev 11	viņa 8	man 8	esi 8
+sirds	kā 57
+acis	vaļā 51
+par	to 49	ko 15	tevi 13	viņu 8	vēlu 7	naudu 7	šo 5	daudz 4
+bet	ES 37	tu 25	nu 10	kas 8	kāpēc 7	tas 7	vai 7	tad 5
+tik	daudz 25	ļoti 16	ilgi 13	slikti 11	un 10	tu 10	labi 8	ES 8
+kā	tu 23	ES 12	tas 10	tev 10	jūs 8	viņš 6	tad 6	iet 6
+pret	mani 42	aci 28	sienu 28	straumi 28
+ar	tevi 27	mani 26	viņu 21	to 11	ko 9	kādu 5	savu 4	vienu 4
+kādu	citu 42	dienu 21	kopā 21
+uz	priekšu 19	tevi 9	kuru 8	mani 8	kurieni 8	zemes 5	spēles 5	ko 5
+viņa	ir 47	man 10	to 7	mani 7	tā 7	jūtas 5	būs 5	bija 5
+negrib	precēties 64
+mani	par 15	uz 10	mierā 8	projām 8	runāt 5	prom 5	nevar 5	vēl 5
+man	ir 42	vajag 10	nav 10	to 9	arī 6	patīk 6	tas 5	bija 4
+vai	tu 45	ne 36	jūs 12	tas 11	tev 10	ES 9	nu 5	ir 5
+vēlu	tev 85
+pat	ne 14	tad 14	ES 14	nav 14
+nebija	nekā 48	ne 32
+viens	no 50	vien 19	otram 19	un 12	ceļš 12
+nu	ES 28	tu 26	gan 24	taču 16	ko 10	tad 10	viņš 9	labi 7
+iet	labi 15	uz 15	pie 15	ar 15	prom 15	gulēt 15
+gan	jau 21	ir 21	ES 14	esi 14	tu 10	ko 7	man 7	zinu 7
+jo	vairāk 31	mēs 31	ES 15	vienmēr 15
+esi	tik 19	mans 15	labs 8	pārāk 8	tu 6	ar 6	gatavs 6	tāds 6
+mans	dēls 28	draugs 28	labākais 23	kungs 17	mazais 17	bērns 11	riņķis 11	tēvs 11
+labākais	draugs 170
+kaut	ko 88	kas 69	kur 29	kā 15	kāds 12	gan 5	kāda 5	tu 5
+ir	tik 7	labi 7	tikai 5	daudz 5	ļoti 4	mana 4	laba 3	mans 3
+jābūt	pie 32
+manā	mūžā 55	kabinetā 33	mājā 33	vietā 33	mantas 22	dzīvē 22
+bija	taisnība 12	tik 10	ļoti 7	prieks 7	tas 7	grūti 7	lieliski 7	mans 7
+aiz	manis 39
+šīs	pašas 28	pasaules 28
+no	šejienes 18	manis 13	kurienes 10	mums 7	tā 6	visiem 5	ceļa 5	visas 5
+un	ES 24	tad 12	tu 9	kā 5	tas 5	ko 5	tā 5	kas 4
+vēl	vienu 17	kaut 12	viens 10	nav 10	ir 10	tikai 7	ne 7	viena 7
+kur	tu 36	viņš 23	tad 21	ir 14	tas 9	viņa 7	daudz 5	ES 5
+kopā	ar 166	četrus 33
+aiziet	uz 85
+līdz	vakaram 26	ausīm 18	galam 18
+pa	priekšu 19	pasauli 15	vienu 15	pirmo 11	laikam 11	labi 11	nakti 11	taisno 8
+nāc	šurp 46	līdzi 35	nu 23	atpakaļ 23
+es	esmu 19	tevi 16	zinu 16	tev 15	to 14	gribu 11	viņu 10	domāju 9
+tev	ir 34	nav 11	taisnība 8	tas 8	viss 7	kaut 6	to 5	vajag 5
+turp	un 128
+visi	ir 42	gudri 14	esat 9	prom 9	redz 9	būtu 9	pārējie 9
+būt	draugi 41	laba 16	draugs 16	šeit 16
+pats	savā 15	sev 15	esi 15	neēd 15	svarīgākais 15
+lai	ES 17	tu 16	tev 8	mēs 8	viņš 8	ar 7	dara 7	tevi 6
+skrien	pa 128
+jums	tas 26	ir 26	gan 13	nav 10	būs 10	abiem 10	tā 7	kaut 7
+tā	ir 67	nav 15	bija 11	būs 6	par 6	ES 5	kā 5	gan 4
+būs	labi 34	šeit 10	gana 7	vēl 7	tā 5	vieglāk 5	par 5	galā 5
+prom	no 191
+tevi	mīlu 13	un 11	redzēt 8	par 8	tas 8	vēl 8	jau 5	ar 5
+jūsu	vecumā 18	vietā 18	palīdzību 18	pirkstu 18
+vajadzēja	pateikt 42
+tad	ES 28	tu 26	man 10	mums 10	jau 10	visi 9	viņš 7	ar 7
+vajag	vēl 22	tikai 22	vīrieti 15	naudu 15
+tavu	māti 32	grāmatu 21
+cik	tu 27	ilgi 21	daudz 16	labi 11	reižu 11	sen 11	skaisti 11	ļoti 11
+nemaz	nav 90	tik 75
+mums	ir 45	vajag 14	bija 12	visiem 10	ar 10	jāiet 8	nav 8	vairs 8
+pasaulē	ir 48	esmu 32	un 32
+viss	ir 55	būs 43	kārtībā 41	labi 26	bija 7	būtu 7	strauji 5	ko 5
+neesi	no 20
+kas	ir 16	tur 14	tas 12	tev 12	man 8	tā 7	tad 7	notiek 7
+tāds	kā 51	ir 38	krusts 26
+pie	velna 21	manis 18	viņa 18	darba 10	kā 8	tā 8	visa 8	ezera 5
+ilgi	visiem 73
+viņi	ir 50	jau 11	to 11	visi 11	atrada 7	lika 7
+jau	tev 14	nu 11	ES 11	būs 9	tik 9	ir 9	man 7	sen 7
+manu	mīklu 44	sirdi 22	roku 22
+tikai	viens 18	draugi 9	viena 9	par 6	gribu 6	to 6	divi 6	ar 6
+trīs	dienas 38	gadus 26	reiz 26	stundas 26
+esam	kopā 31	gatavi 20	klāt 20	te 20	precējušies 10	tikai 10	šeit 10
+citu	meiteni 51
+mana	dzīve 30	māte 20	balss 15	māja 15	jaunā 15	kārta 10	sirds 10	meita 10
+viņu	atpakaļ 11	ir 6	raksturotu 6	ļoti 6	uz 6	redzi 6	ar 6	vēl 6
+tāpat	kā 150	vien 30
+kad	ES 37	tu 37	mēs 22	tik 10	tev 7	ir 7	viņš 7	nav 7
+nekā	nav 22	tu 22	ar 9	no 9	nevaru 9	tīra 9	nebija 9	tāda 9
+mūsu	dzīvi 13	zemes 13	dēls 13
+tie	ir 51	visi 22	paši 15	divi 15	nekad 15	noteikti 15
+kurp	viņš 85
+tas	ir 95	bija 15	nav 12	pats 4	būs 4	esmu 4	par 3	nozīmē 3
+varu	izvēlēties 15	tev 15	darīt 15	būt 15	uz 15	jums 15
+tur	ir 40	maz 15	esi 10	bija 10	nav 10	runā 5	ārā 5	tik 5
+kuru	ES 30	tu 30	pusi 30
+nevar	būt 81	zināt 27	izdarīt 11	nopirkt 11	redzēt 11
+labu	nakti 36	raksturu 36
+nekas	nav 71
+tāpēc	ka 70	ES 35	tev 23
+var	būt 20	redzēt 15	dabūt 15	arī 10	izmainīt 10	darīt 10	paiet 10
+visu	laiku 31	dienu 26	mūžu 16	nakti 10	pārējo 10	var 10	cieņu 10
+jūs	esat 56	man 21	jau 11	varat 11	varētu 11	šeit 11	to 11	visi 8
+pirms	trim 28	viņa 14	divdesmit 14	pieciem 14	manis 14	četriem 14
+vienu	roku 23	no 23	gadu 15	vien 15	glāzi 15
+zelta	cilvēks 64
+visas	sirds 55	savas 36
+mīl	tevi 255
+redzi	tur 85
+katru	dienu 153	reizi 34
+savas	mantas 51	dusmas 34	rokas 34
+arī	ir 22	ne 14	labi 7	biju 7	bija 7	tur 7	notiktu 7	tu 7
+dzīve	ir 187
+pēc	tam 27	viņa 13	pāris 13	skolas 10	darba 10	desmit 7	mēneša 7	kārtas 7
+neesmu	redzējis 27	viens 16	teicis 16	tevi 11	redzējusi 11	no 11
+reiz	tā 36	būs 36
+nekad	nav 60	vairs 40	neesmu 27	dzīvē 13	iepriekš 13
+vairāk	nekā 97	par 18
+savu	darbu 18	mūžu 18	dzīvi 14	laimi 9	likteni 9	mantu 9	dzīves 9
+pirmo	reizi 255
+izskatās	pēc 109
+ik	pa 85	dienas 57	dienu 57
+viņai	ir 24	neko 24	patīk 24	bija 24
+vairs	nav 60	nevaru 16	ne 16	nespēju 11	neesi 11
+mūs	visus 64
+ārā	no 85	ir 64
+atkal	ir 32
+liek	teikt 102
+atpakaļ	no 57	uz 57
+ne	par 18	viens 12	viss 12	jau 9	visi 9	vārda 9	novecojis 6	skaņas 6
+viena	lieta 32	tāda 32
+jaunā	dāma 128
+mēs	esam 49	to 21	ar 19	visi 10	varam 10	kopā 9	varētu 9	abi 7
+esat	zaudējuši 18	zaudējis 18
+atver	durvis 102
+auto	un 85
+bagāts	dara 128
+lielas	acis 64	lietas 64
+savā	ādā 73
+bez	manis 15	ieročiem 15	mums 15	uguns 15
+manis	to 85
+esmu	ES 15	šeit 13	laimīgs 10	tik 8	tev 6	tevi 6	ļoti 6	teicis 4
+sevi	par 57
+liela	lieta 64	muiža 42
+viņam	ir 82	viss 18	nav 14	to 9	tā 9
+biju	gaidījis 35	bērns 23	prom 23
+būtu	man 18	labi 9	labāk 9	pie 9	ar 9	pa 9	varējis 9	dabūjis 9
+neko	neesmu 30	tādu 30
+ja	tu 39	nu 31	tev 14	esi 10	jums 10	man 10	viņa 8	ES 8
+stāsts	par 191
+nāks	ar 57
+kamēr	tu 27
+šo	un 27
+atrast	draugus 64
+kāpēc	tu 89	tev 17	lai 17	jūs 13	mēs 13	tik 13	tā 13	ES 8
+kungs	un 230
+citādi	būtu 46
+dod	man 98	šurp 78
+ņemt	ko 102
+joprojām	esi 51
+tagad	ir 30	ES 25	tu 15	viņš 15	esam 10	varētu 10	tā 10
+palikt	mājās 73
+labs	ir 47	raksturs 38
+visiem	ikdienas 27	pietiek 27	ir 27
+tīri	labi 191
+labi	pavada 21	draugi 21	būt 21
+šeit	ir 34	dari 17	viss 17
+te	ir 45	nav 23	nu 23	būs 10	palikt 6	jau 6	dzīvo 6	notiek 6
+kāds	ir 34	modelis 11	nav 11	tam 11	uz 11
+dzimšanas	diena 153	dienu 102
+prieks	iepazīties 64	redzēt 32	ir 32
+šis	ir 105	tas 15	lēnais 15
+vīrs	un 128
+doties	līdzi 70	prom 70
+daudz	labāk 21	ko 14	laika 14	par 10	naudas 10	kā 7	kas 7	runā 7
+kuram	tiks 128
+šajā	vietā 73
+laiku	nevar 64
+gribu	ar 25	tev 25	viņu 16	zināt 16	kādu 16	tās 16
+katram	sava 64
+šodien	tu 40	tas 27
+labākie	draugi 255
+labāk	nekā 33
+pavisam	citādi 93
+it	kā 237
+darbu	strādā 64
+gadu	vecuma 51	vecumā 34
+tava	vēlēšanās 30	kārta 30	vaina 30
+darbā	iet 128
+neiet	uz 128
+sen	nav 39	pirms 39	jau 39
+vien	ir 22	vēlies 22
+cilvēks	pasaulē 85
+darbs	ir 39
+tam	nav 31	ir 15	jābūt 15	vajag 10	vara 10
+nebūs	viegli 73
+dabūjis	ar 128
+dari	ko 57
+gāja	bojā 102
+mājās	esošo 128
+esošo	tradicionālo 255
+tradicionālo	mājokļu 255
+mājokļu	skaits 223
+tālu	skan 51
+diezgan	tuvu 46	pārliecināta 46
+viņiem	vajag 30
+pati	sev 46
+diez	vai 118	kas 39	kur 39	kā 39
+sauc	par 102
+divas	meitas 42	dienas 42
+arvien	vairāk 128
+otram	dot 128
+domā	par 64
+domāju	ka 142
+varētu	būt 45	to 22	teikt 15
+tikpat	labi 73	jau 73
+grūti	atrast 64	noticēt 42
+pieder	pasaule 102
+droši	vien 255
+drīz	būs 70	vien 46
+tiks	šis 51	galā 51
+desmit	gadu 46
+jābrauc	augšā 85
+rokas	augšā 96
+dzīvojamo	vienību 204
+vienību	skaits 255
+skaits	ar 191
+viņā	ir 128
+pārāk	daudz 33	ilgi 22	labi 22
+manas	mājas 36	acis 24	zināšanas 24	kājas 24	spējas 24
+iedod	man 142
+dūmu	smaržu 128
+laika	mašīna 73
+jādodas	prom 153
+ļoti	labi 22	mīlu 11	daudz 11	labs 11	patīkami 11	gribas 11	ātri 11	dārgs 11
+mīlu	tevi 108	to 39	viņas 39	vāveres 20
+varbūt	ES 25	viņš 19	esi 12	man 12	mēs 12	tu 12	viņa 12
+tavs	prāts 39
+viņas	mājā 30	galvu 30
+pilnīgi	noteikti 57
+cita	iespēja 42
+teikt	to 57	runu 57
+gribētu	iet 64	aiziet 42
+nespēju	noticēt 73
+pirkstu	nospiedumus 128
+nevaru	to 29	darīt 29	atcerēties 20	pateikt 20
+pavadīt	atlikušo 128
+redzējusi	tik 128
+divdesmit	minūtēm 51
+tos	var 128
+tāda	kā 23	arī 23
+laikam	labi 22
+lieliska	ideja 102
+kopš	bērnības 39
+taču	tu 16	ES 16	ir 16	to 11	viņa 11
+trīsdesmit	pieci 68
+naudu	visu 85
+tiešām	nezinu 51	gribu 34
+tieši	par 24	tā 24	tāpēc 24	to 24
+sievietes	nevar 64
+tajā	nav 39	ir 39	mājā 39
+vīrietis	nevar 85
+pēdējā	laikā 116	brīdī 46	reize 46
+vienmēr	ir 42	esmu 24	teica 18	tā 18	jābūt 12	esi 12	pa 12
+veco	māti 128
+nevajadzēja	darīt 73	tā 73
+četrus	gadus 255
+visa	pasaule 85
+laba	gaume 57	ideja 28
+vari	man 26	darīt 18	iet 18
+neviens	no 31	viņu 20	nav 20	to 20
+meža	māte 170
+mūžu	neesmu 128
+pāri	visiem 57
+bieži	ir 102
+nedrīkst	kāpt 73
+kāda	ir 31	jēga 20	velna 20
+laiks	doties 60	un 30	gulēt 30	ir 30
+mazliet	dīvaini 128
+pirmā	reize 85	nakts 57
+šķiet	līdzīgs 128
+bijis	daudz 39
+slikti	nemaz 73	ietekmē 73
+tikt	uz 102
+vajadzētu	būt 64
+gadiem	ES 64	tu 42
+trim	gadiem 204
+nāk	pēc 39
+draugs	sievietei 102
+jāiet	uz 96
+jā	gan 191
+veca	mīlestība 102
+tātad	tu 51
+notika	ar 128
+tūlīt	pat 73
+darīt	ko 57
+runā	kā 109	ar 73
+nost	no 204
+pasaule	vaļā 102
+nauda	runā 85
+mājā	ir 109
+kam	nav 36	ES 18	ir 18	nauda 18	tad 18
+tās	naudas 22	par 22	bija 22	ir 22
+nakts	manā 128
+lāci	ar 102
+ķēniņa	pili 85	valstības 57
+savs	laiks 102
+patīk	šis 51
+lieli	dūmi 102
+pieci	gadi 170
+mati	smagā 128
+tādā	izskatā 102	gadījumā 102
+pašas	no 102
+divus	miljonus 102	gadus 102
+velna	pēc 128
+kādā	ziņā 46
+nez	vai 102
+labums	no 128
+rokā	esi 128
+starp	citu 191
+dzert	vienai 128
+ļauj	man 159
+jātiek	galā 85
+četrdesmit	divus 73
+labo	pusi 128
+vīrieši	un 128
+nekādu	ziņu 64
+runa	par 102
+tādi	ir 102	bērni 102
+ni	ES 128
+noteikti	ir 73
+robots	domā 102
+īsts	itāliešu 128
+sešiem	gadiem 102	mēnešiem 102
+četriem	gadiem 212
+vienība	ir 128
+skābekļa	balons 128	maskas 128
+vienīgais	cilvēks 128
+nezina	neviens 128

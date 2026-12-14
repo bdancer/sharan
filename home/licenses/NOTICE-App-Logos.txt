@@ -1,0 +1,7 @@
+The icons of other makers' apps
+
+The icon sets hold pictures for well-known apps of other makers, drawn by us so that such an app is easy to find on the
+home screen: Discord, Facebook, Instagram, Mastodon, Messenger, Netflix, Reddit, Signal, Spotify, Telegram, TikTok,
+WhatsApp, X and YouTube (the files named known-*). Their names and logos are trademarks of their owners. They are not
+ours, they are not under the MIT license of the rest, and showing them says nothing about any tie between those makers
+and Sharan. An owner who wants one taken out: https://github.com/bdancer/sharan/issues

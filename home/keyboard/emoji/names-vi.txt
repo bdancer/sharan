@@ -1,0 +1,1907 @@
+# Names from the Unicode CLDR, © Unicode, Inc.: an emoji, its name and other words for it
+😀 mặt cười toe toét
+😃 mặt cười miệng há với mắt to mở
+😄 mặt cười miệng há mắt mở
+😁 mặt cười nhe răng và mắt
+😆 mặt cười miệng há mắt nhắm chặt ngặt nghẽo ngoác như được mùa to hài lòng
+😅 mặt cười toát mồ hôi căng thẳng chán nản nhe răng hào hứng lạnh lo lắng miệng mỉm mở
+🤣 mặt cười lăn bò chảy nước mắt sung sướng sàn
+😂 mặt cười với nước mắt vui sướng chảy hài thật đấy
+🙂 mặt cười mỉm
+🙃 mặt lộn ngược
+🫠 mặt tan chảy biến mất chất lỏng hòa
+😉 mặt nháy mắt
+😊 mặt cười híp mắt mỉm đỏ hài lòng tươi với đôi biết vui mừng
+😇 mặt cười có hào quang giả tưởng ngây thơ thiên thần
+🥰 mặt cười với 3 trái tim phải lòng yêu quý
+😍 mặt cười mắt hình trái tim lãng mạn yêu
+🤩 ngưỡng mộ cười toét mắt mặt ngôi sao
+😘 mặt đang hôn gió
+😗 mặt hôn
+☺️ mặt cười thoải mái thư giãn
+😚 mặt hôn mắt nhắm
+😙 mặt hôn mắt cười
+🥲 mặt cười với nước mắt biết ơn mỉm nhẹ nhõm tự hào xúc động
+😋 mặt thưởng thức món ngon cười tuyệt
+😛 mặt lè lưỡi
+😜 mặt lè lưỡi nháy mắt nói đùa
+🤪 mặt làm trò hề lớn mắt ngốc nhỏ
+😝 mặt thè lưỡi mắt nhắm chặt hương vị kinh khủng
+🤑 mặt có tiền ở miệng
+🤗 mặt ôm
+🤭 mặt với tay che miệng cười xin lỗi
+🫢 mặt với cặp mắt mở to và tay che miệng hoài nghi kính nể kinh ngạc nhiên sợ hãi xấu hổ
+🫣 mặt hé mắt nhìn trộm chằm lén quyến rũ
+🤫 mặt ra dấu suỵt im lặng
+🤔 mặt suy nghĩ đang
+🫡 mặt chào nắng nhà binh ok quân đội vâng
+🤐 mặt có miệng bị kéo khóa
+🤨 mặt với lông mày rướn lên hoài nghi ngờ vực
+😐 mặt trung lập ngây ra bất động
+😑 mặt vô cảm không diễn thản nhiên
+😶 mặt không có miệng ít nói yên lặng
+🫥 mặt có đường viền chấm ẩn biến mất chán nản hướng nội thất vọng vô hình
+😶‍🌫️ mặt trong đám mây đãng trí đầu sương mù
+😏 mặt cười khẩy
+😒 mặt buồn không vui
+🙄 mặt có mắt đu đưa cái gì vậy không quan tâm sao cũng được
+😬 mặt nhăn nhó
+😮‍💨 mặt thở ra huýt sáo kiệt sức mệt mỏi rên rỉ thì thầm dài hắt hổn hển
+🤥 mặt nói dối pinocchio
+🫨 mặt lắc choáng động đất hốt hoảng ngạc nhiên rung sốc sửng sốt wow
+🙂‍↔️ lắc đầu không
+🙂‍↕️ gật đầu có
+😌 mặt nhẹ nhõm
+😔 mặt trầm ngâm thất vọng
+😪 mặt buồn ngủ khóc
+🤤 mặt chảy dãi
+😴 mặt đang ngủ không quan tâm mệt mỏi ngoan sao cũng được zzz
+🫩 mặt có túi mắt buồn ngủ kiệt sức mệt mỏi
+😷 mặt đeo khẩu trang y tế bác sĩ lạnh nạ ốm
+🤒 mặt có miệng ngậm nhiệt kế mệt ốm
+🤕 mặt đeo băng đầu đau vết thương
+🤢 mặt buồn nôn mửa
+🤮 mặt nôn mửa ốm
+🤧 mặt hắt hơi cúm sức khỏe
+🥵 mặt nóng đỏ đổ mồ hôi sốc nhiệt sốt
+🥶 mặt lạnh đóng băng cứng xanh tê cóng
+🥴 mặt choáng váng chếnh chóng mắt đảo điên miệng uốn lượn say xỉn
+😵 mặt chóng mệt ốm
+😵‍💫 mặt có đôi mắt xoắn ốc bối rối chóng khó hiểu rắc thôi miên
+🤯 đầu nổ tung bị sốc
+🤠 mặt đội mũ cao bồi nữ
+🥳 mặt tiệc tùng buổi hào hứng lễ kỷ niệm mũ sinh nhật sừng
+🥸 mặt trá hình ẩn danh gián điệp kính lông mày mũi người ngụy trang râu ria mép
+😎 mặt cười đeo kính trời phong cách sáng
+🤓 mặt mọt sách bốn mắt chuyên gia đam mê thông minh
+🧐 mặt với kính một mắt giàu có ngột ngạt thượng lưu
+😕 mặt bối rối
+🫤 mặt có miệng xiên buồn chán hoài nghi không chắc chắn thất vọng
+😟 mặt lo lắng
+🙁 mặt hơi cau mày
+☹️ mặt cau mày buồn
+😮 mặt có miệng há mở thông cảm
+😯 mặt làm thinh choáng váng ngạc nhiên
+😲 mặt kinh ngạc hoàn toàn sốc
+😳 mặt đỏ ửng choáng váng
+🥺 mặt cầu xin lòng thương mắt cún con xỏ
+🥹 mặt kìm nén nước mắt buồn chịu đựng giận giữ khóc tự hào
+😦 mặt cau miệng há mở nhăn
+😧 mặt đau khổ
+😨 mặt sợ hãi kinh
+😰 mặt lo lắng và toát mồ hôi lạnh vội vã xanh da trời
+😥 mặt thất vọng nhưng nhẹ nhõm ngạc nhiên
+😢 mặt khóc buồn nước mắt
+😭 mặt khóc to buồn nước mắt thổn thức
+😱 mặt la hét kinh hãi sợ
+😖 mặt xấu hổ
+😣 mặt kiên nhẫn đau đầu tập trung
+😞 mặt thất vọng
+😓 mặt chán nản với mồ hôi lạnh
+😩 mặt kiệt sức mệt mỏi
+😫 mặt mệt mỏi
+🥱 mặt đang ngáp buồn ngủ chán không quan tâm mệt mỏi thôi sao cũng được
+😤 mặt có mũi đang phì hơi chiến thắng hân hoan không vui tức giận
+😡 mặt hờn dỗi cơn thịnh nộ điên đỏ tức giận
+😠 mặt giận giữ điên tức
+🤬 mặt có các ký hiệu trên miệng chửi rủa thề tức giận
+😈 mặt cười có sừng truyện cổ tích tưởng tượng
+👿 mặt giận giữ có sừng ma quỷ dữ tiểu yêu tưởng tượng
+💀 đầu lâu cái chết mặt quái vật truyện cổ tích
+☠️ đầu lâu xương chéo cái chết mặt quái vật sọ
+💩 đống phân chất thải hài hước khuôn mặt quái vật
+🤡 mặt hề
+👹 mặt quỷ quái vật ăn thịt người sinh truyện cổ tích tưởng tượng
+👺 yêu tinh mặt quái vật sinh truyện cổ tích tưởng tượng
+👻 ma mặt quái vật sinh truyện cổ tích tưởng tượng
+👽 người ngoài hành tinh đĩa bay giả tưởng khuôn mặt trái đất sinh vật
+👾 quái vật ngoài hành tinh đĩa bay khuôn mặt trái đất người sinh
+🤖 mặt rô-bốt quỷ
+😺 mặt mèo cười tươi con khuôn miệng há mở ra nụ
+😸 mặt mèo cười tươi với hai mắt híp lại toét
+😹 mặt mèo có nước mắt vui sướng niềm
+😻 mặt mèo cười mắt hình trái tim con khuôn nụ thân ái
+😼 mặt mèo cười gượng châm biếm con khuôn mỉa mai nụ
+😽 mặt mèo hôn mắt nhắm con khuôn
+🙀 mặt mèo mệt lử mỏi ngạc nhiên ôi
+😿 mặt mèo đang khóc buồn nước mắt
+😾 mặt mèo hờn dỗi
+🙈 khỉ không nhìn điều xấu cấm mặt
+🙉 khỉ không nghe điều xấu cấm mặt
+🙊 khỉ không nói điều xấu cấm mặt
+💌 thư tình lá trái tim yêu
+💘 trái tim với mũi tên thần tình yêu
+💝 trái tim với ruy băng lễ tình yêu
+💖 trái tim lấp lánh bị kích thích
+💗 trái tim lớn dần bị kích thích lo lắng nhịp phát triển
+💓 trái tim đang đập dao động nhịp
+💞 trái tim xoay vòng đang quay
+💕 hai trái tim hẹn hò hôn yêu
+💟 hình trang trí trái tim
+❣️ dấu chấm than hình trái tim đậm cảm thán câu
+💔 trái tim tan vỡ bị buồn cô đơn
+❤️‍🔥 trái tim bốc lửa cháy thèm khát tình yêu linh thiêng
+❤️‍🩹 trái tim đang lành cải thiện hồi phục khỏe mạnh hơn
+❤️ trái tim màu đỏ cảm xúc tình yêu
+🩷 trái tim màu hồng dễ thương thích yêu
+🧡 trái tim màu cam
+💛 trái tim màu vàng cảm xúc yêu
+💚 trái tim màu lục
+💙 trái tim màu lam
+🩵 trái tim màu xanh dương nhạt 143 cảm xúc đặc biệt dễ thương thích lơ mòng két yêu
+💜 trái tim màu tím
+🤎 trái tim màu nâu
+🖤 trái tim màu đen điều ác xấu
+🩶 trái tim màu xám 143 bạc cảm xúc đặc biệt đen yêu
+🤍 trái tim màu trắng
+💋 dấu nụ hôn môi
+💯 100 điểm một trăm toàn bộ
+💢 biểu tượng giận giữ điên hài hước tức
+💥 va chạm bom bùng nổ hài hước
+💫 choáng váng hài hước ngôi sao
+💦 giọt mồ hôi bắn tung tóe nước hài hước tập thể dục
+💨 lao đi chạy chớp nhoáng hài hước
+🕳️ lỗ
+💬 bong bóng lời nói bài diễn văn hài hước thoại
+👁️‍🗨️ mắt trong bong bóng lời nói nhân chứng
+🗨️ bong bóng lời nói trái bài diễn văn thoại
+🗯️ bong bóng góc phải điên khí cầu tức giận
+💭 bong bóng suy nghĩ hài hước khí cầu
+💤 buồn ngủ đang hài hước mệt ngất rồi
+👋 vẫy tay chào nhé có ai ở đó không? đang nè xin
+🤚 mu bàn tay giơ lên
+🖐️ tay xòe ngón giơ lên dừng
+✋ bàn tay giơ lên dừng lại
+🖖 tay thần lửa ngón spock
+🫱 bàn tay hướng sang bên phải
+🫲 bàn tay hướng sang bên trái
+🫳 bàn tay có lòng hướng xuống đuổi thả xua xuỵt
+🫴 bàn tay có lòng hướng lên bắt đến mời gọi vẫy
+🫷 bàn tay đẩy sang trái chặn chờ đập dừng lại thôi từ chối
+🫸 bàn tay đẩy sang phải chặn chờ đập dừng lại thôi từ chối
+👌 bàn tay làm dấu ok chắc chắn rồi được nha tuyệt
+🤌 ngón tay khum lại cái gì cử chỉ kiên nhẫn mỉa mai thẩm vấn thư giãn
+🤏 tay chụm ít số lượng nhỏ
+✌️ tay chiến thắng chữ v
+🤞 hai ngón tay bắt chéo bàn may mắn
+🫰 bàn tay với ngón trỏ và cái bắt chéo búng đắt tiền bạc tình yêu trái tim
+🤟 cử chỉ yêu nhau anh em ba ngón tay
+🤘 ký hiệu cặp sừng ngón tay tuyệt vời
+🤙 bàn tay gọi cho tôi điện
+👈 ngón trỏ trái chỉ sang mu bàn tay
+👉 ngón trỏ trái chỉ sang phải mu bàn tay
+👆 ngón trỏ trái chỉ lên tay
+🖕 ngón giữa tay
+👇 ngón trỏ trái chỉ xuống mu bàn tay
+☝️ ngón trỏ chỉ lên trên tay
+🫵 ngón trỏ chỉ vào người xem bạn
+👍 dấu ra hiệu đồng ý +1 lên ngón tay cái
+👎 dấu ra hiệu từ chối -1 không thích ngón tay cái xuống
+✊ nắm đấm giơ lên cú đoàn kết tay siết chặt
+👊 nắm đấm cú tay siết chặt
+🤛 nắm đấm hướng phía trái
+🤜 nắm đấm hướng sang phải
+👏 vỗ tay hai bàn đang
+🙌 hai bàn tay giơ lên cử chỉ hoan hô lễ kỷ niệm nâng
+🫶 hai bàn tay tạo hình trái tim yêu
+👐 hai bàn tay đang xòe mở ra
+🤲 hai bàn tay chạm vào nhau cầu nguyện lời
+🤝 bắt tay đồng ý gặp mặt rung
+🙏 chắp tay cảm ơn cầu nguyện hỏi làm
+✍️ bàn tay đang viết
+💅 sơn móng tay chăm sóc đánh bóng làm mỹ phẩm
+🤳 tự sướng điện thoại máy ảnh
+💪 bắp tay gập lại cơ hài hước
+🦾 cánh tay giả hỗ trợ tiếp cận
+🦿 chân giả hỗ trợ tiếp cận
+🦵 chân tay đá gập
+🦶 bàn chân đá dậm mạnh mắt cá
+👂 tai âm thanh cơ thể nghe
+🦻 tai đeo thiết bị trợ thính hỗ tiếp cận nặng
+👃 mũi cơ thể
+🧠 não thông minh
+🫀 cơ quan tim giải phẫu khoa mạch màu đỏ nhịp trái thật trung tâm
+🫁 phổi cơ quan hít vào hô hấp hơi thở ra
+🦷 răng nha sĩ trắng ngọc
+🦴 xương bộ chó đòn
+👀 đôi mắt mặt
+👁️ mắt cơ thể một
+👅 lưỡi cơ thể
+👄 miệng cơ thể hôn làm đẹp môi
+🫦 cắn môi hồi hộp khó chịu lo âu lắng sợ hãi tán tỉnh
+👶 trẻ con em sơ sinh
+🧒 trẻ em giới tính chung không xác định
+👦 con trai cậu bé
+👧 con gái bím tóc cô cung hoàng đạo trẻ xử nữ
+🧑 người giới tính chung không xác định lớn
+👱 người tóc vàng hoe
+👨 đàn ông người lớn
+🧔 người có râu đàn ông
+🧔‍♂️ người đàn ông có râu
+🧔‍♀️ người phụ nữ có râu
+👨‍🦰 đàn ông: tóc đỏ ông người lớn
+👨‍🦱 đàn ông: tóc xoăn ông người lớn
+👨‍🦳 đàn ông: tóc trắng ông người lớn
+👨‍🦲 đàn ông: hói ông người lớn
+👩 phụ nữ người lớn
+👩‍🦰 phụ nữ: tóc đỏ người lớn nữ
+🧑‍🦰 người: tóc đỏ giới tính chung không xác định người lớn
+👩‍🦱 phụ nữ: tóc xoăn người lớn nữ
+🧑‍🦱 người: tóc xoăn giới tính chung không xác định người lớn
+👩‍🦳 phụ nữ: tóc trắng người lớn nữ
+🧑‍🦳 người: tóc trắng giới tính chung không xác định người lớn
+👩‍🦲 phụ nữ: hói người lớn nữ
+🧑‍🦲 người: hói giới tính chung không xác định người lớn
+👱‍♀️ người phụ nữ tóc vàng hoe
+👱‍♂️ người đàn ông tóc vàng hoe ông:
+🧓 người lớn tuổi già giới tính không xác định trung lập
+👴 cụ ông đàn đầu hói già người lớn
+👵 cụ bà già người lớn phụ nữ
+🙍 người đang cau mày bực tức buồn bã cử chỉ khó chịu không vui thất vọng
+🙍‍♂️ người đàn ông cau mày cử chỉ nam
+🙍‍♀️ người phụ nữ cau mày cử chỉ
+🙎 người đang bĩu môi cáu kỉnh cử chỉ hờn dỗi nhăn nhó thất vọng
+🙎‍♂️ người đàn ông bĩu môi cử chỉ nam
+🙎‍♀️ người phụ nữ bĩu môi cử chỉ
+🙅 người ra hiệu phản đối cấm cử chỉ không bao giờ cho phép đời nào tay
+🙅‍♂️ người đàn ông ra hiệu phản đối bị cấm cử chỉ tay
+🙅‍♀️ người phụ nữ ra hiệu phản đối bị cấm cử chỉ tay
+🙆 người ra hiệu đồng ý cử chỉ ok tay thể dục
+🙆‍♂️ người đàn ông ra hiệu đồng ý cử chỉ nam ok tay
+🙆‍♀️ người phụ nữ ra hiệu đồng ý cử chỉ đàn ông ok tay
+💁 người ra hiệu trợ giúp hất tóc mách nước mỉa mai nghiêm túc tay thông tin tươi tắn vuốt
+💁‍♂️ người đàn ông ra hiệu trợ giúp nam tay tươi tắn
+💁‍♀️ người phụ nữ ra hiệu trợ giúp tay tươi tắn
+🙋 người giơ cao tay chọn tôi đi cử chỉ nâng lên vui vẻ ở bên này có thể giúp muốn hỏi
+🙋‍♂️ người đàn ông giơ cao tay cử chỉ nam
+🙋‍♀️ người phụ nữ giơ cao tay cử chỉ
+🧏 người khiếm thính điếc hỗ trợ tiếp cận nghe tai
+🧏‍♂️ người đàn ông khiếm thính điếc
+🧏‍♀️ người phụ nữ khiếm thính điếc
+🙇 người đang cúi đầu cầu xin cử chỉ hối tiếc lấy làm lời lỗi tha thứ tội nghiệp
+🙇‍♂️ người đàn ông cúi đầu cử chỉ ủng hộ xin lỗi
+🙇‍♀️ người phụ nữ cúi đầu cử chỉ ủng hộ xin lỗi
+🤦 người lấy tay che mặt hoài nghi không tin nổi lại nữa rồi lòng bàn dùng tức giận
+🤦‍♂️ người đàn ông lấy tay che mặt hoài nghi không tin nổi lắc đầu lại nữa rồi nam thở dài thườn thượt tức giận
+🤦‍♀️ người phụ nữ lấy tay che mặt hoài nghi không tin nổi lắc đầu lại nữa rồi thở dài thườn thượt tức giận
+🤷 người nhún vai ai mà biết được có thể hững hờ không nghi ngờ sao cũng thờ ơ
+🤷‍♂️ người đàn ông nhún vai chắc vậy có thể không biết nam nghi ngờ sao cũng được sự thờ ơ vô minh
+🤷‍♀️ người phụ nữ nhún vai chắc vậy có thể không biết nghi ngờ sao cũng được sự thờ ơ vô minh
+🧑‍⚕️ nhân viên y tế bác sĩ chăm sóc sức khỏe nhà trị liệu tá
+👨‍⚕️ nhân viên y tế nam bác sĩ chăm sóc sức khỏe trị liệu tá
+👩‍⚕️ nhân viên y tế nữ bác sĩ chăm sóc sức khỏe trị liệu tá
+🧑‍🎓 sinh viên tốt nghiệp
+👨‍🎓 sinh viên nam tốt nghiệp
+👩‍🎓 sinh viên nữ tốt nghiệp
+🧑‍🏫 giáo viên sư người hướng dẫn
+👨‍🏫 giáo viên nam sư người hướng dẫn
+👩‍🏫 giáo viên nữ sư người hướng dẫn phụ
+🧑‍⚖️ thẩm phán cầm cân nảy mực
+👨‍⚖️ thẩm phán nam cầm cân nảy mực công lý
+👩‍⚖️ thẩm phán nữ cầm cân nảy mực
+🧑‍🌾 nông dân chủ trang trại người làm vườn
+👨‍🌾 nông dân nam người làm vườn nuôi súc vật
+👩‍🌾 nông dân nữ người làm vườn nuôi súc vật
+🧑‍🍳 đầu bếp nấu ăn
+👨‍🍳 đầu bếp nam nấu ăn
+👩‍🍳 đầu bếp nữ nấu ăn
+🧑‍🔧 thợ máy điện sửa ống nước thủ công
+👨‍🔧 thợ máy nam cơ khí người đàn ông điện sửa ống nước
+👩‍🔧 thợ máy nữ cơ khí phụ điện sửa ống nước
+🧑‍🏭 công nhân nhà máy nghiệp lắp ráp
+👨‍🏭 công nhân nhà máy nam nghiệp lắp ráp
+👩‍🏭 công nhân nhà máy nữ nghiệp lắp ráp
+🧑‍💼 nhân viên văn phòng công việc kiến trúc sư kinh doanh người quản lý
+👨‍💼 nhân viên văn phòng nam công việc kiến trúc sư kinh doanh người đàn ông quản lý
+👩‍💼 nhân viên văn phòng nữ công việc kiến trúc sư kinh doanh người phụ quản lý
+🧑‍🔬 nhà khoa học kỹ sư hóa sinh vật lý
+👨‍🔬 nhà khoa học nam kỹ sư người đàn ông hóa sinh vật lý
+👩‍🔬 nhà khoa học nữ kỹ sư người phụ hóa sinh vật lý
+🧑‍💻 kỹ sư công nghệ lập trình viên người phát minh nhà triển phần mềm
+👨‍💻 kỹ sư công nghệ nam lập trình viên người đàn ông phát minh nhà triển phần mềm
+👩‍💻 kỹ sư công nghệ nữ lập trình viên người phát minh phụ nhà triển phần mềm
+🧑‍🎤 ca sĩ diễn viên nghệ ngôi sao nhạc rock
+👨‍🎤 nam ca sĩ diễn viên nghệ ngôi sao người đàn ông nhạc rock
+👩‍🎤 nữ ca sĩ diễn viên nghệ ngôi sao người phụ nhạc rock
+🧑‍🎨 họa sĩ bảng màu
+👨‍🎨 họa sĩ nam bảng màu nghệ
+👩‍🎨 họa sĩ nữ bảng màu nghệ
+🧑‍✈️ phi công máy bay
+👨‍✈️ phi công nam máy bay
+👩‍✈️ phi công nữ máy bay
+🧑‍🚀 phi hành gia tên lửa
+👨‍🚀 phi hành gia nam không gian tên lửa
+👩‍🚀 phi hành gia nữ không gian tên lửa
+🧑‍🚒 lính cứu hỏa xe
+👨‍🚒 lính cứu hỏa nam xe
+👩‍🚒 lính cứu hỏa nữ xe
+👮 cảnh sát bắt giữ bị tóm nằm vùng công an dừng xe luật sĩ quan
+👮‍♂️ cảnh sát nam người đàn ông sĩ quan
+👮‍♀️ cảnh sát nữ bắt giữ bị tóm nằm vùng công an luật pháp ra tòa sĩ quan
+🕵️ thám tử gián điệp trinh
+🕵️‍♂️ thám tử nam gián điệp trinh
+🕵️‍♀️ thám tử nữ gián điệp trinh
+💂 bảo vệ cung điện buckingham london mũ hiểm
+💂‍♂️ bảo vệ nam
+💂‍♀️ bảo vệ nữ cung điện buckingham london
+🥷 ninja ẩn chiến tranh đấu sĩ kẻ sát nhân kỹ năng người tàng hình
+👷 công nhân xây dựng mũ bảo hiểm sửa chữa tu
+👷‍♂️ công nhân xây dựng nam
+👷‍♀️ công nhân xây dựng nữ
+🫅 người đội vương miện cao quý hoàng gia quân giả
+🤴 hoàng tử cổ tích giả tưởng gia vua vương miện
+👸 công chúa cổ tích giả tưởng hoàng gia hậu vương miện
+👳 người đội khăn xếp turban
+👳‍♂️ người đàn ông đội khăn xếp nam
+👳‍♀️ người phụ nữ đội khăn xếp
+👲 người đàn ông đội mũ trung quốc khang hy
+🧕 người phụ nữ quàng khăn trùm đầu hijab vuông tichel
+🤵 người mặc bộ vest chú rể
+🤵‍♂️ người đàn ông mặc bộ vest
+🤵‍♀️ người phụ nữ mặc bộ vest
+👰 người đội khăn voan cô dâu với cưới mạng che mặt
+👰‍♂️ người đàn ông đội khăn voan
+👰‍♀️ người phụ nữ đội khăn voan
+🤰 người phụ nữ có thai mang
+🫃 người đàn ông mang bầu bụng căng phồng có thai no đủ
+🫄 người mang bầu bụng căng phồng có thai no đủ
+🤱 cho con bú em bé nuôi bằng sữa mẹ vú
+👩‍🍼 người phụ nữ cho con bú đàn ông em bé mẹ tình yêu trẻ sơ sinh
+👨‍🍼 người cho con bú bố đàn ông em bé nam tình yêu
+🧑‍🍼 người cho em bé bú bố con đàn ông mẹ phụ nữ trẻ sơ sinh
+👼 thiên thần nhỏ bé con mặt truyện cổ tích tưởng tượng
+🎅 ông già noel cha claus giáng sinh lễ kỷ niệm noen santa
+🤶 mẹ giáng sinh bà già noel
+🧑‍🎄 bà già noel chúc mừng giáng sinh mũ người ông
+🦸 siêu anh hùng người dơi nữ năng lực tốt
+🦸‍♂️ nam siêu anh hùng giới năng lực tốt
+🦸‍♀️ nữ siêu anh hùng phụ năng lực tốt
+🦹 nhân vật siêu phản diện ác độc người năng lực tội phạm xấu xa
+🦹‍♂️ nam siêu phản diện ác giới nhân vật năng lực tội phạm
+🦹‍♀️ nữ siêu phản diện ác nhân vật phụ năng lực tội phạm
+🧙 pháp sư bà cốt đạo sĩ đồng kỳ ảo phép thuật phù thủy thần chú thầy thuỷ triệu hồi
+🧙‍♂️ pháp sư nam phù thủy
+🧙‍♀️ pháp sư nữ bà cốt phù thủy
+🧚 tiên cánh kỳ ảo oberon puck thần thoại titania
+🧚‍♂️ ông tiên oberon puck
+🧚‍♀️ bà tiên titania
+🧛 ma cà rồng bất tử đáng sợ dracula halloween hóa trang máu răng nanh siêu nhiên xác sống
+🧛‍♂️ ma cà rồng nam dracula xác sống
+🧛‍♀️ ma cà rồng nữ xác sống
+🧜 người cá chàng tiên công chúa đinh ba nàng sinh vật biển thần thoại truyện cổ tích
+🧜‍♂️ chàng tiên cá thần nửa người
+🧜‍♀️ nàng tiên cá công chúa
+🧝 yêu ma cổ tích kỳ ảo phép thuật thần bí tộc tiên tinh
+🧝‍♂️ nam quỷ phép thuật
+🧝‍♀️ nữ quỷ phép thuật
+🧞 thần chà đèn điều ước huyền bí kỳ ảo ma
+🧞‍♂️ nam thần ma
+🧞‍♀️ nữ thần ma
+🧟 xác chết sống lại halloween kinh dị tận thế zombie
+🧟‍♂️ xác chết nam sống lại
+🧟‍♀️ xác chết nữ sống lại
+🧌 người khổng lồ độc ác giả tưởng quái vật truyện cổ tích
+💆 người được xoa bóp mặt đau đầu mát xa thẩm mĩ viện thư giãn trị liệu
+💆‍♂️ người đàn ông được xoa bóp mặt nam
+💆‍♀️ người phụ nữ được xoa bóp mặt
+💇 người được cắt tóc làm đẹp phong cách salon thợ tỉa tiệm vẻ
+💇‍♂️ người đàn ông được cắt tóc nam
+💇‍♀️ người phụ nữ được cắt tóc
+🚶 người đi bộ dáng đang leo núi lang thang thong dong tản
+🚶‍♂️ người đàn ông đi bộ đường dài
+🚶‍♀️ người phụ nữ đi bộ đường dài
+🚶‍➡️ người đi bộ: hướng sang phải dáng đang bộ leo núi lang thang thong dong tản
+🚶‍♀️‍➡️ người phụ nữ đi bộ: hướng sang phải bộ đường dài
+🚶‍♂️‍➡️ người đàn ông đi bộ: hướng sang phải bộ đường dài
+🧍 người đứng đang
+🧍‍♂️ người đàn ông đứng
+🧍‍♀️ người phụ nữ đứng
+🧎 người quỳ đang gối
+🧎‍♂️ người đàn ông quỳ
+🧎‍♀️ người phụ nữ quỳ
+🧎‍➡️ người quỳ: hướng sang phải đang quỳ gối
+🧎‍♀️‍➡️ người phụ nữ quỳ: hướng sang phải quỳ
+🧎‍♂️‍➡️ người đàn ông quỳ: hướng sang phải quỳ
+🧑‍🦯 người với gậy dò đường khả năng tiếp cận mù
+🧑‍🦯‍➡️ người với gậy dò đường: hướng sang phải khả năng tiếp cận mù đường
+👨‍🦯 người đàn ông với gậy dò đường hỗ trợ tiếp cận khiếm thị mù cây
+👨‍🦯‍➡️ người đàn ông với gậy dò đường: hướng sang phải hỗ trợ tiếp cận khiếm thị mù cây đường
+👩‍🦯 người phụ nữ với gậy dò đường hỗ trợ tiếp cận khiếm thị mù cây
+👩‍🦯‍➡️ người phụ nữ với gậy dò đường: hướng sang phải hỗ trợ tiếp cận khiếm thị mù cây đường
+🧑‍🦼 người trên xe lăn điện khả năng tiếp cận
+🧑‍🦼‍➡️ người trên xe lăn điện: hướng sang phải khả năng tiếp cận điện
+👨‍🦼 người đàn ông trên xe lăn điện hỗ trợ tiếp cận
+👨‍🦼‍➡️ người đàn ông trên xe lăn điện: hướng sang phải hỗ trợ tiếp cận điện
+👩‍🦼 người phụ nữ trên xe lăn điện hỗ trợ tiếp cận
+👩‍🦼‍➡️ người phụ nữ trên xe lăn điện: hướng sang phải hỗ trợ tiếp cận điện
+🧑‍🦽 người trên xe lăn tay khả năng tiếp cận
+🧑‍🦽‍➡️ người trên xe lăn tay: hướng sang phải khả năng tiếp cận tay
+👨‍🦽 người đàn ông trên xe lăn tay hỗ trợ tiếp cận
+👨‍🦽‍➡️ người đàn ông trên xe lăn tay: hướng sang phải hỗ trợ tiếp cận tay
+👩‍🦽 người phụ nữ trên xe lăn tay hỗ trợ tiếp cận
+👩‍🦽‍➡️ người phụ nữ trên xe lăn tay: hướng sang phải hỗ trợ tiếp cận tay
+🏃 người chạy bộ đua maratông nhanh đang đến tốc độ vội vã
+🏃‍♂️ người đàn ông đang chạy đua maratông nam
+🏃‍♀️ người phụ nữ đang chạy đua maratông
+🏃‍➡️ người chạy: hướng sang phải chạy bộ đua maratông nhanh đang đến tốc độ vội vã
+🏃‍♀️‍➡️ người phụ nữ đang chạy: hướng sang phải chạy đua maratông
+🏃‍♂️‍➡️ người đàn ông đang chạy: hướng sang phải chạy đua maratông nam
+💃 người phụ nữ đang khiêu vũ nhảy
+🕺 người đàn ông đang khiêu vũ
+🕴️ người đàn ông mặc vest đang bay lên bộ đồ kinh doanh
+👯 những người đeo tai thỏ bản sao bạn tâm giao thân bộ đôi phụ nữ sinh tiệc tùng vũ công
+👯‍♂️ những người đàn ông đeo tai thỏ tiệc tùng vũ công
+👯‍♀️ những người phụ nữ đeo tai thỏ tiệc tùng vũ công
+🧖 người ở trong phòng xông hơi mát xa phụ nữ nhà tắm sang chảnh spa thư giãn
+🧖‍♂️ người đàn ông ở trong phòng xông hơi nhà tắm
+🧖‍♀️ người phụ nữ ở trong phòng xông hơi nhà tắm
+🧗 người đang leo núi trèo phụ nữ nhà
+🧗‍♂️ người đàn ông đang leo núi trèo
+🧗‍♀️ người phụ nữ đang leo núi trèo
+🤺 người đấu kiếm đánh
+🏇 đua ngựa cuộc người cưỡi
+⛷️ người trượt tuyết
+🏂 người trượt ván tuyết
+🏌️ người chơi gôn bóng golf gạt pga quả sân tập
+🏌️‍♂️ người đàn ông chơi gôn
+🏌️‍♀️ người phụ nữ chơi gôn
+🏄 người lướt sóng bãi biển thể thao vận động viên
+🏄‍♂️ người đàn ông lướt sóng
+🏄‍♀️ người phụ nữ lướt sóng
+🚣 người chèo thuyền bè câu cá hồ sông có mái xuồng
+🚣‍♂️ người đàn ông chèo thuyền có mái
+🚣‍♀️ người phụ nữ chèo thuyền có mái
+🏊 người bơi ba môn phối hợp tự do đàn ông lội thể thao vận động viên
+🏊‍♂️ người đàn ông đang bơi
+🏊‍♀️ người phụ nữ đang bơi thể thao
+⛹️ người chơi bóng rổ cầu thủ ném sọt nhồi quả vận động viên vô địch
+⛹️‍♂️ người đàn ông chơi bóng
+⛹️‍♀️ người phụ nữ chơi bóng
+🏋️ người cử tạ nâng tập luyện thể dục thanh hình trọng lượng vận động viên
+🏋️‍♂️ người đàn ông cử tạ
+🏋️‍♀️ người phụ nữ cử tạ
+🚴 người đi xe đạp thể thao vận động viên đua
+🚴‍♂️ người đàn ông đi xe đạp
+🚴‍♀️ người phụ nữ đi xe đạp
+🚵 người đi xe đạp leo núi thể thao vận động viên đua
+🚵‍♂️ người đàn ông đi xe đạp leo núi
+🚵‍♀️ người phụ nữ đi xe đạp leo núi
+🤸 người nhào lộn hào hứng lăng nghiêng thể dục dụng cụ vui vẻ
+🤸‍♂️ người đàn ông nhào lộn hào hứng lăng nghiêng thể dục dụng cụ vui vẻ
+🤸‍♀️ người phụ nữ nhào lộn hào hứng lăng nghiêng thể dục dụng cụ vui vẻ
+🤼 người chơi vật đấu đô giải trên võ đài
+🤼‍♂️ những người đàn ông chơi vật đấu đô nam trên võ đài
+🤼‍♀️ những người phụ nữ chơi vật đấu đô trên võ đài
+🤽 người chơi bóng nước bơi lội dưới thể thao
+🤽‍♂️ người đàn ông chơi bóng nước bơi thể thao dưới thủy cầu
+🤽‍♀️ người phụ nữ chơi bóng nước bơi thể thao dưới thủy cầu
+🤾 người chơi bóng ném bắt lốp phát thể thao vận động viên
+🤾‍♂️ người đàn ông chơi bóng ném
+🤾‍♀️ người phụ nữ chơi bóng ném bắt lốp phát thể thao vận động viên
+🤹 người tung hứng cân bằng đa năng nhiệm giữ thăng kỹ đàn ông
+🤹‍♂️ người đàn ông tung hứng đa năng nhiệm giữ thăng bằng
+🤹‍♀️ người phụ nữ tung hứng đa nhiệm
+🧘 người ngồi kiết già an lạc bắt chéo chân ở tư thế hoa sen thanh bình thiền thư giãn yoga yogi
+🧘‍♂️ người đàn ông ngồi kiết già thiền yoga
+🧘‍♀️ người phụ nữ ngồi kiết già thiền yoga
+🛀 người đang tắm bồn
+🛌 người trên giường chợp mắt khách sạn mệt mỏi ngủ ngoan nhé say giấc
+🧑‍🤝‍🧑 hai người nắm tay cặp đôi giữ
+👭 hai người phụ nữ nắm tay bạn tốt nhất cặp đôi đồng tính
+👫 người đàn ông và phụ nữ nắm tay cầm cặp đôi
+👬 hai người đàn ông nắm tay cặp đôi đồng tính nam song sinh nhau hoàng đạo tử
+💏 nụ hôn cặp đôi hẹn hò yêu
+👩‍❤️‍💋‍👨 nụ hôn: phụ nữ, đàn ông cặp đôi hẹn hò hôn nữ yêu
+👨‍❤️‍💋‍👨 nụ hôn: đàn ông, ông cặp đôi hẹn hò hôn yêu
+👩‍❤️‍💋‍👩 nụ hôn: phụ nữ, nữ cặp đôi hẹn hò hôn yêu
+💑 cặp đôi với trái tim yêu
+👩‍❤️‍👨 cặp đôi với trái tim: phụ nữ, đàn ông tim nữ yêu
+👨‍❤️‍👨 cặp đôi với trái tim: đàn ông, ông tim yêu
+👩‍❤️‍👩 cặp đôi với trái tim: phụ nữ, nữ tim yêu
+👨‍👩‍👦 gia đình: đàn ông, phụ nữ, con trai ông đình nữ trẻ em
+👨‍👩‍👧 gia đình: đàn ông, phụ nữ, con gái ông đình nữ trẻ em
+👨‍👩‍👧‍👦 gia đình: đàn ông, phụ nữ, con gái, trai gái ông đình nữ trẻ em
+👨‍👩‍👦‍👦 gia đình: đàn ông, phụ nữ, con trai, trai ông đình nữ trẻ em
+👨‍👩‍👧‍👧 gia đình: đàn ông, phụ nữ, con gái, gái ông đình nữ trẻ em
+👨‍👨‍👦 gia đình: đàn ông, con trai ông đình trẻ em
+👨‍👨‍👧 gia đình: đàn ông, con gái ông đình trẻ em
+👨‍👨‍👧‍👦 gia đình: đàn ông, con gái, trai gái ông đình trẻ em
+👨‍👨‍👦‍👦 gia đình: đàn ông, con trai, trai ông đình trẻ em
+👨‍👨‍👧‍👧 gia đình: đàn ông, con gái, gái ông đình trẻ em
+👩‍👩‍👦 gia đình: phụ nữ, con trai đình nữ trẻ em
+👩‍👩‍👧 gia đình: phụ nữ, con gái đình nữ trẻ em
+👩‍👩‍👧‍👦 gia đình: phụ nữ, con gái, trai gái đình nữ trẻ em
+👩‍👩‍👦‍👦 gia đình: phụ nữ, con trai, trai đình nữ trẻ em
+👩‍👩‍👧‍👧 gia đình: phụ nữ, con gái, gái đình nữ trẻ em
+👨‍👦 gia đình: đàn ông, con trai ông đình trẻ em
+👨‍👦‍👦 gia đình: đàn ông, con trai, trai ông đình trẻ em
+👨‍👧 gia đình: đàn ông, con gái ông đình trẻ em
+👨‍👧‍👦 gia đình: đàn ông, con gái, trai gái ông đình trẻ em
+👨‍👧‍👧 gia đình: đàn ông, con gái, gái ông đình trẻ em
+👩‍👦 gia đình: phụ nữ, con trai đình nữ trẻ em
+👩‍👦‍👦 gia đình: phụ nữ, con trai, trai đình nữ trẻ em
+👩‍👧 gia đình: phụ nữ, con gái đình nữ trẻ em
+👩‍👧‍👦 gia đình: phụ nữ, con gái, trai gái đình nữ trẻ em
+👩‍👧‍👧 gia đình: phụ nữ, con gái, gái đình nữ trẻ em
+🗣️ đầu người đang nói cái hình bóng khuôn mặt
+👤 bóng tượng bán thân
+👥 các bóng tượng bán thân
+🫂 hai người ôm nhau cảm ơn tạm biệt tình bạn yêu xin chào
+👪 gia đình trẻ em
+🧑‍🧑‍🧒 gia đình: người lớn, trẻ em lớn
+🧑‍🧑‍🧒‍🧒 gia đình: người lớn, trẻ em, em lớn
+🧑‍🧒 gia đình: người lớn, trẻ em lớn
+🧑‍🧒‍🧒 gia đình: người lớn, trẻ em, em lớn
+👣 dấu chân các trần in quần áo
+🫆 dấu vân tay danh tính pháp y sự an toàn
+🐵 mặt khỉ động vật khuôn quả chuối
+🐒 khỉ chuối con động vật quả
+🦍 khỉ đột động vật
+🦧 đười ươi động vật vượn người
+🐶 mặt cún động vật thú cưng
+🐕 chó thú cưng
+🦮 chó dẫn đường hỗ trợ tiếp cận khiếm thị mù
+🐕‍🦺 chó hỗ trợ dịch vụ tiếp cận giúp
+🐩 chó xù cún động vật
+🐺 chó sói mặt
+🦊 cáo động vật mặt
+🦝 gấu trúc động vật tinh nghịch tò mò
+🐱 mặt mèo động vật thú cưng
+🐈 mèo động vật thú cưng
+🐈‍⬛ mèo đen động vật meo vận
+🦁 sư tử cung hoàng đạo mặt
+🐯 mặt hổ dã thú động vật
+🐅 hổ dã thú động vật sở
+🐆 báo hoa mai con động vật ăn thịt
+🐴 mặt ngựa
+🫎 nai sừng tấm bắc mỹ động vật có vú gạc xám
+🫏 con lừa bướng bỉnh la động vật có vú thồ
+🐎 ngựa cưỡi đua
+🦄 kỳ lân mặt
+🦓 ngựa vằn sọc
+🦌 hươu động vật
+🦬 bò rừng đàn động vật trâu
+🐮 mặt bò cái động vật sữa trang trại
+🐂 bò đực mộng cung hoàng đạo kim ngưu
+🐃 trâu nước động vật vườn thú
+🐄 bò cái sữa động vật trang trại
+🐷 mặt lợn động vật thịt xông khói trang trại
+🐖 lợn động vật nái thịt xông khói trang trại
+🐗 lợn rừng động vật
+🐽 mũi lợn động vật mặt mõm ngửi trang trại
+🐏 cừu đực cung bạch dương hoàng đạo
+🐑 cừu cái bồng bềnh non động vật lông nông trại
+🐐 dê cung hoàng đạo ma kết động vật nông trại sữa
+🐪 lạc đà cái bướu con động vật sa mạc
+🐫 lạc đà hai bướu cái con động vật bactrian sa mạc
+🦙 lạc đà không bướu động vật alpaca guanaco vicuña len
+🦒 hươu cao cổ đốm
+🐘 voi động vật
+🦣 voi ma mút có lông động vật lớn ngà tuyệt chủng
+🦏 tê giác động vật
+🦛 hà mã động vật
+🐭 mặt chuột động vật
+🐁 chuột động vật
+🐀 chuột cống động vật
+🐹 mặt hamster chuột thú cưng
+🐰 mặt thỏ con động vật thú cưng
+🐇 thỏ con động vật thú cưng
+🐿️ sóc chuột con
+🦫 hải ly động vật răng xây đập
+🦔 nhím có gai
+🦇 dơi động vật ma cà rồng
+🐻 gấu động vật gầm xám mặt mật ong
+🐻‍❄️ gấu trắng bắc cực động vật
+🐨 gấu túi con động vật koala úc
+🐼 mặt gấu trúc
+🦥 con lười chậm đủng đỉnh
+🦦 rái cá bắt nghịch ngợm
+🦨 chồn hôi mỹ động vật mùi
+🦘 chuột túi australia con nhảy thú có
+🦡 con lửng động vật mật quấy rầy
+🐾 dấu chân móng vuốt bàn
+🦃 gà tây chim tạ ơn
+🐔 gà chim động vật
+🐓 gà trống chim động vật
+🐣 gà mới nở ấp con
+🐤 gà con chim
+🐥 mặt trước gà con chim
+🐦 chim động vật
+🐧 chim cánh cụt động vật nam cực
+🕊️ bồ câu bay chim hòa bình
+🦅 đại bàng chim
+🦆 vịt chim động vật
+🦢 thiên nga chim non vịt con xấu xí
+🦉 cú chim động vật khôn ngoan
+🦤 chim cưu động vật gà dodo lớn mauritius tuyệt chủng
+🪶 lông chim bộ chuyến bay nhẹ
+🦩 hồng hạc nhiệt đới rực rỡ
+🦚 con công chim mái phô trương tự hào
+🦜 con vẹt chim cướp biển nói chuyện
+🪽 cánh bay lên chim hàng không thần thoại thiên đường
+🐦‍⬛ chim hoét đen con quạ động vật họ loài màu mỏ
+🪿 con ngỗng cầm điểu chim gà vịt đàn động vật kêu khờ dại ngây ngô
+🐦‍🔥 phượng hoàng bất tử chim lửa đầu thai dục hỏa trùng sinh tái thăng thiên tưởng tượng vinh quang
+🐸 ếch mặt
+🐊 cá sấu động vật sở thú
+🐢 rùa con động vật nước ngọt
+🦎 thằn lằn bò sát động vật
+🐍 rắn chòm sao xà phu cung hoàng đạo động vật mang
+🐲 mặt rồng khuôn truyện cổ tích
+🐉 rồng động vật hiệp sĩ truyện cổ tích
+🦕 khủng long chân thằn lằn to ăn cây cối hai óc uyển
+🦖 khủng long bạo chúa
+🐳 cá voi đang phun nước bãi biển đại dương động vật khuôn mặt
+🐋 cá voi bờ biển đại dương động vật
+🐬 cá heo bãi biển chân chèo đại dương động vật
+🦭 chó biển đại dương động vật hải cẩu sư tử
+🐟 cá cung hoàng đạo song ngư
+🐠 cá nhiệt đới động vật
+🐡 cá nóc bơn động vật
+🦈 cá mập động vật
+🐙 bạch tuộc đại dương động vật sinh
+🐚 vỏ xoắn ốc bãi biển động vật
+🪸 san hô đại dương rặng
+🪼 sứa biển bỏng chích động vật không xương sống ối sinh phù du thủy xúc tu
+🦀 cua cung cự giải hoàng đạo
+🦞 tôm hùm càng động vật hải sản xúp cua
+🦐 tôm nhỏ thức ăn cua
+🦑 mực ống động vật thân mềm thức ăn
+🦪 hàu lặn ngọc trai
+🐌 ốc sên động vật thiên nhiên vườn
+🦋 bướm côn trùng đẹp
+🐛 con bọ côn trùng động vật vườn
+🐜 kiến côn trùng động vật vườn
+🐝 ong mật con côn trùng động vật mùa xuân
+🪲 bọ cánh cứng côn trùng động vật
+🐞 bọ rùa cánh cứng con côn trùng thiên nhiên
+🦗 dế bọ bộ cánh thẳng châu chấu côn trùng động vật
+🪳 con gián côn trùng động vật
+🕷️ nhện côn trùng
+🕸️ mạng nhện
+🦂 bọ cạp cung hoàng đạo
+🦟 con muỗi bệnh côn trùng đốt sốt rét vi rút
+🪰 con ruồi bệnh côn trùng động vật giòi thối rữa
+🪱 giun động vật đất đốt ký sinh trùng sâu
+🦠 vi trùng amip khoa học khuẩn rút
+💐 bó hoa cây hẹn hò kỷ niệm lãng mạn sinh nhật tình yêu
+🌸 hoa anh đào thực vật
+💮 hoa trắng
+🪷 hoa sen ấn độ giáo phật sự tinh khiết việt nam
+🏵️ nơ hoa hồng thực vật
+🌹 hoa hồng cây màu đỏ sang trọng tình yêu valentine vẻ đẹp
+🥀 hoa héo
+🌺 hoa dâm bụt thực vật
+🌻 hoa hướng dương mặt trời thực vật
+🌼 hoa bồ công anh thực vật
+🌷 hoa tulip thực vật
+🪻 lục bình bluebonnet bụi hoa cây đậu lupin dạ lan hương len mũ xanh mõm sói oải tiên ông tử đinh màu chàm mùa xuân tím
+🌱 cây non giống nảy mầm thực vật
+🪴 cây trồng trong chậu mọc nhà nuôi dưỡng thực vật trang trí
+🌲 cây thường xanh thông giáng sinh rừng
+🌳 cây rụng lá rơi
+🌴 cây cọ
+🌵 cây xương rồng hạn hán sa mạc thiên nhiên thực vật
+🌾 bó lúa bông gạo thực vật
+🌿 thảo mộc lá cây
+☘️ cỏ ba lá ai-len thực vật
+🍀 cỏ bốn lá 4 cây thực vật
+🍁 lá phong cây rụng
+🍂 lá rụng thực vật
+🍃 lá rung rinh trong gió cây thổi
+🪹 tổ trống rỗng làm
+🪺 tổ có trứng làm
+🍄 nấm thực vật
+🪾 cây trụi lá cằn cỗi chết gỗ hạn hán mùa đông nhánh thân trần
+🍇 chùm nho hoa quả
+🍈 dưa hoa quả
+🍉 dưa hấu hoa quả
+🍊 quýt hoa quả cam
+🍋 chanh tây chua họ cam quýt hoa quả
+🍋‍🟩 chanh ta họ cam quýt hoa quả margarita mojito nhiệt đới nước ép sốt tequila vị chua
+🍌 chuối hoa quả kali
+🍍 dứa hoa quả nhiệt đới
+🥭 xoài nhiệt đới trái cây
+🍎 táo đỏ hoa quả
+🍏 táo xanh hoa quả
+🍐 lê hoa quả
+🍑 đào hoa quả
+🍒 anh đào hoa quả màu đỏ mọng thực vật trái cây
+🍓 dâu tây quả mọng trái cây
+🫐 quả việt quất hoa màu xanh mọng thực phẩm
+🥝 quả kiwi hoa thức ăn
+🍅 cà chua rau thực vật
+🫒 ôliu thức ăn
+🥥 dừa cây pina colada
+🥑 quả bơ hoa thức ăn
+🍆 cà tím rau thực vật
+🥔 khoai tây thức ăn thực vật
+🥕 cà rốt thức ăn thực vật
+🌽 bắp ngô
+🌶️ quả ớt nóng
+🫑 ớt chuông rau thức ăn
+🥒 dưa chuột chua thức ăn thực vật
+🥬 xanh lá cải bắp thìa xoăn rau diếp salat
+🥦 xúp lơ xanh bông cải bắp dại hoa
+🧄 tỏi gia vị
+🧅 hành gia vị
+🥜 đậu phộng quả hạch rau củ thức ăn
+🫘 hạt đậu cây họ thận thức ăn
+🌰 hạt dẻ thực vật
+🫚 củ gừng bia gia vị rễ sức khỏe thảo mộc tự nhiên
+🫛 đậu hà lan nành quả rau vỏ
+🍄‍🟫 nấm màu nâu ăn chay cây nhân pizza rau thức tự nhiên
+🫜 rau củ cải đường rễ vườn
+🍞 bánh mì nướng lúa ngũ cốc nhà hàng ổ thực phẩm tinh bột
+🥐 bánh sừng bò móng ngựa mỳ pháp thức ăn
+🥖 bánh mì que mỳ pháp thức ăn
+🫓 bánh mỳ cắt lát arepa mì dẹt lavash pita thực phẩm
+🥨 bánh quy xoắn
+🥯 bánh mỳ vòng bữa sáng phết tiệm
+🥞 bánh kếp thức ăn
+🧇 bánh quế bữa sáng cứng cỏi thiếu quyết đoán
+🧀 miếng pho mát phô mai
+🍖 thịt bám xương
+🍗 đùi gia cầm chân đói gà tây xương
+🥩 tảng thịt bít tết sườn cừu lợn
+🥓 thịt xông khói thức ăn
+🍔 bánh hamburger kẹp
+🍟 khoai tây chiên đồ ăn nhanh kiểu pháp
+🍕 bánh pizza lát phô mai
+🌭 bánh mì xúc xích
+🥪 bánh mỳ kẹp
+🌮 bánh taco mexico
+🌯 bánh burrito mexico
+🫔 bánh tamale cuốn mexico pamonha thực phẩm
+🥙 bánh mì kẹp thịt mỳ dẹt gyro đồ ăn falafel nhồi
+🧆 bánh rán nhân gà đậu hồi falafel thịt viên
+🥚 trứng bữa sáng đồ ăn
+🍳 nấu ăn cái chảo chiên trứng
+🥘 chảo thức ăn nông nồi đất paella
+🍲 nồi thức ăn hầm súp
+🫕 lẩu pho mai phô nấu chảy nồi sô cô la thức ăn trượt tuyết
+🥣 bát và thìa bữa sáng cháo ngũ cốc yến mạch
+🥗 salad rau xanh thức ăn
+🍿 bỏng ngô phim
+🧈 bơ sữa
+🧂 muối bình lắc gia vị
+🥫 thực phẩm đóng hộp
+🍱 hộp cơm bento
+🍘 bánh gạo quy giòn thực phẩm
+🍙 cơm nắm nhật bản
+🍚 cơm gạo nấu chín
+🍛 cơm cà ri
+🍜 bát mì đũa mỳ ramen nóng hổi phở súp thức ăn
+🍝 spaghetti nhà hàng pasta thịt viên thức ăn
+🍠 khoai lang nướng đồ ăn ngọt
+🍢 món oden hải sản kẹp que xiên
+🍣 sushi thực phẩm
+🍤 tôm chiên món sốt cá cua hùm
+🍥 bánh cá có hình xoắn ngọt xoáy
+🥮 bánh trung thu lễ hội mặt trăng mùa
+🍡 bánh trôi nhật bản món kiểu tráng miệng ngọt que
+🥟 bánh bao sủi cảo
+🥠 bánh quy may mắn tiên tri
+🥡 hộp đựng đồ ăn mang đi cái xô đũa giao hàng hàu
+🍦 kem mềm cái món tráng miệng ngọt
+🍧 đá bào kem món tráng miệng ngọt
+🍨 kem món tráng miệng ngọt
+🍩 bánh rán vòng món tráng miệng ngọt
+🍪 bánh quy món tráng miệng ngọt
+🎂 bánh sinh nhật lễ kỷ niệm món tráng miệng ngọt
+🍰 bánh ngọt miếng món tráng miệng
+🧁 bánh nướng nhỏ ngọt tiệm tráng miệng
+🥧 bánh nướng bí đỏ bột nhào miếng nhồi táo thịt trái cây
+🍫 thanh sô cô la món tráng miệng ngọt
+🍬 kẹo món tráng miệng ngọt
+🍭 kẹo mút món tráng miệng ngọt
+🍮 bánh trứng món tráng miệng ngọt
+🍯 hũ mật ong ngọt
+🍼 bình sữa trẻ em bé mới sinh sơ uống
+🥛 cốc sữa đồ uống
+☕ đồ uống nóng buổi sáng cà phê caffeine chai hổi trà
+🫖 ấm trà đồ uống thực phẩm ủ
+🍵 tách trà không có quai cốc đồ uống
+🍶 rượu sake chai cốc đồ uống quán ba
+🍾 chai rượu với nút gỗ bật ra đồ uống quán bar
+🍷 ly rượu vang đồ uống quán ba
+🍸 ly cocktail đồ uống quán bar
+🍹 đồ uống nhiệt đới quán bar
+🍺 cốc bia đồ uống quán bar
+🍻 chạm cốc bia đồ uống nước giải khát quán ba
+🥂 chạm cốc chúc mừng đồ uống tiếng keng
+🥃 ly đáy phẳng cốc vại ngụm rượu whisky
+🫗 đổ chất lỏng đồ uống ly thủy tinh tràn trống rỗng
+🥤 cốc và ống hút mạch nha nước ép soda uống
+🧋 trà sữa trân châu bong bóng ngọc trai
+🧃 hộp đồ uống ngọt nước ép ống hút
+🧉 trà nhựa ruồi đồ uống
+🧊 viên đá băng lạnh
+🥢 đũa
+🍽️ dĩa và dao với đĩa nấu nướng nĩa
+🍴 dĩa và dao ăn sáng bữa tối trưa cho đồ đói nấu ngon miệng nhà hàng
+🥄 thìa bộ đồ ăn
+🔪 dao làm bếp dụng cụ hocho nấu nướng vũ khí
+🫙 bình đựng cửa hàng gia vị nước sốt thùng chứa trống rỗng
+🏺 vò hai quai bảo bình hoàng đạo nấu ăn uống
+🌍 địa cầu thể hiện châu âu-châu phi âu thế giới trái đất
+🌎 địa cầu thể hiện châu mỹ thế giới trái đất
+🌏 địa cầu thể hiện châu á-châu úc á thế giới trái đất
+🌐 địa cầu có đường kinh tuyến internet thế giới trái đất ttoàn web
+🗺️ bản đồ thế giới
+🗾 bản đồ nhật
+🧭 la bàn điều hướng định từ tính
+🏔️ đỉnh núi phủ tuyết lạnh
+⛰️ núi
+🌋 núi lửa phun trào thiên nhiên
+🗻 núi phú sĩ
+🏕️ cắm trại
+🏖️ bãi biển với chiếc ô
+🏜️ sa mạc
+🏝️ đảo hoang
+🏞️ công viên quốc gia
+🏟️ sân vận động
+🏛️ tòa nhà cổ điển
+🏗️ công trường xây dựng cần cẩu
+🧱 gạch đất sét tường vữa
+🪨 đá hòn nặng rắn tảng
+🪵 gỗ xẻ khúc
+🛖 túp lều tròn nhà
+🏘️ những ngôi nhà
+🏚️ ngôi nhà bỏ hoang
+🏠 ngôi nhà
+🏡 nhà có vườn ngôi
+🏢 tòa nhà văn phòng công việc dạng lập phương thành phố
+🏣 bưu điện nhật bản kiểu
+🏤 bưu điện kiểu châu âu
+🏥 bệnh viện bác sĩ thuốc
+🏦 ngân hàng tòa nhà
+🏨 khách sạn tòa nhà
+🏩 khách sạn tình yêu
+🏪 cửa hàng tiện lợi
+🏫 trường học tòa nhà
+🏬 cửa hàng bách hóa
+🏭 nhà máy tòa
+🏯 lâu đài nhật bản kiểu
+🏰 lâu đài kiểu châu âu
+💒 đám cưới lãng mạn nhà thờ nhỏ
+🗼 tháp tokyo
+🗽 tượng nữ thần tự do bức new ny nyc
+⛪ nhà thờ cầu nguyện cây thánh giá đạo cơ đốc tôn giáo
+🕌 nhà thờ hồi giáo thuộc tôn
+🛕 đền hindu hin đu hin-đu
+🕍 giáo đường do thái đền người tôn
+⛩️ đền thờ nhật bản thần đạo tôn giáo
+🕋 kaaba hồi giáo thuộc tôn
+⛲ đài phun nước
+⛺ lều cắm trại
+🌁 có sương thời tiết
+🌃 đêm có sao
+🏙️ khung cảnh thành phố
+🌄 bình minh trên núi buổi sáng mặt trời
+🌅 bình minh buổi sáng mặt trời thiên nhiên
+🌆 khung cảnh thành phố lúc chạng vạng buổi tối hoàng hôn mặt trời lặn phong
+🌇 hoàng hôn chạng vạng mặt trời
+🌉 cây cầu về đêm
+♨️ suối nước nóng hơi
+🎠 ngựa đu quay giải trí
+🛝 cầu trượt chơi khu vui
+🎡 vòng đu quay bánh xe công viên giải trí
+🎢 tàu lượn siêu tốc con lăn công viên giải trí lao dốc
+💈 biển hiệu của thợ cắt tóc cột
+🎪 lều rạp xiếc
+🚂 đầu máy xe lửa động cơ đường sắt hơi nước tàu hỏa
+🚃 toa tàu điện đường sắt hỏa xe hơi
+🚄 tàu cao tốc đường sắt nhật bản hỏa độ
+🚅 tàu viên đạn đường sắt cao tốc nhật bản hỏa độ
+🚆 tàu hỏa đường sắt
+🚇 tàu điện ngầm di chuyển
+🚈 tàu điện nhẹ đường sắt xe cộ
+🚉 ga tàu đường sắt hỏa
+🚊 xe điện ô tô
+🚝 đường một ray xe cộ
+🚞 đường ray leo núi sắt toa xe
+🚋 tàu điện ô tô toa xe
+🚌 xe buýt trường học cộ
+🚍 xe buýt đang tới
+🚎 ô tô điện xe buýt goòng
+🚐 xe buýt nhỏ cộ
+🚑 xe cứu thương cấp cộ
+🚒 xe cứu hỏa động cơ lửa tải
+🚓 xe cảnh sát tuần tra hơi
+🚔 xe cảnh sát đang tới hơi
+🚕 taxi lái xe màu vàng cộ
+🚖 taxi đang tới xe cộ
+🚗 ô tô xe cộ
+🚘 ô tô đang tới xe hơi
+🚙 xe thể thao đa dụng giải trí ô tô tiện ích cộ
+🛻 xe bán tải nhận hàng ô tô vận
+🚚 xe tải giao hàng
+🚛 đầu kéo rơ-moóc di chuyển lái xe nối ô tô bán tải cộ
+🚜 máy kéo xe cộ
+🏎️ xe đua
+🏍️ xe máy đua
+🛵 xe tay ga mô tơ
+🦽 xe lăn tay hỗ trợ tiếp cận năng
+🦼 xe lăn tự động hỗ trợ tiếp cận năng
+🛺 xe lam túc tuk
+🚲 xe đạp cộ
+🛴 xe hẩy đẩy
+🛹 ván trượt
+🛼 giày trượt patin con lăn thể thao
+🚏 điểm dừng xe buýt lại
+🛣️ đường cao tốc
+🛤️ đường ray tàu hỏa
+🛢️ thùng dầu
+⛽ bơm nhiên liệu diesel gas khí trạm
+🛞 bánh xe hình tròn lốp xoay
+🚨 đèn xe cảnh sát ánh sáng hiệu quay vòng hơi
+🚥 đèn giao thông ngang biển báo
+🚦 đèn giao thông dọc biển báo
+🛑 ký hiệu dừng bát giác
+🚧 công trường rào chắn
+⚓ mỏ neo dụng cụ tàu
+🛟 phao cứu sinh an toàn cấp hộ nổi phương tiện
+⛵ thuyền buồm biển du khu nghỉ dưỡng
+🛶 xuồng thuyền
+🚤 xuồng cao tốc thuyền
+🛳️ tàu chở khách hành thủy
+⛴️ phà hành khách thuyền
+🛥️ thuyền máy
+🚢 tàu thủy di chuyển hành khách thuyền
+✈️ máy bay di chuyển phi cơ tàu
+🛩️ máy bay nhỏ tàu
+🛫 máy bay khởi hành điểm làm thủ tục tàu
+🛬 máy bay đến nơi điểm hạ cánh
+🪂 dù kéo lượn nhảy
+💺 cái ghế chỗ ngồi
+🚁 máy bay trực thăng xe cộ
+🚟 đường sắt trên cao treo
+🚠 cáp treo trên núi toa trần
+🚡 cáp treo đường xe điện toa trần trên không
+🛰️ vệ tinh vũ trụ
+🚀 tên lửa di chuyển không gian phóng
+🛸 đĩa bay người ngoài hành tinh ufo
+🛎️ chuông gọi phục vụ khách sạn
+🧳 hành lý đóng gói du lịch vali kéo
+⌛ đồng hồ cát đã chảy hết bộ định thời hẹn giờ
+⏳ đồng hồ cát đang chảy bộ định thời
+⌚ đồng hồ đeo tay thời gian
+⏰ đồng hồ báo thức muộn thời gian
+⏱️ đồng hồ bấm giờ thời gian
+⏲️ đồng hồ hẹn giờ
+🕰️ đồng hồ để bàn thời gian
+🕛 mười hai giờ 00 12 12:00 đồng hồ
+🕧 mười hai giờ ba mươi phút 12 12:30 đồng hồ
+🕐 một giờ 00 1 1:00 đồng hồ
+🕜 một giờ ba mươi phút 1 1:30 đồng hồ
+🕑 hai giờ 00 2 2:00 đồng hồ
+🕝 hai giờ ba mươi phút 2 2:30 đồng hồ
+🕒 ba giờ 00 3 3:00 đồng hồ
+🕞 ba giờ mươi phút 3 3:30 đồng hồ
+🕓 bốn giờ 00 4 4:00 đồng hồ
+🕟 bốn giờ ba mươi phút 4 4:30 đồng hồ
+🕔 năm giờ 00 5 5:00 đồng hồ
+🕠 năm giờ ba mươi phút 5 5:30 đồng hồ
+🕕 sáu giờ 00 6 6:00 đồng hồ
+🕡 sáu giờ ba mươi phút 6 6:30 đồng hồ
+🕖 bảy giờ 00 7 7:00 đồng hồ
+🕢 bảy giờ ba mươi phút 7 7:30 đồng hồ
+🕗 tám giờ 00 8 8:00 đồng hồ
+🕣 tám giờ ba mươi phút 8 8:30 đồng hồ
+🕘 chín giờ 00 9 9:00 đồng hồ
+🕤 chín giờ ba mươi phút 9 9:30 đồng hồ
+🕙 mười giờ 00 10 10:00 đồng hồ
+🕥 mười giờ ba mươi phút 10 10:30 đồng hồ
+🕚 mười một giờ 00 11 11:00 đồng hồ
+🕦 mười một giờ ba mươi phút 11 11:30 đồng hồ
+🌑 trăng non bóng tối mặt
+🌒 trăng lưỡi liềm đầu tháng mặt tròn dần
+🌓 trăng thượng huyền mặt phần tư
+🌔 trăng khuyết mặt tròn dần
+🌕 trăng tròn mặt
+🌖 trăng khuyết cuối tháng mặt
+🌗 trăng hạ huyền mặt phần tư
+🌘 trăng lưỡi liềm cuối tháng không gian mặt
+🌙 trăng lưỡi liềm mặt
+🌚 mặt trăng non
+🌛 trăng thượng huyền hình mặt người phần tư
+🌜 trăng hạ huyền hình mặt người phần tư
+🌡️ nhiệt kế thời tiết
+☀️ mặt trời nắng nóng sáng thời tiết tia
+🌝 khuôn mặt trăng tròn sáng
+🌞 mặt trời có hình người bãi biển sáng thời tiết
+🪐 hành tinh có vành đai bao quanh sao thổ thần nông
+⭐ ngôi sao thiên văn
+🌟 ngôi sao lấp lánh chiếu sáng phát
+🌠 sao băng ngôi phóng rơi
+🌌 dải ngân hà vũ trụ
+☁️ đám mây âm u thời tiết
+⛅ mặt trời sau đám mây
+⛈️ đám mây kèm chớp và mưa với tia sấm
+🌤️ mặt trời sau đám mây nhỏ
+🌥️ mặt trời sau đám mây lớn
+🌦️ mặt trời sau đám mây mưa
+🌧️ mây và mưa
+🌨️ đám mây với tuyết lạnh
+🌩️ đám mây với tia chớp sét thời tiết
+🌪️ lốc xoáy cơn mây thời tiết
+🌫️ sương mù mây thời tiết
+🌬️ khuôn mặt gió đám mây thổi
+🌀 hình lốc xoáy bão choáng váng
+🌈 cầu vồng chuyển giới đồng tính lưỡng mưa thời tiết tự nhiên
+🌂 ô đã đóng chiếc mưa quần áo
+☂️ cái ô che mưa quần áo
+☔ cái ô với những giọt nước mưa chiếc che quần áo rơi
+⛱️ cái ô trên mặt đất chiếc trời mưa nắng
+⚡ điện cao thế cú đánh nguy hiểm sét tự nhiên
+❄️ bông tuyết lạnh thời tiết
+☃️ người tuyết lạnh
+⛄ người tuyết không có lạnh
+☄️ sao chổi vũ trụ
+🔥 lửa dụng cụ ngọn
+💧 giọt nước hài hước lạnh mồ hôi rơi
+🌊 sóng nước đại dương
+🎃 đèn lồng bí ngô halloween lễ hội
+🎄 cây thông noel giáng sinh lễ kỷ niệm
+🎆 pháo hoa giải trí lễ kỷ niệm
+🎇 pháo bông chói sáng lễ kỷ niệm hoa
+🧨 pháo nổ hoa thuốc
+✨ ánh lấp lánh kỳ diệu ngôi sao
+🎈 bóng bay lễ kỷ niệm sinh nhật
+🎉 pháo giấy buổi tiệc lễ kỷ niệm bông sinh nhật
+🎊 bóng hoa giấy bữa tiệc lễ kỷ niệm quả
+🎋 cây tanabata biểu ngữ kiểu nhật bản lễ kỷ niệm
+🎍 trang trí cây thông tre kiểu nhật bản lễ kỷ niệm
+🎎 búp bê nhật bản kiểu lễ hội kỷ niệm
+🎏 cờ cá chép dải lễ kỷ niệm
+🎐 chuông gió kêu vang lễ kỷ niệm
+🎑 lễ ngắm trăng kỷ niệm mặt
+🧧 bao lì xì chúc may mắn hồng quà tặng tiền
+🎀 ruy băng lễ kỷ niệm
+🎁 gói quà hộp lễ kỷ niệm tặng
+🎗️ ruy băng nhắc nhở lễ kỷ niệm lời
+🎟️ vé vào cửa
+🎫 vé vào cửa
+🎖️ huân chương quân đội huy lễ kỷ niệm sự
+🏆 cúp chiến thắng giải thưởng thể thao vô địch
+🏅 huy chương thể thao chiến thắng vàng vô địch
+🥇 huy chương vàng nhất
+🥈 huy chương bạc hai
+🥉 huy chương đồng ba
+⚽ bóng đá quả thể thao vua túc cầu
+⚾ bóng chày quả thể thao
+🥎 bóng mềm bao tay ném dưới vai thể thao
+🏀 bóng rổ quả thể thao vòng
+🏐 bóng chuyền quả trò chơi
+🏈 bóng bầu dục mỹ người quả
+🏉 bóng bầu dục đá quả thể thao
+🎾 quần vợt cái quả bóng
+🥏 đĩa bay trò chơi ném
+🎳 bowling quả bóng trò chơi
+🏏 trò chơi cricket gậy đánh bóng quả
+🏑 khúc côn cầu trên cỏ cây gậy quả bóng sân trò chơi
+🏒 khúc côn cầu trên băng gậy trận đấu
+🥍 bóng vợt gậy gôn thể thao
+🏓 bóng bàn gậy quả trò chơi vợt đánh
+🏸 cầu lông kỹ thuật ghi trái trò chơi vợt
+🥊 găng tay quyền anh
+🥋 đồng phục võ thuật judo karate taekwondo thể thao
+🥅 khung thành gôn lưới
+⛳ cờ trong lỗ gôn thể thao
+⛸️ giày trượt băng
+🎣 cần câu cá giải trí thể thao
+🤿 mặt nạ lặn bình dưỡng khí ôxy ống thở
+🎽 áo chạy bộ sơ mi khăn quàng vai vận động viên
+🎿 ván trượt tuyết thể thao
+🛷 xe trượt tuyết đi
+🥌 bi đá trên băng trò chơi
+🎯 trúng đích hồng tâm mục tiêu phi trò chơi
+🪀 yo-yo dao động đồ chơi
+🪁 diều bay lên lượn
+🔫 súng nước dụng cụ gắn lục ổ quay vũ khí
+🎱 bi-a 8 bóng bida quả tám trò chơi
+🔮 quả cầu pha lê dụng cụ giả tưởng bóng truyện cổ tích vận may
+🪄 gậy thần ma thuật phù thủy thầy
+🎮 trò chơi điện tử giải trí tay điều khiển thiết bị
+🕹️ cần điều khiển trò chơi điện tử
+🎰 máy giật xèng cờ bạc khe trò chơi
+🎲 trò xúc xắc con gieo chơi
+🧩 ghép hình đầu mối vào nhau mảnh trò
+🧸 gấu bông đồ chơi nhồi vải lông
+🪅 piñata buổi tiệc kẹo kỷ niệm lễ hội người mexico pinata
+🪩 quả cầu gương buổi tiệc disco khiêu vũ long lanh sàn nhảy
+🪆 búp bê matryoshka babooshka baboushka babushka lồng nhau nước nga
+♠️ bộ bích bài trò chơi
+♥️ bộ cơ bài trò chơi
+♦️ bộ rô bài trò chơi
+♣️ bộ nhép bài trò chơi
+♟️ quân tốt bịp cờ thí
+🃏 quân phăng teo lá bài trò chơi
+🀄 mạt chược rồng đỏ trò chơi
+🎴 quân bài hình hoa kiểu nhật bản thiệp trò chơi
+🎭 nghệ thuật biểu diễn mặt nạ nhà hát
+🖼️ tranh trong khung bảo tàng nghệ thuật
+🎨 bảng màu bảo tàng nghệ thuật vẽ
+🧵 sợi chỉ kim may ổng xâu
+🪡 kim may chỉ khâu đo thêu
+🧶 sợi cuộn len đan bằng kim móc
+🪢 nút thắt bện buộc dây thừng rối xoắn
+👓 kính mắt đeo quần áo
+🕶️ kính râm bóng tối đeo mắt
+🥽 kính bảo hộ vệ mắt bơi hàn
+🥼 áo phòng thí nghiệm bác sĩ nhà khoa học
+🦺 áo bảo hộ an toàn cứu khẩn cấp
+👔 cà vạt áo sơ mi quần trang trọng
+👕 áo phông sơ mi thun quần
+👖 quần bò áo dài
+🧣 khăn quàng cổ lạnh ủ ấm
+🧤 găng tay
+🧥 áo khoác choàng lạnh
+🧦 tất bít vớ
+👗 váy mua sắm quần áo
+👘 kimono quần áo
+🥻 xari đầm quần áo sari trang phục váy
+🩱 áo tắm một mảnh bộ
+🩲 quần lót bộ đồ bơi tắm một mảnh
+🩳 quần soóc bộ đồ tắm bơi dài lót
+👙 áo tắm hai mảnh bể bơi quần
+👚 quần áo nữ
+🪭 quạt giấy e thẹn làm mát múa nóng tán tỉnh vỗ cánh
+👛 ví đồng tiền quần áo xu
+👜 túi xách mua sắm quần áo ví
+👝 túi cắp nách quần áo nhỏ
+🛍️ túi mua sắm khách sạn
+🎒 ba lô đi học cặp trường túi
+🩴 dép xỏ ngón đi biển lê zōri
+👞 giày nam đàn ông quần áo
+👟 giày chạy bộ đế mềm quần áo thể thao
+🥾 giày leo núi cắm trại đi bộ đường dài du lịch bụi ống
+🥿 giày bệt búp bê đi trong nhà lười
+👠 giày cao gót chân phụ nữ quần áo
+👡 xăng đan nữ giày phụ quần áo
+🩰 giày múa balê
+👢 giày bốt nữ phụ quần áo
+🪮 lược afro pick chải kiểu tóc
+👑 vương miện gia đình hoàng nữ quần áo vua
+👒 mũ phụ nữ cái quần áo
+🎩 mũ chóp cao cái đầu quần áo
+🎓 mũ tốt nghiệp cái lễ kỷ niệm quần áo
+🧢 mũ lưỡi trai bóng chày
+🪖 mũ sắt quân đội chiến binh bảo hiểm người lính sự
+⛑️ mũ bảo hiểm của lính cứu hộ cái chữ thập khuôn mặt nón
+📿 tràng hạt lời cầu nguyện quần áo tôn giáo vòng cổ
+💄 son môi mỹ phẩm trang điểm
+💍 nhẫn kim cương
+💎 đá quý đồ nữ trang kim cương viên ngọc
+🔇 tắt loa cái im lặng không ồn ào tiếng
+🔈 âm lượng loa thấp thanh nhẹ nhỏ
+🔉 âm lượng loa trung bình thanh
+🔊 âm lượng loa cao lớn
+📢 loa phát thanh địa chỉ công cộng phóng lớn
+📣 loa phóng thanh cổ vũ
+📯 kèn bưu chính điện
+🔔 cái chuông giờ nghỉ nhà thờ
+🔕 chuông với dấu gạch chéo cấm im lặng tắt tiếng
+🎼 khuông nhạc bản
+🎵 nốt nhạc
+🎶 các nốt nhạc
+🎙️ micrô phòng thu âm nhạc
+🎚️ thanh trượt mức nhạc
+🎛️ núm điều khiển nhạc
+🎤 micrô âm thanh hát karaoke nhạc
+🎧 tai nghe âm thanh
+📻 radio video
+🎷 kèn saxophone nhạc cụ
+🎺 kèn trumpet nhạc cụ
+🪗 phong cầm accordion âm nhạc buổi hòa hộp bóp cụ
+🎸 đàn ghi-ta nhạc cụ
+🎹 phím đàn bàn piano nhạc cụ
+🎻 đàn violin nhạc cụ
+🪕 đàn banjo âm nhạc có dây
+🥁 trống dùi nhạc
+🪘 trống dài conga đập nhạc cụ nhịp
+🪇 maraca âm nhạc lắc lục lạc cụ nhảy tiệc tùng trống
+🪈 sáo âm nhạc ban diễu hành dàn giao hưởng máy ghi cụ hơi bằng gỗ ống tiêu
+🪉 đàn hạc âm nhạc dàn cụ thần tình yêu
+📱 điện thoại di động
+📲 điện thoại di động có mũi tên gọi nhận
+☎️ điện thoại bàn
+📞 ống nghe điện thoại bàn
+📟 máy nhắn tin
+📠 máy fax
+🔋 pin
+🪫 pin yếu điện tử năng lượng thấp
+🔌 phích cắm điện
+💻 máy tính xách tay cá nhân pc
+🖥️ máy tính để bàn màn hình
+🖨️ máy in tính
+⌨️ bàn phím máy tính
+🖱️ chuột máy tính
+🖲️ bi xoay máy tính
+💽 đĩa máy tính mini quang học
+💾 đĩa mềm máy tính
+💿 đĩa quang cd máy tính
+📀 dvd chuẩn đĩa quang máy tính
+🧮 bàn tính toán
+🎥 máy quay phim bollywood hollywood rạp chiếu
+🎞️ khung hình phim rạp chiếu
+📽️ máy chiếu phim rạp video
+🎬 bảng clapper diễn phim
+📺 tivi tv video
+📷 máy ảnh video
+📸 máy ảnh có đèn flash video
+📹 máy quay video phim
+📼 băng video vhs
+🔍 kính phóng đại nghiêng sang trái dụng cụ tìm kiếm
+🔎 kính lúp nghiêng sang phải dụng cụ phóng đại tìm kiếm
+🕯️ nến ánh sáng
+💡 bóng đèn ánh sáng điện hài hước ý tưởng
+🔦 đèn pin ánh sáng điện dụng cụ
+🏮 đèn lồng giấy màu đỏ quán bar
+🪔 đèn diya dầu
+📔 sổ ghi chép có bìa trang trí sách
+📕 sách đóng giáo dục
+📖 sách đang mở
+📗 sách màu lục giáo dục thư viện xanh
+📘 sách màu lam xanh
+📙 sách màu cam
+📚 sách đọc học tập thư viện tri thức trường
+📓 sổ ghi chép
+📒 sổ cái ghi chép
+📃 trang bị quăn tài liệu
+📜 cuộn sách giấy
+📄 trang hướng lên trên tài liệu
+📰 báo tạp chí tin tức
+🗞️ tờ báo được cuộn tròn giấy tạp chí
+📑 tab dấu trang đánh
+🔖 đánh dấu trang
+🏷️ nhãn
+🪙 đồng tiền bạc đô la euro giàu kho báu kim loại vàng
+💰 túi tiền đô la
+💴 tiền giấy yên hoá đơn tệ
+💵 tiền giấy đô la hoá đơn tệ
+💶 tiền giấy euro hoá đơn tệ
+💷 tiền giấy bảng hoá đơn tệ
+💸 tiền có cánh bay đô la giấy
+💳 thẻ tín dụng ngân hàng thanh toán tiền
+🧾 biên nhận chứng từ ghi sổ sách giấy tờ thực hóa đơn kế toán
+💹 biểu đồ đồng yên tăng tiền
+✉️ phong bì email thư
+📧 email thư
+📨 phong bì thư đến email nhận
+📩 phong bì với mũi tên email thư đi
+📤 khay thư đi đã gửi hộp
+📥 khay thư đến hộp nhận
+📦 gói bưu kiện hộp
+📫 hộp thư được đóng với lá cờ đứng hòm
+📪 hộp thư được đóng với lá cờ nằm ngang hòm
+📬 hộp thư được mở với lá cờ đứng hòm
+📭 hộp thư được mở với lá cờ nằm ngang hòm
+📮 hòm thư hộp
+🗳️ hòm phiếu với lá thùng
+✏️ bút chì văn phòng phẩm
+✒️ ngòi bút đen mực
+🖋️ bút máy
+🖊️ bút bi
+🖌️ cọ vẽ tranh
+🖍️ bút sáp màu
+📝 sổ ghi nhớ bút chì
+💼 cặp tài liệu văn phòng
+📁 thư mục tệp
+📂 thư mục tệp mở
+🗂️ dụng cụ chia chỉ mục thẻ
+📅 lịch ngày
+📆 quyển lịch bloc
+🗒️ sổ ghi chú gáy xoắn
+🗓️ lịch gáy xoắn
+📇 chỉ mục thẻ hộp danh thiếp
+📈 biểu đồ tăng thị lên trưởng xu hướng
+📉 biểu đồ giảm thị xu hướng xuống
+📊 biểu đồ thanh thị
+📋 bảng ghi nhớ chú việc cần làm
+📌 đinh ghim cái
+📍 đinh ghim hình tròn
+📎 kẹp giấy
+🖇️ kẹp giấy được nối
+📏 thước thẳng cạnh kẻ toán
+📐 thước tam giác bộ kẻ
+✂️ kéo cắt dụng cụ
+🗃️ hộp đựng hồ sơ tệp thẻ
+🗄️ tủ hồ sơ tệp
+🗑️ sọt rác
+🔒 khóa đóng riêng tư
+🔓 mở khóa
+🔏 khóa với bút mực ngòi riêng tư
+🔐 khóa với chìa bảo mật đóng
+🔑 chìa khóa mật khẩu
+🗝️ chìa khóa cũ đầu mối
+🔨 búa dụng cụ sửa chữa
+🪓 rìu bổ đôi chặt chém gỗ nhỏ
+⛏️ búa chim dụng cụ khai mỏ
+⚒️ búa và chim dụng cụ
+🛠️ búa và cờ lê chìa vặn dụng cụ
+🗡️ dao găm nguy hiểm vũ khí
+⚔️ kiếm bắt chéo vũ khí
+💣 bom hài hước nguy hiểm nổ
+🪃 bumơrang australia bật lại boomerang dội thổ dân vũ khí
+🏹 cung tên hoàng đạo thủ mũi nhân mã
+🛡️ cái khiên vũ khí
+🪚 cưa mộc cắt dụng cụ gỗ xẻ thợ
+🔧 cờ lê chìa vặn dụng cụ
+🪛 tua vít bắt đầu phẳng dụng cụ
+🔩 đai ốc và bu lông dụng cụ
+⚙️ bánh răng dụng cụ
+🗜️ cái kẹp cặp dụng cụ nén
+⚖️ cân thăng bằng công lý cung hoàng đạo thiên bình
+🦯 gậy dò đường hỗ trợ tiếp cận khiếm thị mù
+🔗 mắt xích
+⛓️‍💥 xích bị đứt bẻ gãy còng tay làm tự do
+⛓️ dây xích
+🪝 móc bắt bẫy cái điểm bán hàng đường cong
+🧰 hộp dụng cụ cơ khí hòm thợ máy
+🧲 nam châm âm dương chữ u móng ngựa sức hút từ tính
+🪜 thang bậc leo trèo nấc
+🪏 xẻng đào lỗ thuổng xúc
+⚗️ bình chưng cất dụng cụ hóa học
+🧪 ống nghiệm hóa học khoa nhà phòng thí
+🧫 đĩa petri nhà sinh vật học nuôi cấy phòng thí nghiệm vi khuẩn
+🧬 adn di truyền gien nhà sinh vật học sự sống tiến hóa
+🔬 kính hiển vi dụng cụ khoa học vị thí nghiệm
+🔭 kính viễn vọng dụng cụ khoa học
+📡 ăng-ten vệ tinh đĩa
+💉 ống tiêm bệnh kim thuốc vắc-xin
+🩸 giọt máu chấn thương chu kỳ kinh nguyệt hiến thuốc y tế
+💊 viên thuốc bác sĩ bệnh vitamin
+🩹 băng dính dán y tế vết thương
+🩼 nạng đau gậy chống hỗ trợ di chuyển khuyết tật
+🩺 ống nghe bác sĩ tim y tế
+🩻 x-quang bác sĩ bộ xương y tế
+🚪 cửa sau trước
+🛗 thang máy kéo lên khả năng tiếp cận nhấc
+🪞 gương phản xạ ánh chiếu trang điểm
+🪟 cửa sổ không khí trong lành khung mở suốt xem
+🛏️ giường khách sạn ngủ
+🛋️ ghế dài và đèn đi văng khách sạn
+🪑 ghế chỗ ngồi
+🚽 bồn cầu bệ xí
+🪠 dụng cụ thông tắc hút lực cốc nhà vệ sinh thợ sửa ống nước
+🚿 vòi hoa sen nước
+🛁 bồn tắm
+🪤 bẫy chuột bẩy mồi pho mát
+🪒 dao cạo râu sắc
+🧴 chai sữa dưỡng da dầu gội kem chống nắng ẩm
+🧷 ghim băng chất thải tã
+🧹 cây chổi làm sạch phù thủy quét dọn
+🧺 cái giỏ dã ngoại giặt ủi trồng trọt
+🧻 cuộn giấy toilet vệ sinh
+🪣 xô thùng to
+🧼 xà phòng bánh tắm vệ sinh xát
+🫧 bong bóng dưới nước ợ hơi sạch sẽ xà phòng
+🪥 bàn chải răng nha khoa phòng tắm sạch sẽ vệ sinh
+🧽 bọt biển hấp thụ hút làm sạch vệ sinh xốp
+🧯 bình chữa cháy cứu hỏa dập tắt lửa
+🛒 xe mua hàng đẩy
+🚬 thuốc lá hút
+⚰️ quan tài cái chết
+🪦 bia mộ an nghỉ nghĩa địa trang
+⚱️ bình đựng tro cốt di cái chết tang lễ
+🧿 bùa may mắn nazar hạt mắt ác mê hoặc nhìn
+🪬 hamsa bùa hộ mệnh fatima mary miriam sự bảo vệ tay
+🗿 tượng moai bức khuôn mặt moyai
+🪧 bảng hiệu biển cọc phản đối thẻ thể hiện thông báo
+🪪 thẻ nhận dạng bảo mật căn cước công dân cccd chứng minh nhân cmnd giấy phép
+🏧 ký hiệu atm máy rút tiền ngân hàng tự động
+🚮 ký hiệu bỏ rác vào thùng xả
+🚰 nước uống được
+♿ biểu tượng xe lăn lối vào người khuyết tật
+🚹 nhà vệ sinh nam phòng wc
+🚺 nhà vệ sinh nữ phòng wc
+🚻 nhà vệ sinh phòng wc
+🚼 biểu tượng trẻ em thay đồ
+🚾 wc nhà vệ sinh nước phòng
+🛂 kiểm soát hộ chiếu
+🛃 hải quan
+🛄 nơi nhận hành lý
+🛅 hành lý bỏ quên tủ khóa
+⚠️ cảnh báo thận trọng
+🚸 qua đường cho trẻ em người đi bộ giao thông
+⛔ cấm vào giao thông không cho phép lối
+🚫 bị cấm không có lối vào
+🚳 cấm xe đạp bị nghiêm không
+🚭 cấm hút thuốc bị nghiêm không
+🚯 cấm xả rác bị nghiêm không
+🚱 nước không uống được dùng để
+🚷 cấm người đi bộ không cho phép có
+📵 cấm điện thoại di động không
+🔞 cấm người dưới 18 tuổi giới hạn độ mười tám vị thành niên
+☢️ phóng xạ ký hiệu
+☣️ nguy hiểm sinh học ký hiệu
+⬆️ mũi tên lên bắc chính hướng
+↗️ mũi tên lên bên phải đông bắc hướng nhiều
+➡️ mũi tên phải chính đông hướng
+↘️ mũi tên xuống bên phải đông nam hướng nhiều
+⬇️ mũi tên xuống chính hướng nam
+↙️ mũi tên xuống bên trái hướng nhiều tây nam
+⬅️ mũi tên trái chiều hướng chính tây
+↖️ mũi tên lên bên trái hướng nhiều tây bắc
+↕️ mũi tên lên xuống hai chiều hướng
+↔️ mũi tên trái phải hai chiều hướng
+↩️ mũi tên phải cong sang trái
+↪️ mũi tên trái cong sang phải
+⤴️ mũi tên phải cong lên
+⤵️ mũi tên phải cong xuống
+🔃 mũi tên thẳng đứng theo chiều kim đồng hồ tải lại
+🔄 nút mũi tên ngược chiều kim đồng hồ làm mới tua lại
+🔙 mũi tên back
+🔚 mũi tên end
+🔛 mũi tên on! dấu on
+🔜 mũi tên soon
+🔝 mũi tên top lên
+🛐 nơi thờ phụng tôn giáo sùng
+⚛️ biểu tượng nguyên tử người vô thần
+🕉️ om hindu tôn giáo
+✡️ ngôi sao sáu cánh david do thái người tôn giáo
+☸️ pháp luân bánh xe đạo phật giáo tôn
+☯️ âm dương đạo người theo tôn giáo
+✝️ thánh giá la-tinh chữ thập cơ đốc tôn giáo
+☦️ thập giá chính thống giáo cơ đốc tôn
+☪️ sao và trăng lưỡi liềm hồi giáo người theo đạo tôn
+☮️ biểu tượng hòa bình
+🕎 cây đèn menorah nến giá đỡ tôn giáo
+🔯 ngôi sao sáu cánh có dấu chấm may mắn
+🪯 biểu tượng khanda deg tegh fateh đức tin khalsa sikh giáo tôn
+♈ cung bạch dương chòm sao hoàng đạo cừu đực lá số tử vi
+♉ cung kim ngưu bò đực chòm sao hoàng đạo lá số tử vi
+♊ cung song tử hoàng đạo lá số vi sinh
+♋ cung cự giải con cua hoàng đạo lá số tử vi
+♌ cung sư tử hoàng đạo lá số vi
+♍ cung xử nữ hoàng đạo lá số tử vi
+♎ cung thiên bình cân đối công bằng hoàng đạo lá số tử vi
+♏ cung bọ cạp hoàng đạo lá số tử vi thiên yết
+♐ cung nhân mã hoàng đạo lá số tử vi người bắn
+♑ cung ma kết con dê hoàng đạo lá số tử vi
+♒ cung bảo bình hoàng đạo lá số tử vi người mang nước
+♓ cung song ngư con cá hoàng đạo lá số tử vi
+⛎ cung xà phu con rắn hoàng đạo người mang
+🔀 nút xáo trộn bài bắt chéo mũi tên
+🔁 nút lặp lại chiều kim đồng hồ mũi tên
+🔂 nút lặp lại một lần chiều kim đồng hồ mũi tên
+▶️ nút phát bên phải mũi tên tam giác
+⏩ nút tua đi nhanh kép mũi tên phía trước
+⏭️ nút bài tiếp theo cảnh mũi tên tam giác
+⏯️ nút phát hoặc tạm dừng bên phải mũi tên tam giác
+◀️ nút tua lại mũi tên tam giác trái
+⏪ nút tua lại nhanh kép mũi tên
+⏮️ nút bài trước cảnh mũi tên cuối cùng tam giác
+🔼 nút đi lên đỏ mũi tên
+⏫ nút lên nhanh kép mũi tên
+🔽 nút đi xuống đỏ mũi tên
+⏬ nút xuống nhanh kép mũi tên
+⏸️ nút tạm dừng dọc kép thanh
+⏹️ nút dừng hình vuông
+⏺️ nút ghi lại hình tròn
+⏏️ nút tháo
+🎦 rạp chiếu phim bộ máy ảnh quay
+🔅 nút mờ độ sáng thấp
+🔆 nút sáng độ
+📶 vạch ăng-ten di động điện thoại
+🛜 không dây băng thông rộng bộ định tuyến điện thoại minh hotspot internet kết nối mạng lan máy tính wifi
+📳 chế độ rung di động điện thoại
+📴 tắt điện thoại di động
+♀️ ký hiệu nữ phụ
+♂️ ký hiệu nam đàn ông
+⚧️ biểu tượng chuyển giới người
+✖️ dấu nhân × hủy x
+➕ cộng + dấu toán
+➖ trừ - − dấu toán
+➗ dấu chia ÷ toán
+🟰 dấu bằng đậm toán
+♾️ vô cực mãi toàn cầu tận
+‼️ hai dấu chấm than câu
+⁉️ dấu chấm than và hỏi câu
+❓ dấu chấm hỏi câu
+❔ dấu chấm hỏi màu trắng câu mờ
+❕ dấu chấm than màu trắng cảm thán mờ
+❗ dấu chấm than đỏ ! cảm thán
+〰️ dấu gạch ngang lượn sóng
+💱 đổi tiền ngân hàng tệ
+💲 ký hiệu đô la đậm tiền tệ
+⚕️ biểu tượng y tế cán bộ rắn thần học
+♻️ biểu tượng tái chế
+⚜️ hoa diên vĩ hiệp sĩ bách hợp
+🔱 biểu tượng đinh ba công cụ neo tàu
+📛 thẻ tên
+🔰 ký hiệu của nhật cho người mới bắt đầu hình v lá
+⭕ vòng tròn lớn đậm o
+✅ dấu chọn đậm màu trắng ✓ tích nút
+☑️ hộp kiểm có dấu chọn ✓ tích hoàn thành
+✔️ dấu chọn ✓ kiểm tích
+❌ dấu gạch chéo hủy nhân x
+❎ nút dấu gạch chéo nhân hình vuông
+➰ vòng lặp cong
+➿ vòng lặp đôi cong kép
+〽️ ký hiệu thay đổi luân phiên
+✳️ dấu hoa thị tám cánh
+✴️ ngôi sao tám cánh
+❇️ lấp lánh
+©️ bản quyền
+®️ đã đăng ký
+™️ nhãn hiệu dấu tm
+🫟 bắn tung tóe ngày lễ sơn tràn vết ố
+#️⃣ mũ phím: # phím
+*️⃣ mũ phím: * phím
+0️⃣ mũ phím: 0 không phím
+1️⃣ mũ phím: 1 một phím
+2️⃣ mũ phím: 2 hai phím
+3️⃣ mũ phím: 3 ba phím
+4️⃣ mũ phím: 4 bốn phím
+5️⃣ mũ phím: 5 phím năm
+6️⃣ mũ phím: 6 phím sáu
+7️⃣ mũ phím: 7 bảy phím
+8️⃣ mũ phím: 8 phím tám
+9️⃣ mũ phím: 9 chín phím
+🔟 mũ phím: 10 phím
+🔠 nhập chữ hoa la tinh abcd
+🔡 nhập chữ thường la tinh abcd
+🔢 nhập số 1234
+🔣 nhập biểu tượng 〒♪&%
+🔤 nhập chữ cái la tinh abc bảng
+🅰️ nút a (nhóm máu) nhóm máu
+🆎 nút ab (nhóm máu) nhóm máu
+🅱️ nút b (nhóm máu) nhóm máu
+🆑 nút cl
+🆒 nút cool mát
+🆓 nút free
+ℹ️ thông tin i
+🆔 nút id danh tính
+Ⓜ️ chữ m trong vòng tròn
+🆕 nút new mới
+🆖 nút ng
+🅾️ nút o (nhóm máu) nhóm máu
+🆗 nút ok
+🅿️ nút p đỗ xe
+🆘 nút sos trợ giúp
+🆙 nút up! dấu up
+🆚 nút vs đấu với
+🈁 nút tiếng nhật “tại đây” katakana
+🈂️ nút tiếng nhật “phí dịch vụ” katakana
+🈷️ nút tiếng nhật “số tiền hàng tháng” chữ tượng hình
+🈶 nút tiếng nhật “không miễn phí” chữ tượng hình
+🈯 nút tiếng nhật “đặt trước” chữ tượng hình
+🉐 nút tiếng nhật “mặc cả” chữ tượng hình
+🈹 nút tiếng nhật “giảm giá” chữ tượng hình
+🈚 nút tiếng nhật “miễn phí” chữ tượng hình
+🈲 nút tiếng nhật “bị cấm” chữ tượng hình
+🉑 nút tiếng nhật “có thể chấp nhận” chữ tượng hình
+🈸 nút tiếng nhật “đơn xin” chữ tượng hình
+🈴 nút tiếng nhật “vượt cấp” chữ tượng hình
+🈳 nút tiếng nhật “còn trống” chữ tượng hình
+㊗️ nút tiếng nhật “chúc mừng” "chúc mừng" bằng chữ tượng hình
+㊙️ nút tiếng nhật “bí mật” chữ tượng hình "bí mật"
+🈺 nút tiếng nhật “mở cửa kinh doanh” chữ tượng hình
+🈵 nút "hết phòng" bằng tiếng nhật “hết phòng” chữ tượng hình
+🔴 hình tròn màu đỏ học
+🟠 hình tròn màu cam da vòng
+🟡 hình tròn màu vàng vòng
+🟢 hình tròn màu xanh lá cây vòng lục
+🔵 hình tròn màu lam học
+🟣 hình tròn màu tím tía vòng
+🟤 hình tròn màu nâu vòng
+⚫ hình tròn màu đen học
+⚪ hình tròn màu trắng học
+🟥 hình vuông màu đỏ ô
+🟧 hình vuông màu cam da ô
+🟨 hình vuông màu vàng ô
+🟩 hình vuông màu xanh lá cây ô lục
+🟦 hình vuông màu xanh da trời lam ô
+🟪 hình vuông màu tím tía ô
+🟫 hình vuông màu nâu ô
+⬛ hình vuông lớn màu đen học
+⬜ hình vuông lớn màu trắng học
+◼️ hình vuông trung bình màu đen học
+◻️ hình vuông trung bình màu trắng học
+◾ hình vuông nhỏ vừa màu đen học
+◽ hình vuông nhỏ vừa màu trắng học
+▪️ hình vuông nhỏ màu đen học
+▫️ hình vuông nhỏ màu trắng học
+🔶 hình thoi lớn màu cam học
+🔷 hình thoi lớn màu lam học
+🔸 hình thoi nhỏ màu cam học
+🔹 hình thoi nhỏ màu lam học
+🔺 tam giác màu đỏ trỏ lên trên hình học
+🔻 tam giác màu đỏ trỏ xuống dưới hình học
+💠 hình thoi có dấu chấm bên trong hài hước học
+🔘 nút radio hình học
+🔳 nút hình vuông màu trắng học mờ
+🔲 nút hình vuông màu đen học
+🏁 cờ ô vuông ca rô chiến thắng cuộc đua thể thao
+🚩 cờ tam giác đánh dấu xây dựng
+🎌 cờ bắt chéo gạch kiểu nhật bản lễ kỷ niệm
+🏴 cờ đen vẫy
+🏳️ cờ trắng vẫy
+🏳️‍🌈 cờ cầu vồng chuyển giới đồng tính song
+🏳️‍⚧️ cờ màu xanh, hồng và trắng xanh người chuyển giới
+🏴‍☠️ cờ cướp biển bóc hải tặc jolly roger kho báu
+🇦🇨 cờ: đảo ascension cờ
+🇦🇩 cờ: andorra cờ
+🇦🇪 cờ: các tiểu vương quốc ả rập thống nhất cờ
+🇦🇫 cờ: afghanistan cờ
+🇦🇬 cờ: antigua và barbuda cờ
+🇦🇮 cờ: anguilla cờ
+🇦🇱 cờ: albania cờ
+🇦🇲 cờ: armenia cờ
+🇦🇴 cờ: angola cờ
+🇦🇶 cờ: nam cực cờ
+🇦🇷 cờ: argentina cờ
+🇦🇸 cờ: samoa thuộc mỹ cờ
+🇦🇹 cờ: áo cờ
+🇦🇺 cờ: úc cờ
+🇦🇼 cờ: aruba cờ
+🇦🇽 cờ: quần đảo åland cờ
+🇦🇿 cờ: azerbaijan cờ
+🇧🇦 cờ: bosnia và herzegovina cờ
+🇧🇧 cờ: barbados cờ
+🇧🇩 cờ: bangladesh cờ
+🇧🇪 cờ: bỉ cờ
+🇧🇫 cờ: burkina faso cờ
+🇧🇬 cờ: bulgaria cờ
+🇧🇭 cờ: bahrain cờ
+🇧🇮 cờ: burundi cờ
+🇧🇯 cờ: benin cờ
+🇧🇱 cờ: st. barthélemy cờ
+🇧🇲 cờ: bermuda cờ
+🇧🇳 cờ: brunei cờ
+🇧🇴 cờ: bolivia cờ
+🇧🇶 cờ: ca-ri-bê hà lan cờ
+🇧🇷 cờ: brazil cờ
+🇧🇸 cờ: bahamas cờ
+🇧🇹 cờ: bhutan cờ
+🇧🇻 cờ: đảo bouvet cờ
+🇧🇼 cờ: botswana cờ
+🇧🇾 cờ: belarus cờ
+🇧🇿 cờ: belize cờ
+🇨🇦 cờ: canada cờ
+🇨🇨 cờ: quần đảo cocos (keeling) cờ
+🇨🇩 cờ: congo - kinshasa cờ
+🇨🇫 cờ: cộng hòa trung phi cờ
+🇨🇬 cờ: congo - brazzaville cờ
+🇨🇭 cờ: thụy sĩ cờ
+🇨🇮 cờ: côte d’ivoire cờ
+🇨🇰 cờ: quần đảo cook cờ
+🇨🇱 cờ: chile cờ
+🇨🇲 cờ: cameroon cờ
+🇨🇳 cờ: trung quốc cờ
+🇨🇴 cờ: colombia cờ
+🇨🇵 cờ: đảo clipperton cờ
+🇨🇶 cờ: sark cờ
+🇨🇷 cờ: costa rica cờ
+🇨🇺 cờ: cuba cờ
+🇨🇻 cờ: cape verde cờ
+🇨🇼 cờ: curaçao cờ
+🇨🇽 cờ: đảo giáng sinh cờ
+🇨🇾 cờ: síp cờ
+🇨🇿 cờ: séc cờ
+🇩🇪 cờ: đức cờ
+🇩🇬 cờ: diego garcia cờ
+🇩🇯 cờ: djibouti cờ
+🇩🇰 cờ: đan mạch cờ
+🇩🇲 cờ: dominica cờ
+🇩🇴 cờ: cộng hòa dominica cờ
+🇩🇿 cờ: algeria cờ
+🇪🇦 cờ: ceuta và melilla cờ
+🇪🇨 cờ: ecuador cờ
+🇪🇪 cờ: estonia cờ
+🇪🇬 cờ: ai cập cờ
+🇪🇭 cờ: tây sahara cờ
+🇪🇷 cờ: eritrea cờ
+🇪🇸 cờ: tây ban nha cờ
+🇪🇹 cờ: ethiopia cờ
+🇪🇺 cờ: liên minh châu âu cờ
+🇫🇮 cờ: phần lan cờ
+🇫🇯 cờ: fiji cờ
+🇫🇰 cờ: quần đảo falkland cờ
+🇫🇲 cờ: micronesia cờ
+🇫🇴 cờ: quần đảo faroe cờ
+🇫🇷 cờ: pháp cờ
+🇬🇦 cờ: gabon cờ
+🇬🇧 cờ: vương quốc anh cờ
+🇬🇩 cờ: grenada cờ
+🇬🇪 cờ: georgia cờ
+🇬🇫 cờ: guiana thuộc pháp cờ
+🇬🇬 cờ: guernsey cờ
+🇬🇭 cờ: ghana cờ
+🇬🇮 cờ: gibraltar cờ
+🇬🇱 cờ: greenland cờ
+🇬🇲 cờ: gambia cờ
+🇬🇳 cờ: guinea cờ
+🇬🇵 cờ: guadeloupe cờ
+🇬🇶 cờ: guinea xích đạo cờ
+🇬🇷 cờ: hy lạp cờ
+🇬🇸 cờ: nam georgia & quần đảo sandwich cờ
+🇬🇹 cờ: guatemala cờ
+🇬🇺 cờ: guam cờ
+🇬🇼 cờ: guinea-bissau cờ
+🇬🇾 cờ: guyana cờ
+🇭🇰 cờ: đặc khu hành chính hồng kông, trung quốc cờ
+🇭🇲 cờ: quần đảo heard và mcdonald cờ
+🇭🇳 cờ: honduras cờ
+🇭🇷 cờ: croatia cờ
+🇭🇹 cờ: haiti cờ
+🇭🇺 cờ: hungary cờ
+🇮🇨 cờ: quần đảo canary cờ
+🇮🇩 cờ: indonesia cờ
+🇮🇪 cờ: ireland cờ
+🇮🇱 cờ: israel cờ
+🇮🇲 cờ: đảo man cờ
+🇮🇳 cờ: ấn độ cờ
+🇮🇴 cờ: lãnh thổ ấn độ dương thuộc anh cờ
+🇮🇶 cờ: iraq cờ
+🇮🇷 cờ: iran cờ
+🇮🇸 cờ: iceland cờ
+🇮🇹 cờ: italy cờ
+🇯🇪 cờ: jersey cờ
+🇯🇲 cờ: jamaica cờ
+🇯🇴 cờ: jordan cờ
+🇯🇵 cờ: nhật bản cờ
+🇰🇪 cờ: kenya cờ
+🇰🇬 cờ: kyrgyzstan cờ
+🇰🇭 cờ: campuchia cờ
+🇰🇮 cờ: kiribati cờ
+🇰🇲 cờ: comoros cờ
+🇰🇳 cờ: st. kitts và nevis cờ
+🇰🇵 cờ: triều tiên cờ
+🇰🇷 cờ: hàn quốc cờ
+🇰🇼 cờ: kuwait cờ
+🇰🇾 cờ: quần đảo cayman cờ
+🇰🇿 cờ: kazakhstan cờ
+🇱🇦 cờ: lào cờ
+🇱🇧 cờ: li-băng cờ
+🇱🇨 cờ: st. lucia cờ
+🇱🇮 cờ: liechtenstein cờ
+🇱🇰 cờ: sri lanka cờ
+🇱🇷 cờ: liberia cờ
+🇱🇸 cờ: lesotho cờ
+🇱🇹 cờ: litva cờ
+🇱🇺 cờ: luxembourg cờ
+🇱🇻 cờ: latvia cờ
+🇱🇾 cờ: libya cờ
+🇲🇦 cờ: ma-rốc cờ
+🇲🇨 cờ: monaco cờ
+🇲🇩 cờ: moldova cờ
+🇲🇪 cờ: montenegro cờ
+🇲🇫 cờ: st. martin cờ
+🇲🇬 cờ: madagascar cờ
+🇲🇭 cờ: quần đảo marshall cờ
+🇲🇰 cờ: bắc macedonia cờ
+🇲🇱 cờ: mali cờ
+🇲🇲 cờ: myanmar (miến điện) cờ
+🇲🇳 cờ: mông cổ cờ
+🇲🇴 cờ: đặc khu hành chính macao, trung quốc cờ
+🇲🇵 cờ: quần đảo bắc mariana cờ
+🇲🇶 cờ: martinique cờ
+🇲🇷 cờ: mauritania cờ
+🇲🇸 cờ: montserrat cờ
+🇲🇹 cờ: malta cờ
+🇲🇺 cờ: mauritius cờ
+🇲🇻 cờ: maldives cờ
+🇲🇼 cờ: malawi cờ
+🇲🇽 cờ: mexico cờ
+🇲🇾 cờ: malaysia cờ
+🇲🇿 cờ: mozambique cờ
+🇳🇦 cờ: namibia cờ
+🇳🇨 cờ: new caledonia cờ
+🇳🇪 cờ: niger cờ
+🇳🇫 cờ: đảo norfolk cờ
+🇳🇬 cờ: nigeria cờ
+🇳🇮 cờ: nicaragua cờ
+🇳🇱 cờ: hà lan cờ
+🇳🇴 cờ: na uy cờ
+🇳🇵 cờ: nepal cờ
+🇳🇷 cờ: nauru cờ
+🇳🇺 cờ: niue cờ
+🇳🇿 cờ: new zealand cờ
+🇴🇲 cờ: oman cờ
+🇵🇦 cờ: panama cờ
+🇵🇪 cờ: peru cờ
+🇵🇫 cờ: polynesia thuộc pháp cờ
+🇵🇬 cờ: papua new guinea cờ
+🇵🇭 cờ: philippines cờ
+🇵🇰 cờ: pakistan cờ
+🇵🇱 cờ: ba lan cờ
+🇵🇲 cờ: saint pierre và miquelon cờ
+🇵🇳 cờ: quần đảo pitcairn cờ
+🇵🇷 cờ: puerto rico cờ
+🇵🇸 cờ: lãnh thổ palestine cờ
+🇵🇹 cờ: bồ đào nha cờ
+🇵🇼 cờ: palau cờ
+🇵🇾 cờ: paraguay cờ
+🇶🇦 cờ: qatar cờ
+🇷🇪 cờ: réunion cờ
+🇷🇴 cờ: romania cờ
+🇷🇸 cờ: serbia cờ
+🇷🇺 cờ: nga cờ
+🇷🇼 cờ: rwanda cờ
+🇸🇦 cờ: ả rập xê-út cờ
+🇸🇧 cờ: quần đảo solomon cờ
+🇸🇨 cờ: seychelles cờ
+🇸🇩 cờ: sudan cờ
+🇸🇪 cờ: thụy điển cờ
+🇸🇬 cờ: singapore cờ
+🇸🇭 cờ: st. helena cờ
+🇸🇮 cờ: slovenia cờ
+🇸🇯 cờ: svalbard và jan mayen cờ
+🇸🇰 cờ: slovakia cờ
+🇸🇱 cờ: sierra leone cờ
+🇸🇲 cờ: san marino cờ
+🇸🇳 cờ: senegal cờ
+🇸🇴 cờ: somalia cờ
+🇸🇷 cờ: suriname cờ
+🇸🇸 cờ: nam sudan cờ
+🇸🇹 cờ: são tomé và príncipe cờ
+🇸🇻 cờ: el salvador cờ
+🇸🇽 cờ: sint maarten cờ
+🇸🇾 cờ: syria cờ
+🇸🇿 cờ: eswatini cờ
+🇹🇦 cờ: tristan da cunha cờ
+🇹🇨 cờ: quần đảo turks và caicos cờ
+🇹🇩 cờ: chad cờ
+🇹🇫 cờ: lãnh thổ phía nam thuộc pháp cờ
+🇹🇬 cờ: togo cờ
+🇹🇭 cờ: thái lan cờ
+🇹🇯 cờ: tajikistan cờ
+🇹🇰 cờ: tokelau cờ
+🇹🇱 cờ: timor-leste cờ
+🇹🇲 cờ: turkmenistan cờ
+🇹🇳 cờ: tunisia cờ
+🇹🇴 cờ: tonga cờ
+🇹🇷 cờ: thổ nhĩ kỳ cờ
+🇹🇹 cờ: trinidad và tobago cờ
+🇹🇻 cờ: tuvalu cờ
+🇹🇼 cờ: đài loan cờ
+🇹🇿 cờ: tanzania cờ
+🇺🇦 cờ: ukraina cờ
+🇺🇬 cờ: uganda cờ
+🇺🇲 cờ: các tiểu đảo xa của hoa kỳ cờ
+🇺🇳 cờ: liên hợp quốc cờ
+🇺🇸 cờ: hoa kỳ cờ
+🇺🇾 cờ: uruguay cờ
+🇺🇿 cờ: uzbekistan cờ
+🇻🇦 cờ: thành vatican cờ
+🇻🇨 cờ: st. vincent và grenadines cờ
+🇻🇪 cờ: venezuela cờ
+🇻🇬 cờ: quần đảo virgin thuộc anh cờ
+🇻🇮 cờ: quần đảo virgin thuộc hoa kỳ cờ
+🇻🇳 cờ: việt nam cờ
+🇻🇺 cờ: vanuatu cờ
+🇼🇫 cờ: wallis và futuna cờ
+🇼🇸 cờ: samoa cờ
+🇽🇰 cờ: kosovo cờ
+🇾🇪 cờ: yemen cờ
+🇾🇹 cờ: mayotte cờ
+🇿🇦 cờ: nam phi cờ
+🇿🇲 cờ: zambia cờ
+🇿🇼 cờ: zimbabwe cờ
+🏴󠁧󠁢󠁥󠁮󠁧󠁿 cờ: anh quốc cờ
+🏴󠁧󠁢󠁳󠁣󠁴󠁿 cờ: scotland cờ
+🏴󠁧󠁢󠁷󠁬󠁳󠁿 cờ: xứ wales cờ

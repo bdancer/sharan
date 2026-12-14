@@ -1,0 +1,7 @@
+[Unit]
+Description=Sharan: looks for updates of our own packages
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/sharan/helper daily
+Nice=10

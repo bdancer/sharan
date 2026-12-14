@@ -1,0 +1,10 @@
+# In a session with the original interface: gives the ambience its own colors back.
+[Unit]
+Description=Sharan: puts the colors of the ambience back
+After=dbus.socket
+Before=lipstick.service
+ConditionPathExists=!/run/sharan
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/sharan/helper tidy
