@@ -33,7 +33,10 @@ SCREENS = {
         )
     },
     "switches": REPO / "home/build/pictures/controls.png",  # of "check.py look": with networks
-    **{n: RAW / f"{n}.png" for n in ("tabs", "website", "shield", "settings", "settings-looks", "settings-battery")},
+    **{
+        n: RAW / f"{n}.png"
+        for n in ("tabs", "website", "shield", "youtube", "settings", "settings-looks", "settings-battery")
+    },
     **{
         n: RAW / f"{n}.png"
         for n in (
@@ -43,8 +46,9 @@ SCREENS = {
             "photos",
             "viewer",
             "albums",
-            "keyboard-words",
-            "keyboard-emoji",
+            "keyboard-search",
+            "keyboard-typed",
+            "keyboard-bulgarian",
         )
     },
 }
@@ -95,8 +99,8 @@ ALL = {
         HERE,
     ),
     "settings": (three("settings-battery", "settings", "settings-looks"), HERE),
-    "keyboard": (stage([("keyboard-emoji", 880, 530, 520), ("keyboard-words", 880, 1070, 520)], (1600, 1040)), HERE),
-    "browser": (three("tabs", "website", "shield"), HERE, BROWSER / "docs"),
+    "keyboard": (three("keyboard-search", "keyboard-typed", "keyboard-bulgarian"), HERE),
+    "browser": (three("tabs", "website", "youtube"), HERE, BROWSER / "docs"),
     "camera": (three("video", "photo", "pro"), HERE, CAMERA / "docs"),
     "gallery": (three("photos", "viewer", "albums"), HERE, GALLERY / "docs"),
     "apps": (three("photos", "website", "photo"), HERE),

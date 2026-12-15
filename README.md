@@ -39,7 +39,7 @@ Your apps in front of you, and nothing to learn first.
 
 **A keyboard of its own.** Words to choose from as you type, emoji with search, 56 layouts, and keys in the colors of your theme.
 
-<img src="design/readme/keyboard.png" width="880" alt="Emoji, and letters with three words to choose from">
+<img src="design/readme/keyboard.png" width="880" alt="A YouTube search, emoji in Google Translate and a Google search in Bulgarian, each with three words to choose from">
 
 [**Keyboard**](home#the-keyboard)
 
