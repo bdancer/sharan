@@ -32,7 +32,8 @@ def main(rpms, out):
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as tar:
         for f in sorted(rpms.glob("*-*-*.rpm")):
-            data = sign.signed(f.read_bytes())
+            # one that is on the website already stays as it is there: a new signature would make it another file
+            data = f.read_bytes() if sign.whose(f) == sign.FINGERPRINT else sign.signed(f.read_bytes())
             t = tarfile.TarInfo(f.name)
             t.size, t.mtime = len(data), int(f.stat().st_mtime)
             tar.addfile(t, io.BytesIO(data))

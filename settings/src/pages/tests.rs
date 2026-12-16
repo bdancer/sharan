@@ -185,7 +185,7 @@ fn own_keyboard() {
     assert!(has(&p, "Comma Key"));
     p.set(&format!("file {}", system::LAYOUTS), "''").unwrap(); // not installed
     assert!(!has(&p, "Sharan Keyboard") && !has(&p, "Comma Key") && has(&p, "Text Prediction and More"));
-    for (title, first) in [("Comma Key", true), ("Number Row", false), ("Correct Words on Space", false), ("Key Vibration", true)] {
+    for (title, first) in [("Comma Key", true), ("Number Row", false), ("Correct Words on Space", false)] {
         let p = Phone::demo();
         for want in [first, !first, first] {
             let rows = Page::Keyboards.rows(&p, "");
@@ -196,6 +196,33 @@ fn own_keyboard() {
         }
         assert!(titles(&p).contains(&"Long".to_owned()));
     }
+    // the keyboard on its side: across the whole width until another is chosen
+    let p = Phone::demo();
+    let on = |p: &Phone| -> Vec<String> {
+        let rows = Page::Keyboards.rows(p, "");
+        rows.into_iter()
+            .filter_map(|i| if let Item::Row(Row { title, kind: Kind::Choice(true, _), .. }) = i { Some(title) } else { None })
+            .collect()
+    };
+    assert!(on(&p).contains(&"Full Width".to_owned()));
+    for (title, value) in [("Split", "split"), ("Floating Halves", "float"), ("Full Width", "full")] {
+        let rows = Page::Keyboards.rows(&p, "");
+        let row = rows.iter().find_map(|i| if let Item::Row(r) = i { (r.title == title).then_some(r) } else { None });
+        let Some(Row { kind: Kind::Choice(false, act), .. }) = row else { panic!("no {title}") };
+        act.run(&p).unwrap();
+        assert_eq!(p.setting("/apps/phone-keyboard/landscape").text(), value);
+        assert!(on(&p).contains(&title.to_owned()), "{title}");
+    }
+    // key vibration: Light until another is chosen, and Off for whoever had switched the old "vibrate" off
+    assert!(on(&p).contains(&"Light".to_owned()));
+    let rows = Page::Keyboards.rows(&p, "");
+    let row = rows.iter().find_map(|i| if let Item::Row(r) = i { (r.title == "Strong").then_some(r) } else { None });
+    let Some(Row { kind: Kind::Choice(false, act), .. }) = row else { panic!("no Strong") };
+    act.run(&p).unwrap();
+    assert_eq!(p.setting("/apps/phone-keyboard/vibration").text(), "strong");
+    let p = Phone::demo();
+    p.set("/apps/phone-keyboard/vibrate", "false").unwrap();
+    assert!(on(&p).contains(&"Off".to_owned()));
 }
 
 /// Every other word that finds a row belongs to one that is there.

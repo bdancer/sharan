@@ -1,5 +1,6 @@
 import QtQuick 2.6
 import org.nemomobile.lipstick 0.1
+import Nemo.Configuration 1.0
 
 // The window of an app. Swiping up from the bottom edge shrinks it under the finger: home, or its card when the finger pauses.
 Item {
@@ -21,7 +22,12 @@ Item {
     property int turn                               // what its picture is drawn for: the old one stays until the program has drawn the new one
     readonly property bool whole: !!app && app.readValue("X-Sharan-Full-Screen") === "true"
     readonly property size room: wanted % 180 ? Qt.size(height - hole(wanted), width - keyboard) : Qt.size(width, height - hole(wanted) - keyboard)
-    function hole(turn) { return whole && !turn || turn === 180 ? 0 : look.cutout }
+    function hole(turn) { return whole || turn === 180 ? 0 : look.cutout }
+    // A program with the whole screen keeps clear of the camera hole itself: it is told how far it is turned, so that it knows
+    // which edge the hole is on
+    ConfigurationValue { id: told; key: "/sharan/turn" }
+    readonly property int tell: shown && whole && turnedByUs ? turn : -1
+    onTellChanged: if (tell >= 0) told.value = tell
     onWantedChanged: { late.restart(); follow() }
     function follow() { if (!window || turn % 180 === wanted % 180 || window.width > window.height === (wanted % 180 === 90)) turn = wanted }
     Connections { target: frame.window; onWidthChanged: frame.follow(); onHeightChanged: frame.follow() }

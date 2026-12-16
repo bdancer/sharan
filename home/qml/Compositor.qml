@@ -48,7 +48,7 @@ Compositor {
 
     function take(window) {
         // the cards show the windows themselves. A cover that comes after its app's window lies in it, like a menu
-        if (!window.isInProcess && window.category === "cover") { window.visible = false; return }
+        if (isCover(window)) { window.visible = false; return }
         if (!window.isInProcess && window.parent && window.parent.isInProcess !== undefined) return    // a menu of a window: it stays there
         var id = window.windowId
         if (window.isInProcess) {
@@ -68,13 +68,18 @@ Compositor {
         }
     }
     function stacks() { return [keyboards, notices, dialogs, alarms, last] }
+    // Its category may come after the window does (the Phone app's): the title Silica gives every cover tells it too
+    function isCover(window) { return !window.isInProcess && (window.category === "cover" || window.title === "_CoverWindow") }
+    function drop(window) { var id = window.windowId; windows.drop(id); stacks().forEach(function (s) { s.drop(id) }) }
     onWindowAdded: {
         take(window)
+        // a cover taken for a window before its title came lay over its app and took the taps meant for it
+        if (!window.isInProcess) window.titleChanged.connect(function () { if (isCover(window)) { drop(window); window.visible = false } })
         // Lipstick tells only once that a window is there. One that is hidden and shown again, as the keyboard each time, is told by its surface
         if (!window.isInProcess && window.surface) window.surface.mapped.connect(function () { root.again(window) })
     }
-    onWindowRemoved: { var id = window.windowId; windows.drop(id); stacks().forEach(function (s) { s.drop(id) }) }
-    onWindowHidden: { var id = window.windowId; windows.drop(id); stacks().forEach(function (s) { s.drop(id) }) }
+    onWindowRemoved: drop(window)
+    onWindowHidden: drop(window)
     // A program that shows its window again may only raise it: it was taken away when it was lowered or hidden
     onWindowRaised: again(window)
     function again(window) {

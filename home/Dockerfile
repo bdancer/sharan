@@ -16,3 +16,5 @@ COPY gl /sdk/i486/usr/lib/dri
 RUN dnf -y -q install gdb wayland-devel && dnf clean all
 # {fmt} 11.2.0 (MIT), only its headers
 COPY fmt /opt/fmt
+# CMake and Ninja build the home screen, see CMakeLists.txt
+RUN dnf -y -q install cmake ninja-build && dnf clean all

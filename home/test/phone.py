@@ -409,7 +409,8 @@ class Watched(Phone):
 
 
 class Typing(Phone):
-    around: ClassVar = {"QT_IM_MODULE": "Maliit"}
+    # Sharan.Keyboard, see src/region.cpp, which the package puts below /usr/lib64/qt5/qml
+    around: ClassVar = {"QT_IM_MODULE": "Maliit", "QML2_IMPORT_PATH": "/w/home/test/qml:/w/home/build/i486-test/qml"}
 
 
 def keyboard(out, say, finding, parts):

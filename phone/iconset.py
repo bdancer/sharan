@@ -199,9 +199,9 @@ def draw(name, svg, size, scale, wide=0):
 def sky(kind, light):
     """The pictures of the weather, our own: 32 x 32. "light" is the darker set for a light page; on the wallpaper it is always the other one."""
     pale, grey, moon, flake, rain, sun = (
-        (("#9AA6B4", "#6E7A88"), ("#7C8794", "#56606B"), "#7E8899", "#5E6A78", "#1F7AE0", "#F09A00")
+        (("#9AA6B4", "#6E7A88"), ("#7C8794", "#56606B"), "#D9A21B", "#5E6A78", "#1F7AE0", "#F09A00")
         if light
-        else (("#fff", "#C9D1DB"), ("#C3CAD3", "#8B95A1"), "#D9DDE6", "#fff", "#4FA3FF", "#FFC53D")
+        else (("#fff", "#C9D1DB"), ("#C3CAD3", "#8B95A1"), "#FFE8A3", "#fff", "#4FA3FF", "#FFC53D")
     )
 
     def cloud(fill, x, y, w):
@@ -221,11 +221,13 @@ def sky(kind, light):
         )
         return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{sun}"/><path d="{rays}" stroke="{sun}" stroke-width="{r * 0.42}" stroke-linecap="round"/>'
 
-    def crescent(x, y, r):
-        return (
-            f'<mask id="m"><path fill="#fff" d="M0 0h32v32H0z"/><circle cx="{x + r * 0.55}" cy="{y - r * 0.45}" r="{r * 0.85}"/></mask>'
-            f'<circle cx="{x}" cy="{y}" r="{r}" fill="{moon}" mask="url(#m)"/>'
-        )
+    def phase(x, y, r):
+        """The moon as it is tonight, "-0" new to "-15", "-8" full: the lit part, and the rest of it faintly."""
+        p = int(kind.split("-")[1]) / 16
+        k = cos(2 * pi * p)  # 1 new, -1 full
+        right = p < 0.5  # it grows on the right
+        lit = f"M{x} {y - r}A{r} {r} 0 0 {int(right)} {x} {y + r}A{abs(k) * r} {r} 0 0 {int((k > 0) != right)} {x} {y - r}z"
+        return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{moon}" opacity=".22"/><path d="{lit}" fill="{moon}"/>'
 
     def drops(n):
         return f'<path d="{"".join(f"M{6 + i * 6.5} 22.5l-2.5 7" for i in range(n))}" stroke="{rain}" stroke-width="2.6" stroke-linecap="round"/>'
@@ -240,9 +242,9 @@ def sky(kind, light):
 
     body = {
         "clear": lambda: shine(16, 16, 7),
-        "night": lambda: crescent(15, 16, 11),
+        "night": lambda: phase(16, 16, 11),
         "partly": lambda: shine(12, 11, 5.5) + cloud("c", 6, 10, 25),
-        "partlynight": lambda: crescent(12, 10, 8) + cloud("c", 6, 10, 25),
+        "partlynight": lambda: phase(12, 10, 7.5) + cloud("c", 6, 10, 25),
         "cloudy": lambda: cloud("d", 1, 5, 21) + cloud("c", 5, 10, 26),
         "fog": lambda: (
             cloud("d", 4, 1, 25)
@@ -252,7 +254,7 @@ def sky(kind, light):
         "rain": lambda: cloud("c", 4, 2, 24) + drops(3),
         "snow": lambda: cloud("c", 4, 0, 23) + flakes(),
         "storm": lambda: cloud("d", 4, 2, 24) + '<path fill="#FFD23F" d="M12.5 15 5.5 25h5L7.5 32 17 21h-5l3.5-6z"/>',
-    }[kind]()
+    }[kind.split("-")[0]]()
     shades = "".join(
         f'<linearGradient id="{n}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="4" y2="26"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>'
         for n, (a, b) in (("c", pale), ("d", grey))
@@ -260,7 +262,9 @@ def sky(kind, light):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.2 -1.2 34.4 34.4"><defs>{shades}</defs>{body}</svg>'
 
 
-SKY = ["clear", "night", "partly", "partlynight", "cloudy", "fog", "drizzle", "rain", "snow", "storm"]
+SKY = ["clear", "partly", "cloudy", "fog", "drizzle", "rain", "snow", "storm"] + [
+    f"{n}-{i}" for n in ("night", "partlynight") for i in range(16)
+]
 
 
 def main(tabler=None):

@@ -259,14 +259,14 @@ def phone(new, works):
         working(v, user, check, original)
 
     # what the phone's user may start (sharan.rules), with the phone's own polkit
-    said = user("systemctl --no-ask-password start sharan-do@check.service; echo code $?")
+    said = user("systemctl --no-ask-password start sharan@check.service; echo code $?")
     check("the phone's user may look for updates", said.endswith("code 0"), said)
     check(
         "the list came from our address",
         (said := v.run("grep -c . /var/lib/sharan/latest; cat /run/sharan.json")).startswith("4"),
         said,
     )
-    said = user("systemctl --no-ask-password start sharan-do@boot.service; echo code $?")
+    said = user("systemctl --no-ask-password start sharan@boot.service; echo code $?")
     check("and may start nothing else of the helper", not said.endswith("code 0"), said)
     said = user("sharan skin on")
     check(
@@ -288,7 +288,7 @@ def phone(new, works):
         "curl -sf https://sailfish.bnblab.io/$(grep '^sharan-camera ' /var/lib/sharan/latest | cut -d' ' -f5) -o /root/c.rpm && rpm -U --test /root/c.rpm 2>&1",
         300,
     )
-    said = user("systemctl --no-ask-password start sharan-do@get-sharan-camera.service; echo code $?", 600)
+    said = user("systemctl --no-ask-password start sharan@get-sharan-camera.service; echo code $?", 600)
     is_now = v.run("rpm -q sharan-camera; cat /run/sharan.json")
     if "is needed by" in lacks:
         print(f"this machine lacks what the Camera asks for, so the phone's rpm refuses it:\n{lacks}", flush=True)

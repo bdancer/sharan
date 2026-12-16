@@ -196,6 +196,9 @@ pub struct List<A> {
     scroll: f32,
     speed: f32,
     last: i64,
+    /// Where the finger wants the list, and when: drawn as it was two refreshes before the picture is seen, so that it
+    /// moves evenly however the touches fall between the pictures.
+    pull: Vec<(i64, f32)>,
     /// There is a page to go back to.
     pub back: bool,
     /// A field for searching stays at the bottom; its text is named "search".
@@ -222,6 +225,7 @@ impl<A: Clone + PartialEq> List<A> {
             size: (0.0, 0.0),
             bottom: 0.0,
             scroll: 0.0,
+            pull: Vec::new(),
             speed: 0.0,
             last: 0,
             back: true,
@@ -367,7 +371,19 @@ impl<A: Clone + PartialEq> List<A> {
 
     /// Draws the page `x` units away from its place. True: something is moving.
     pub fn draw(&mut self, c: &mut Canvas, x: f32) -> bool {
-        let t = now();
+        let t = crate::frame_time();
+        if let Some(&(last, to)) = self.pull.last() {
+            let at = t - 2 * 1_000_000_000 / 90; // the picture is drawn up to two refreshes before it is seen
+            let i = self.pull.partition_point(|p| p.0 <= at);
+            self.scroll = match (i.checked_sub(1).map(|j| self.pull[j]), self.pull.get(i)) {
+                (Some(a), Some(b)) => a.1 + (b.1 - a.1) * ((at - a.0) as f32 / (b.0 - a.0).max(1) as f32),
+                (None, Some(b)) => b.1,
+                _ => to,
+            };
+            if at > last {
+                self.pull.clear();
+            }
+        }
         if self.size != (c.w, c.h) {
             self.place(c);
         }
@@ -387,6 +403,9 @@ impl<A: Clone + PartialEq> List<A> {
                 self.scroll = self.scroll.max(p.y + p.h - (c.h - covered - 16.0)).clamp(0.0, most);
             }
         }
+        // drawn on whole pixels: letters always are, cards and lines are not, and between pixels they would shake apart
+        let exact = self.scroll;
+        self.scroll = (exact * c.scale).round() / c.scale;
         let k = theme();
         let whole = c.whole();
         c.rect(Rect { x: whole.x + x, ..whole }, 0.0, k.page);
@@ -439,7 +458,8 @@ impl<A: Clone + PartialEq> List<A> {
             self.draw_text(c, "search", hint, Keys::Words, Rect { x: r.x + 26.0, w: r.w - 26.0, ..r }, &k);
         }
         let waits = self.press.is_some_and(|p| ms(t - p.3) < PRESS_MS);
-        self.speed != 0.0 || self.covered.moving(t) || self.flip.is_some_and(|f| f.1.moving(t)) || waits
+        self.scroll = exact;
+        self.speed != 0.0 || !self.pull.is_empty() || self.covered.moving(t) || self.flip.is_some_and(|f| f.1.moving(t)) || waits
     }
     fn draw_item(&self, c: &mut Canvas, i: usize, (x, w): (f32, f32), k: &Theme, t: i64) {
         let p = &self.places[i];
@@ -674,7 +694,12 @@ impl<A: Clone + PartialEq> List<A> {
                 }
                 self.press = None;
                 let Some((i, was)) = self.slide else {
-                    self.scroll -= dy;
+                    let most = self.most(self.covered.value(now()));
+                    let from = self.pull.last().map_or(self.scroll, |p| p.1);
+                    self.pull.push((now(), (from - dy).clamp(0.0, most)));
+                    if self.pull.len() > 16 {
+                        self.pull.remove(0);
+                    }
                     return None;
                 };
                 let (line, Some(Kind::Slide(_, steps, a))) = (self.line(i, c.w)?, self.kind(i)) else { return None };
@@ -688,6 +713,7 @@ impl<A: Clone + PartialEq> List<A> {
                     let Some(Kind::Slide(_, _, a)) = self.kind(i).cloned() else { return None };
                     return Some(self.let_go(i, at, a));
                 }
+                self.pull.clear(); // it glides on from where it is seen
                 self.speed = if vy.abs() > 40.0 { vy } else { 0.0 };
                 None
             }
@@ -752,7 +778,10 @@ fn draw_card(c: &mut Canvas, r: Rect, (first, last): (bool, bool), color: Color)
         return c.rect(r, CORNER, color);
     }
     let (head, foot) = (if first { CORNER } else { 0.0 }, if last { CORNER } else { 0.0 });
-    c.rect(Rect::new(r.x, r.y + head, r.w, r.h - head - foot), 0.0, color);
+    // a row reaches a unit under the next one: two soft edges that meet between pixels (while scrolling) would leave a
+    // darker line across the card
+    let under = if last { 0.0 } else { 1.0 };
+    c.rect(Rect::new(r.x, r.y + head, r.w, r.h - head - foot + under), 0.0, color);
     let round = Rect { h: 2.0 * CORNER, ..r };
     if first {
         c.rect(round, CORNER, color);

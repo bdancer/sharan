@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Look in Original Apps: Sharan for Sailfish OS</title>
+<meta name="description" content="Sharan's colors and shapes in the phone's own apps on Sailfish OS, without changing a file of the system, and off until you turn it on.">
+<meta property="og:title" content="Sharan's Look in the Original Apps of Sailfish OS">
+<meta property="og:description" content="Sharan's colors and shapes in the phone's own apps, without changing a file of the system, and off until you turn it on.">
+<meta property="og:image" content="https://sailfish.bnblab.io/hero.webp">
+<link rel="icon" href="sharan.png">
+<link rel="stylesheet" href="guide.css">
+<main>
+<nav aria-label="Sections"><a class="brand" href="./"><img src="sharan.png" alt="">Sharan</a><span class="now">Features</span><button class="menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><div class="list"><a href="home.html" aria-current="true">Features</a><a href="install.html">Install</a></div></nav>
+<header><img src="sharan.png" alt=""><div><h1>Look in Original Apps</h1><p>Sharan's colors and shapes in the phone's own apps, for Sailfish OS.</p></div></header>
+<div class="pages"><a href="home.html">Home Screen</a><a href="keyboard.html">Keyboard</a><a href="browser.html">Browser</a><a href="camera.html">Camera</a><a href="gallery.html">Gallery</a><a href="settings.html">Settings</a><a href="look.html" aria-current="true">Look in Original Apps</a></div>
+<p class="lead">The apps that came with your phone get the same theme, rows and buttons as Sharan's own. It is off until you turn it on, and it works with Sharan's home screen or without it.</p>
+
+<h2 id="apps">Which Apps</h2>
+<ul class="points cols">
+<li>Phone and calls</li>
+<li>Messages</li>
+<li>People</li>
+<li>Email</li>
+<li>Calendar</li>
+<li>Clock</li>
+<li>Notes</li>
+<li>Weather</li>
+<li>Calculator</li>
+<li>Media Player</li>
+<li>Recorder</li>
+<li>Documents</li>
+<li>Gallery</li>
+<li>Browser</li>
+<li>Store</li>
+<li>Terminal</li>
+<li>The original Settings</li>
+<li>The phone's questions: permissions, the security code, Bluetooth, files received, Android apps</li>
+</ul>
+<p>Without Sharan's own home screen, the phone's original home screen takes Sharan's look too.</p>
+
+<h2 id="safe">How It Stays Safe</h2>
+<ul class="points">
+<li><b>No file of the system is changed.</b> Sharan brings no copy of those apps, only its own changes to them. When your session starts, the phone makes the new look from its own files and shows it over the originals, for your session only.</li>
+<li><b>It checks every file first.</b> The look is made for one exact version of Sailfish OS. On any other version, or when a single file differs, it says so and changes nothing.</li>
+<li><b>After a system update</b> the apps simply show as they are, until a look for the new version comes.</li>
+<li><b>It watches itself.</b> If the home screen with the look doesn't start, freezes or keeps ending, the original comes back by itself, after any call is over. Sharan Settings says why.</li>
+<li><b>Off is off.</b> Turning it off, or removing Sharan, brings every app back as it was.</li>
+</ul>
+
+<h2 id="on-off">On and Off</h2>
+<p>In <b>Sharan Settings</b>, tap <b>Sharan</b> and turn on <b>Look in Original Apps</b>. Or type this in the Terminal, as the phone's user, without <kbd>devel-su</kbd>:</p>
+<pre class="cmd"><code>sharan skin on</code>
+<code>sharan skin off</code>
+<code>sharan skin status</code></pre>
+<p>Turning it on or off starts your session again: open apps close, and the screen is black for some seconds. <a href="install.html#commands">All commands</a></p>
+
+<footer><p>For Sailfish OS 5.2. Tested on the Jolla Phone (2026) only. Sharan is an independent project, not made or supported by the maker of Sailfish OS. Questions and faults: <a href="https://github.com/bdancer/sharan/issues">the issues page</a>.</p></footer>
+</main>
+<script>
+// on a phone the links are behind the Menu button
+var bar = document.querySelector("nav"), menu = bar.querySelector(".menu")
+menu.onclick = function () { menu.setAttribute("aria-expanded", bar.classList.toggle("open")) }
+// a command goes on in the next line between two words only, never inside one
+Array.prototype.forEach.call(document.querySelectorAll("pre.cmd code"), function (c) { c.innerHTML = c.innerHTML.split(" ").map(function (w) { return "<span>" + w + "</span>" }).join(" ") })
+</script>
+</html>

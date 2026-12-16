@@ -1,10 +1,11 @@
 //! The photo library: what is there (`index`), its pictures (`load`, `decode`),
-//! favorites and albums (`store`) and Recently Deleted (`trash`). No interface code.
+//! favorites and albums (`store`), edits (`edits`) and Recently Deleted (`trash`). No interface code.
 //!
 //! The user's files are only read. `trash` alone moves a photo, and removes it in two places: `Trash::remove` and
-//! `trash::look`.
+//! `trash::look`. `edits` only writes new files: a saved copy beside the photo, and what is shared.
 #![cfg(target_os = "linux")]
 pub mod decode;
+pub mod edits;
 pub mod index;
 pub mod load;
 pub mod store;

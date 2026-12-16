@@ -51,13 +51,17 @@ int main(int argc, char **argv)
         QTimer::singleShot(life, &app, &QCoreApplication::quit);
     // as the phone's own apps: a small window that belongs to the first one and comes after it
     QQuickView cover;
-    if (words.contains(QStringLiteral("--cover"))) {
+    // the Phone app's says what it is only later: its title, the one Silica gives every cover, is there before
+    const bool late = words.contains(QStringLiteral("--late-cover"));
+    if (late || words.contains(QStringLiteral("--cover"))) {
         cover.setColor(Qt::red);
         cover.setTransientParent(&view);
+        cover.setTitle(QStringLiteral("_CoverWindow"));
         cover.resize(276, 374);
         cover.create();
-        QGuiApplication::platformNativeInterface()->setWindowProperty(cover.handle(), QStringLiteral("CATEGORY"),
-                                                                      QStringLiteral("cover"));
+        if (!late)
+            QGuiApplication::platformNativeInterface()->setWindowProperty(cover.handle(), QStringLiteral("CATEGORY"),
+                                                                          QStringLiteral("cover"));
         QTimer::singleShot(500, &cover, [&cover] { cover.setVisible(true); });
     }
     // as the keyboard: hidden and shown again, and nothing else

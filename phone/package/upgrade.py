@@ -5,7 +5,8 @@ for the phone's processor (the same rpm, shell and su as on the phone), with a m
 systemd, the buses and the network that write down what they were asked. The versions that people have (0.2.0-1, the public
 one and the one with Sharan's look) are installed and switched on, then updated to the new package; then off, removal,
 installing again over itself, going back to the old one; the start line with a home screen that fails; and the helper that
-installs updates, which must refuse a package that our key has not signed.
+installs updates, which must refuse a package that our key has not signed; and the keyboard's word lists, which move out of
+0.2.4 into a package of their own, sharan-words.
 The phone's own files that the look is made from are put into the container from the copies beside this repository
 (stock-*), for the time of the run: so the look is really built there, by the package's own program.
 What it cannot show: a real systemd, a home screen that draws, polkit. The table at the end says ok or FAIL for each check.
@@ -28,6 +29,8 @@ HERE = Path(__file__).resolve().parent
 OLD = {  # what people have: the published one, and the one that had the look
     "public": HERE.parent / "build/public-9/sharan-0.2.0-1.aarch64.rpm",
     "full": HERE.parent / "build/private-14/sharan-0.2.0-1.aarch64.rpm",
+    "words": HERE.parent
+    / "build/package/rel-024/sharan-0.2.4-1.aarch64.rpm",  # the last one with the word lists inside
 }
 IMAGE = "sharan-home-target"  # the SDK's system for the phone's processor, see home/tools/image.py
 T = Path("/t")
@@ -101,6 +104,7 @@ def outside(folder, words):
         "new.rpm": new.read_bytes(),
         "old-public.rpm": OLD["public"].read_bytes(),
         "old-full.rpm": OLD["full"].read_bytes(),
+        "old-words.rpm": OLD["words"].read_bytes(),
         "app-signed.rpm": small,
         "app-unsigned.rpm": sign.signed(small, sign=False),
         "app-stranger.rpm": stranger,
@@ -108,7 +112,7 @@ def outside(folder, words):
         "upgrade.py": Path(__file__).read_bytes(),
     } | {
         f"release/{f.relative_to(folder).as_posix()}": f.read_bytes()
-        for f in sorted(folder.glob("*-*-*.rpm")) + sorted(folder.glob("repodata/*"))
+        for f in sorted(folder.glob("*-*-*.rpm")) + sorted(folder.glob("repodata/*")) + [folder / "latest"]
     }
     for f in (f for top in sorted(HERE.parents[1].glob("stock-*")) for f in top.rglob("*") if f.is_file()):
         data = f.read_bytes()
@@ -135,7 +139,9 @@ STAND_INS = {
 case "$*" in
     *is-active*) exit 1;;
     *"show -p ActiveState"*) echo "ActiveState=active";;
-    *"start sharan-do@"*) [ "$(id -u)" = 0 ] || exit 1; unit=${*##*sharan-do@}; exec /usr/libexec/sharan/helper do "${unit%.service}";;
+    *"start sharan@"*|*"start sharan-do@"*) [ "$(id -u)" = 0 ] || exit 1; unit=${*##*@}; exec /usr/libexec/sharan/helper do "${unit%.service}";;
+    *"stop user@"*autologin@*) sed -i 's/^\\([^ ]* 100000 seat0\\) active$/\\1 closing/' /t/sessions;;   # a booster lives on
+    *"start autologin@"*) echo "$$ 100000 seat0 active" >> /t/sessions;;
 esac
 exit 0""",
     "systemctl-user": 'echo "systemctl-user $*" >> /t/log',
@@ -153,9 +159,16 @@ case "$1" in {SITE}/*) cp "/t/server/${{1#{SITE}/}}" "$out" 2> /dev/null || exit
     "dconf": 'echo "dconf $*" >> /t/log',
     "journalctl": "exit 0",
     "lipstick": 'echo "ORIGINAL $*" >> /t/log',
+    # logind's sessions: /t/sessions, a line "id uid seat state" each, "-" for no seat
+    "loginctl": """case "$1" in
+    list-sessions) while read -r id uid seat state; do echo "  $id $uid defaultuser ${seat#-} tty7"; done < /t/sessions;;
+    show-session) grep "^$2 " /t/sessions | while read -r id uid seat state; do printf 'User=%s\\nState=%s\\nSeat=%s\\n' $uid $state "${seat#-}"; done;;
+    terminate-session|kill-session) echo "loginctl $*" >> /t/log; for id; do :; done; grep -v "^$id " /t/sessions > /t/sessions.new; mv /t/sessions.new /t/sessions;;
+esac""",
 }
 rows, scenario = [], ""
 ORIGINALS = {}  # path on the phone: sum
+WORDS = Path("/usr/share/sharan-home/keyboard/words")
 
 
 def sh(command, user=False, env="", wait=600):
@@ -198,6 +211,13 @@ def prepare():
         f.unlink(missing_ok=True)
         f.write_text(f"#!/bin/sh\n{text}\n")
         f.chmod(0o755)
+    # The phone has voicecall-qt5 and nemo-qml-plugin-alarms-qt5, which sharan asks for; this container not. So that the helper's
+    # own "rpm -U" can install sharan here, it does not ask.
+    os.replace("/usr/bin/rpm", "/usr/bin/rpm.real")
+    Path("/usr/bin/rpm").write_text(
+        '#!/bin/sh\nif [ "$1" = -U ]; then shift; exec /usr/bin/rpm.real -U --nodeps "$@"; fi\nexec /usr/bin/rpm.real "$@"\n'
+    )
+    Path("/usr/bin/rpm").chmod(0o755)
     unit = Path("/usr/lib/systemd/user/lipstick.service")
     unit.parent.mkdir(parents=True, exist_ok=True)
     unit.write_text("[Service]\nType=notify\nExecStart=/usr/bin/lipstick $LIPSTICK_OPTIONS --systemd\nRestart=always\n")
@@ -236,11 +256,15 @@ def fresh(name):
     global scenario
     scenario = name
     sh(
-        "rpm -e --nodeps --noscripts --notriggers sharan 2> /dev/null; rpm -e --nodeps sharan-camera 2> /dev/null; rm -rf /var/lib/sharan /run/sharan /run/sharan.json /run/sharan-* /etc/tmpfiles.d/sharan-leave.conf "
+        "rpm -e --nodeps --noscripts --notriggers sharan 2> /dev/null; rpm -e --nodeps sharan-camera 2> /dev/null; rpm -e --nodeps sharan-words 2> /dev/null; rm -rf /var/lib/sharan /run/sharan /run/sharan.json /run/sharan-* /etc/tmpfiles.d/sharan-leave.conf "
         f"{HOME} {RUN} /t/server/latest"
     )
     (T / "log").write_text("")
     (T / "log").chmod(0o666)  # the stand-ins write it as the phone's user, too
+    # ssh; one that an earlier switch left closing; the session that runs; another user's, which is not ours to end
+    (T / "sessions").write_text(
+        "c1 100000 - active\n3 100000 seat0 closing\n5 100000 seat0 active\n7 100001 seat0 closing\n"
+    )
     for folder in (HOME, RUN):
         folder.mkdir(parents=True)
         shutil.chown(folder, UID, UID)
@@ -366,10 +390,11 @@ def public():
     rpm("new.rpm")
     later()
     check("and to the new one again: ours", start() == "ours" and status()[0] == "on", status())
+    command("keyboard on")
     code, said = command("off")
     check(
-        "sharan off",
-        code == 0 and not (LINES / "50-sharan.conf").exists() and not keyboard() and start() == "original",
+        "sharan off: the original home screen, and Sharan's keyboard stays",
+        code == 0 and not (LINES / "50-sharan.conf").exists() and keyboard() and start() == "original",
         said,
     )
 
@@ -385,7 +410,7 @@ def public_off():
     check("status: off, keyboard off, skin off", status() == ["off", "keyboard off", "skin off"], status())
     check("the start line is the phone's own", start() == "original")
     sh("/usr/libexec/sharan/helper do check")  # as from Settings: the list is fetched
-    Path("/run/sharan-do.lock").touch()  # and the unit's lock is there
+    Path("/run/sharan.lock").touch()  # and the unit's lock is there
     code, said = sh("rpm -e sharan")
     check(
         "removed without the look: nothing of it is left in the system, at once",
@@ -404,7 +429,9 @@ def public_off():
 
 
 def remains():
-    """What the removed package has left in the system"""
+    """What the removed package has left in the system. The word lists may stay: they are a package of their own."""
+    code, listed = sh("rpm -ql sharan-words")
+    words = set(listed.split("\n")) if code == 0 else set()
     places = (
         "/usr/bin/sharan",
         "/usr/bin/sharan-home",
@@ -412,9 +439,26 @@ def remains():
         "/usr/share/sharan",
         "/usr/share/sharan-home",
     )
-    return [p for p in (*places, "/var/lib/sharan", "/etc/tmpfiles.d/sharan-leave.conf") if os.path.lexists(p)] + [
-        str(p) for p in Path("/run").glob("sharan*")
+    left = [p for p in (*places, "/var/lib/sharan", "/etc/tmpfiles.d/sharan-leave.conf") if os.path.lexists(p)]
+    # a folder that sharan-words holds too: only its files may be in it
+    left = [p for p in left if p not in words] + [
+        str(f) for p in left if p in words for f in Path(p).rglob("*") if str(f) not in words
     ]
+    return left + [str(p) for p in Path("/run").glob("sharan*")]
+
+
+def one_session():
+    """After a switch of the session: the new one is the user's only one on seat0, the old ones ended before it started"""
+    sessions = (T / "sessions").read_text().splitlines()
+    ended, started = log().rfind("loginctl terminate-session"), log().rfind("systemctl start autologin@100000.service")
+    check(
+        "the old sessions on seat0 are ended before the new one starts; ssh and another user's stay",
+        [x.split(" ", 2)[2] for x in sessions if " 100000 seat0 " in x] == ["seat0 active"]
+        and "c1 100000 - active" in sessions
+        and "7 100001 seat0 closing" in sessions
+        and 0 <= ended < started,
+        f"{sessions} {log()[-900:]}",
+    )
 
 
 def full():
@@ -442,6 +486,7 @@ def full():
         later() and "stop user@100000.service" in log() and "start autologin@100000.service" in log(),
         log()[-900:],
     )
+    one_session()
     check("status: on, keyboard on, skin on", status() == ["on", "keyboard on", "skin on"], status())
     state = json.loads(Path("/run/sharan.json").read_text())
     check("what Settings reads", state["skin"] and state["on"] and not state["restart"] and state["why"] == "", state)
@@ -471,7 +516,7 @@ def full():
     code, said = command("skin on")
     check(
         "skin on as the user asks the unit that polkit decides on, and says so when it is refused",
-        "start sharan-do@skin-on.service" in log() and "devel-su sharan skin on" in said,
+        "start sharan@skin-on.service" in log() and "devel-su sharan skin on" in said,
         said,
     )
     code, said = command("skin on", root=True)
@@ -511,10 +556,29 @@ def full():
     command("skin on", root=True)
     sh("/usr/libexec/sharan/helper boot")  # the phone starts with its own system again
     check("the look is on again", status()[2] == "skin on", status())
+    (T / "log").write_text("")
+    code, said = command("off")
+    check(
+        "sharan off with the look on: the original's start line, and the look is asked to go (the unit that polkit decides on)",
+        not (LINES / "50-sharan.conf").exists() and "start sharan@skin-off.service" in log(),
+        f"{said} {log()[-600:]}",
+    )
+    command("skin off", root=True)  # what that unit does on the phone
+    check(
+        "then the session starts again without the look: the original home screen, Sharan's keyboard stays",
+        later() and not Path("/run/sharan").exists() and status() == ["off", "keyboard on", "skin off"],
+        status(),
+    )
+    one_session()
+    command("on")
+    command("skin on", root=True)
+    later()
+    check("on and the look on again", status()[0].startswith("on") and status()[2] == "skin on", status())
     command("keyboard on")
-    Path("/run/sharan-do.lock").touch()  # as the unit leaves it that the phone's user may start
+    rpm(words_rpm())
+    Path("/run/sharan.lock").touch()  # as the unit leaves it that the phone's user may start
     code, said = sh("rpm -e sharan")
-    check("the package is removed", code == 0, said)
+    check("the package is removed; the word lists stay, in their own package", code == 0 and lists(), said)
     later()
     left = remains()
     check(
@@ -566,10 +630,11 @@ def source():
     code, said = sh("zypper --non-interactive refresh sharan-test 2>&1", wait=300)
     check("the list is read, with its signature beside it and no question", code == 0, said)
     code, said = sh(
-        "zypper --non-interactive info -r sharan-test sharan sharan-browser sharan-camera sharan-gallery 2>&1", wait=300
+        "zypper --non-interactive info -r sharan-test sharan sharan-words sharan-browser sharan-camera sharan-gallery 2>&1",
+        wait=300,
     )
     versions = re.findall(r"Version\s*: (\S+)", said)
-    check(f"all four packages are offered: {' '.join(versions)}", code == 0 and len(versions) == 4, said)
+    check(f"all five packages are offered: {' '.join(versions)}", code == 0 and len(versions) == 5, said)
     Path("/etc/zypp/repos.d/sharan-test.repo").unlink()
 
 
@@ -626,7 +691,7 @@ def offered(file, version="0.1.1-1"):
     (T / "server/latest").write_text(
         f"sharan-camera {version} {(T / 'server' / name).stat().st_size} {sums.split()[0]} {name}\n"
     )
-    sh("/usr/bin/systemctl start sharan-do@check.service; /usr/bin/systemctl start sharan-do@get-sharan-camera.service")
+    sh("/usr/bin/systemctl start sharan@check.service; /usr/bin/systemctl start sharan@get-sharan-camera.service")
     return sh("rpm -q sharan-camera")[0] == 0, json.loads(Path("/run/sharan.json").read_text())["error"]
 
 
@@ -679,7 +744,129 @@ def signatures():
     sh("rpm -e sharan-camera")
 
 
-SCENARIOS = [public, public_off, full, full_off, fails, signatures, source]
+def words_rpm():
+    return next(f"release/{f.name}" for f in (T / "release").glob("sharan-words-*.rpm"))
+
+
+def lists():
+    """How many of the keyboard's word lists are there"""
+    return len([f for f in WORDS.glob("*.json") if f.name != "fold.json"])
+
+
+def owners(file):
+    return sorted(sh(f"rpm -qf --qf '%{{NAME}}\\n' {file}")[1].split())
+
+
+def offer(name):
+    """What the page in Sharan Settings reads about this package"""
+    state = json.loads(Path("/run/sharan.json").read_text())
+    return next((p for p in state["programs"] if p["name"] == name), {}), state["error"]
+
+
+def served():
+    """The website offers this release, as server.py made it"""
+    for f in (T / "release").iterdir():
+        if f.is_file():
+            shutil.copy(f, T / "server" / f.name)
+
+
+def words():
+    fresh("0.2.4 with the word lists -> sharan-words, then the new sharan (the order of the new helper)")
+    rpm("old-words.rpm")
+    had, en = lists(), WORDS / "en.json"
+    check(f"0.2.4 holds {had} word lists", had > 30 and owners(en) == ["sharan"], owners(en))
+    rpm(words_rpm())
+    check("sharan-words beside it: every list is there, both packages hold it", lists() == had, owners(en))
+    check("both packages hold the same files", owners(en) == ["sharan", "sharan-words"], owners(en))
+    rpm("new.rpm")
+    check(
+        "the new sharan: every list is there, sharan-words alone holds it",
+        lists() == had and owners(en) == ["sharan-words"],
+    )
+    check("fold.json stays with sharan: the emoji search needs it", owners(WORDS / "fold.json") == ["sharan"])
+    code, said = sh("rpm -e sharan")
+    later()
+    check(
+        "sharan removed: the word lists stay in their package, nothing else",
+        code == 0 and lists() == had and not remains(),
+        f"{said} {remains()}",
+    )
+    code, said = sh("rpm -e sharan-words")
+    check(
+        "sharan-words removed: not even a folder is left",
+        code == 0 and not os.path.lexists("/usr/share/sharan-home"),
+        said,
+    )
+
+    fresh("0.2.4 updates itself with its own helper, which knows no sharan-words")
+    rpm("old-words.rpm")
+    served()
+    sh("/usr/bin/systemctl start sharan@check.service")
+    sh("/usr/bin/systemctl start sharan@get-sharan.service")
+    _, error = offer("sharan")
+    version = sh("rpm -q --qf '%{VERSION}-%{RELEASE}' sharan")[1]
+    check("the helper of 0.2.4 installs the new sharan", new_version() == version and error == "", f"{version} {error}")
+    check("and the word lists are gone with 0.2.4", lists() == 0, lists())
+    words_offer, _ = offer("sharan-words")
+    check(
+        "Settings offers Keyboard Words to install",
+        words_offer.get("installed") == "" and words_offer.get("new"),
+        words_offer,
+    )
+    sh("/usr/bin/systemctl start sharan@get-sharan-words.service")
+    check(
+        "installed there: the lists are back",
+        lists() > 30 and offer("sharan-words")[0].get("installed") and offer("sharan-words")[1] == "",
+        offer("sharan-words"),
+    )
+
+    fresh("0.2.4, and the new helper gets sharan: sharan-words comes first")
+    rpm("old-words.rpm")
+    had = lists()
+    served()
+    sh("/usr/bin/systemctl start sharan@check.service")
+    sh(
+        "rpm2cpio /t/new.rpm | cpio -i --quiet --to-stdout ./usr/libexec/sharan/helper > /t/helper && chmod 755 /t/helper"
+    )
+    (T / "log").write_text("")
+    sh("/t/helper do get-sharan")  # what the unit would start, with the new helper
+    fetched = [x.split()[-1] for x in log().split("\n") if x.startswith("curl") and ".rpm" in x]
+    check(
+        "sharan-words is fetched first, then sharan",
+        len(fetched) == 2 and "sharan-words-" in fetched[0] and "/sharan-0" in fetched[1],
+        fetched,
+    )
+    version = sh("rpm -q --qf '%{VERSION}-%{RELEASE}' sharan")[1]
+    check(
+        "both are installed, every list is there, held by sharan-words alone",
+        version == new_version() and lists() == had and owners(WORDS / "en.json") == ["sharan-words"],
+        f"{version} {lists()} {offer('sharan')[1]}",
+    )
+
+    fresh("new, installed by hand from the website: the lists come with the first update")
+    rpm("new.rpm")
+    check("no word lists yet, the keyboard's other files are there", lists() == 0 and (WORDS / "fold.json").exists())
+    served()
+    sh("/usr/bin/systemctl start sharan@check.service")
+    words_offer, _ = offer("sharan-words")
+    check(
+        "the first check offers Keyboard Words",
+        words_offer.get("installed") == "" and words_offer.get("new"),
+        words_offer,
+    )
+    sh("/usr/bin/systemctl start sharan@get-sharan.service")
+    check(
+        "getting sharan, which is up to date, brings the lists",
+        lists() > 30 and offer("sharan-words")[0].get("installed") and offer("sharan")[1] == "",
+        offer("sharan-words"),
+    )
+
+
+def new_version():
+    return sh("rpm -qp --qf '%{VERSION}-%{RELEASE}' /t/new.rpm 2> /dev/null")[1]  # without rpm's word about the key
+
+
+SCENARIOS = [public, public_off, full, full_off, fails, signatures, words, source]
 
 if __name__ == "__main__":
     if sys.argv[1:2] != ["inside"]:

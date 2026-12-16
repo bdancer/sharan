@@ -94,15 +94,17 @@ pub fn display(p: &Phone) -> Rows {
         Row::new(title, Kind::Switch(on, mce(key, &(!on).to_string())))
     };
     let slide = Act::Range(1.0, most, Box::new(mce("display/display_brightness", "{}")));
-    let stay = number("display/inhibit_blank_mode") == 1;
+    let inhibit = number(INHIBIT);
+    let stay = inhibit == 1;
+    let after = |key: &str, never: bool| if never { "Never".to_owned() } else { seconds(number(key)) };
     let double = number("doubletap/mode") != 0;
     let mut all = vec![
         Row::new("Brightness", Kind::Slide(bright.clamp(0.0, 1.0), 0, slide)).icon(icon::SUN_FILLED, BLUE).into(),
         switch("Automatic Brightness", "display/als_autobrightness").into(),
         head("Screen Timeout"),
-        open("Dim After", Page::DimAfter).value(seconds(number("display/display_dim_timeout"))).into(),
-        open("Turn Off After", Page::LockAfter).value(seconds(number("display/display_blank_timeout"))).into(),
-        Row::new("Stay On While Charging", Kind::Switch(stay, mce("display/inhibit_blank_mode", if stay { "0" } else { "1" }))).into(),
+        open("Dim After", Page::DimAfter).value(after("display/display_dim_timeout", inhibit == 3)).into(),
+        open("Turn Off After", Page::LockAfter).value(after("display/display_blank_timeout", inhibit >= 3)).into(),
+        Row::new("Stay On While Charging", Kind::Switch(stay, mce(INHIBIT, if stay { "0" } else { "1" }))).into(),
         Row::new("Double Tap to Wake", Kind::Switch(double, mce("doubletap/mode", if double { "0" } else { "1" }))).into(),
         head("Rotation"),
     ];
@@ -110,18 +112,24 @@ pub fn display(p: &Phone) -> Rows {
     all.extend(few(p, "/lipstick/orientationLock", "dynamic", &ways));
     all
 }
-fn times(p: &Phone, key: &str, possible: &str) -> Rows {
-    let now = p.mce(key).int().unwrap_or(0);
-    let mut all: Vec<i64> = p.mce(possible).list().iter().filter_map(Value::int).chain([now]).collect();
+// mce's way to keep the screen awake: 1 and 2 only while charging, 3 stays bright, 4 dims but stays on
+const INHIBIT: &str = "display/inhibit_blank_mode";
+/// The times, and Never: what `never` keeps the screen at. A time ends Never, and keeps "Stay On While Charging".
+fn times(p: &Phone, key: &str, possible: &str, never: i64) -> Rows {
+    let inhibit = p.mce(INHIBIT).int().unwrap_or(0);
+    let now = if (3..=never).contains(&inhibit) { -1 } else { p.mce(key).int().unwrap_or(0) };
+    let mut all: Vec<i64> = p.mce(possible).list().iter().filter_map(Value::int).chain([now]).filter(|n| *n > 0).collect();
     all.sort_unstable();
     all.dedup();
-    choices(now, all.iter().map(|n| (*n, seconds(*n), mce(key, &n.to_string()))))
+    let keep = if inhibit < 3 { inhibit } else { 0 }.to_string();
+    let times = all.into_iter().map(|n| (n, seconds(n), Act::All(vec![mce(key, &n.to_string()), mce(INHIBIT, &keep)])));
+    choices(now, times.chain([(-1, "Never".to_owned(), mce(INHIBIT, &never.to_string()))]))
 }
 pub fn dim_after(p: &Phone) -> Rows {
-    times(p, "display/display_dim_timeout", "display/possible_display_dim_timeouts")
+    times(p, "display/display_dim_timeout", "display/possible_display_dim_timeouts", 3)
 }
 pub fn lock_after(p: &Phone) -> Rows {
-    let mut all = times(p, "display/display_blank_timeout", "display/possible_display_blank_timeouts");
+    let mut all = times(p, "display/display_blank_timeout", "display/possible_display_blank_timeouts", 4);
     all.push(note("Counts from when the display dims."));
     all
 }

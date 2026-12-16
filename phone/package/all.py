@@ -9,16 +9,22 @@ exactly these files: <new folder>.pages, to look at them. <new folder>.unsigned 
 <new folder>.shared.txt lists what our own pages share with original texts (names and lengths only, see clean.py).
 
 A version that the website has already is never made again with other contents: it stops and says which one to raise.
+The keyboard's word lists (sharan-words) have a version of their own, home/keyboard/words/VERSION, raised by hand: while it is
+the website's, the published rpm goes into the release as it is, and only if the new build holds the very same files.
 Before anything is signed the packages are checked for pieces of the phone's original software (clean.py), and at the end
 the new package's own scripts are tried on a made-up phone (upgrade.py). Nothing is uploaded: that is ../../site/publish.py.
 """
 
+import hashlib
 import os
 import re
+import struct
 import subprocess
 import sys
 import urllib.request
 from pathlib import Path
+
+import sign
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -35,6 +41,40 @@ def run(*words, **more):
     subprocess.run(list(map(str, words)), check=True, env=os.environ | {"PYTHONUTF8": "1"}, **{"cwd": REPO} | more)
 
 
+def get(name):
+    with urllib.request.urlopen(
+        urllib.request.Request(f"{SITE}/{name}", headers={"User-Agent": "sharan-release"}), timeout=600
+    ) as r:
+        return r.read()
+
+
+def held(rpm):
+    """Each file of an rpm with the sum that its header names"""
+    entries, store, _ = sign.block(sign.parts(rpm)[1], 0)
+    tags = {tag: (kind, at, count) for tag, kind, at, count in entries}
+
+    def value(tag):
+        kind, at, count = tags[tag]
+        return struct.unpack_from(f">{count}I", store, at) if kind == 4 else store[at:].split(b"\0")[:count]
+
+    folders, names, index, sums = value(1118), value(1117), value(1116), value(1035)
+    return {folders[i] + n: s for i, n, s in zip(index, names, sums, strict=True)}
+
+
+def words_again(built, line):
+    """The published sharan-words in the place of the new build of the same version, which must hold the same files"""
+    _, version, _, sha, file = line
+    data = get(file)
+    assert hashlib.sha256(data).hexdigest() == sha, f"{file} on the website is not the file that its list names"
+    if held(data) != held(built.read_bytes()):
+        raise SystemExit(
+            f"the word lists differ from sharan-words {version} on the website: raise home/keyboard/words/VERSION"
+        )
+    built.write_bytes(data)
+    assert sign.whose(built) == sign.FINGERPRINT, f"{file} on the website is not signed with our key"
+    print(f"sharan-words {version}: the website's file, the lists are the same", flush=True)
+
+
 def main(out):
     made, pages = out.with_name(out.name + ".unsigned"), out.with_name(out.name + ".pages")
     shared = out.with_name(out.name + ".shared.txt")  # what our own pages share with original texts: names and lengths
@@ -46,13 +86,14 @@ def main(out):
         "sharan-browser": re.fullmatch(r"[\w.-]+:.*/sharan-browser-(.+)\.aarch64\.rpm", BROWSER)[1],
         "sharan-camera": cargo("camera") + "-1",
         "sharan-gallery": cargo("gallery") + "-1",
+        "sharan-words": (REPO / "home/keyboard/words/VERSION").read_text().strip() + "-1",
     }
     # phones that have a version never get another package with the same number
-    with urllib.request.urlopen(
-        urllib.request.Request(f"{SITE}/latest", headers={"User-Agent": "sharan-release"}), timeout=60
-    ) as r:
-        there = dict(line.split()[:2] for line in r.read().decode().splitlines())
-    same = [f"{name} {version}" for name, version in ours.items() if there.get(name) == version]
+    lines = {line.split()[0]: line.split() for line in get("latest").decode().splitlines()}
+    there = {name: line[1] for name, line in lines.items()}
+    same = [
+        f"{name} {version}" for name, version in ours.items() if there.get(name) == version and name != "sharan-words"
+    ]
     if same:
         raise SystemExit(f"the website has these already, so a new build needs a new version: {', '.join(same)}")
     print(
@@ -69,7 +110,10 @@ def main(out):
     with open(made / Path(file).name, "wb") as f:
         run("ssh", host, f"cat {file}", stdout=f)
     rpms = sorted(f.name for f in made.glob("*.rpm"))
-    assert rpms == sorted(f"{n}-{v}.aarch64.rpm" for n, v in ours.items()), rpms
+    arch = lambda name: "noarch" if name == "sharan-words" else "aarch64"
+    assert rpms == sorted(f"{n}-{v}.{arch(n)}.rpm" for n, v in ours.items()), rpms
+    if there.get("sharan-words") == ours["sharan-words"]:  # so the website never gets another file of the same version
+        words_again(made / f"sharan-words-{ours['sharan-words']}.noarch.rpm", lines["sharan-words"])
     run(
         "uv", "run", HERE / "clean.py", f"--list={shared}", *[made / n for n in rpms if "browser" not in n]
     )  # the browser is another program's build

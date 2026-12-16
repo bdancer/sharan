@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Camera: Sharan for Sailfish OS</title>
+<meta name="description" content="Sharan Camera for Sailfish OS: photos on touch, video, night photos, manual controls, three lenses, QR codes, and the camera on the lock screen.">
+<meta property="og:title" content="Sharan Camera for Sailfish OS">
+<meta property="og:description" content="Photos on touch, video, night photos, manual controls, three lenses, QR codes, and the camera on the lock screen.">
+<meta property="og:image" content="https://sailfish.bnblab.io/camera.webp">
+<link rel="icon" href="sharan.png">
+<link rel="stylesheet" href="guide.css">
+<main>
+<nav aria-label="Sections"><a class="brand" href="./"><img src="sharan.png" alt="">Sharan</a><span class="now">Features</span><button class="menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><div class="list"><a href="home.html" aria-current="true">Features</a><a href="install.html">Install</a></div></nav>
+<header><img src="camera.png" alt=""><div><h1>Camera</h1><p>Photos, videos and manual controls for Sailfish OS.</p></div></header>
+<div class="pages"><a href="home.html">Home Screen</a><a href="keyboard.html">Keyboard</a><a href="browser.html">Browser</a><a href="camera.html" aria-current="true">Camera</a><a href="gallery.html">Gallery</a><a href="settings.html">Settings</a><a href="look.html">Look in Original Apps</a></div>
+<img class="hero" src="camera.webp" width="1600" height="1040" alt="Video mode, Photo mode and Pro mode">
+
+<h2 id="modes">Photo, Video, Night, Pro</h2>
+<p>The modes sit in a row under the picture. Tap one, or swipe sideways on the picture.</p>
+<ul class="points">
+<li><b>Photo</b>: the photo is taken the moment your finger touches the button, not when you lift it. Hold the button to record a video while you hold it.</li>
+<li><b>Video</b>: 1440p with sound. A red dot and the time show while it records. A video cut short by an empty battery is saved the next time the camera opens.</li>
+<li><b>Night</b>: hold still for about two seconds. Many pictures become one, brighter and with less noise.</li>
+<li><b>Pro</b>: set the camera by hand, see below.</li>
+<li>Either volume key takes the photo, or starts and stops a video.</li>
+</ul>
+
+<h2 id="pro">Pro Controls</h2>
+<p>Choose a tab and drag the dial under it.</p>
+<table>
+<tr><td>ISO</td><td>Auto, 100, 200, 400, 800, 1600, 3200, 6400</td></tr>
+<tr><td>Shutter</td><td>Auto, 1/2000 to 1/2 of a second</td></tr>
+<tr><td>White</td><td>Auto, 3200 K, 4500 K, 5500 K, 6500 K, 7500 K</td></tr>
+<tr><td>Focus</td><td>Auto, 10 cm, 20 cm, 30 cm, 50 cm, 1 m, 3 m, ∞</td></tr>
+<tr><td>Tools</td><td>The flash, timer, size and grid buttons</td></tr>
+</table>
+<p>In every mode, tap the picture to focus there, then drag up or down to make it brighter or darker. Under <b>More</b>, <b>Detail</b> is <b>Auto</b>, <b>Smooth</b> or <b>Natural</b>.</p>
+
+<h2 id="zoom">Zoom and Lenses</h2>
+<ul class="points">
+<li>Tap <b>.7</b>, <b>1</b>, <b>2</b> or <b>5</b>, or pinch, up to 8×. <b>.7</b> is the wide lens.</li>
+<li>Tap the round button, or double tap the picture, for the front camera.</li>
+<li>Changing lenses fades from one picture to the next.</li>
+</ul>
+
+<h2 id="tools">Flash, Timer, Size, Grid</h2>
+<ul class="points">
+<li><b>Flash</b>: Auto, On or Off. In Video it is a light, <b>Light On</b> or <b>Light Off</b>.</li>
+<li><b>Timer</b>: Off, 3 s or 10 s. Press the button again to stop the countdown.</li>
+<li><b>Size</b>: 4:3, 16:9 or 1:1, up to about 12 megapixels.</li>
+<li><b>Grid</b>: lines in thirds on the picture.</li>
+<li>Under <b>More</b>: <b>Location</b> in your photos, off until you turn it on, and the shutter <b>Sound</b>.</li>
+<li>The top of the screen shows how many photos, or minutes of video, still fit.</li>
+</ul>
+
+<h2 id="qr">QR Codes</h2>
+<p>Point the camera at a QR code in Photo mode. A card shows what it says, with <b>Open</b> for a web address, an email, a phone number or a place. <b>QR Codes</b> under <b>More</b> turns it off.</p>
+
+<h2 id="lock">From the Lock Screen</h2>
+<p>With Sharan's home screen, swipe left on the lock screen, or tap its camera button. The camera is ready while your finger is still moving. It shows only the photos you take now: your older photos stay locked, and the small picture says <b>Unlock to See Your Photos</b>.</p>
+<p>Tap the small picture at the bottom left to look at what you took, to share, delete or edit it. It opens the same viewer as the <a href="gallery.html">Gallery</a>.</p>
+
+<footer><p>For Sailfish OS 5.2. Tested on the Jolla Phone (2026) only. Sharan is an independent project, not made or supported by the maker of Sailfish OS. Questions and faults: <a href="https://github.com/bdancer/sharan/issues">the issues page</a>.</p></footer>
+</main>
+<script>
+// on a phone the links are behind the Menu button
+var bar = document.querySelector("nav"), menu = bar.querySelector(".menu")
+menu.onclick = function () { menu.setAttribute("aria-expanded", bar.classList.toggle("open")) }
+</script>
+</html>

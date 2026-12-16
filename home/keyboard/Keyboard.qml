@@ -1,5 +1,6 @@
 import QtQuick 2.6
 import Nemo.Configuration 1.0
+import Nemo.DBus 2.0
 import com.meego.maliitquick 1.0
 import "../themes.js" as Themes
 import "engine.js" as Engine
@@ -49,7 +50,10 @@ Item {
         property bool numbers: false
         property bool correct: false
         property bool vibrate: true
+        property string vibration              // off, light, medium, strong; empty: as "vibrate" says, from before there were levels
         property int hold: 350                  // ms until a held key shows what else it has
+        property string landscape: "full"       // on its side: full, split (two halves in the lower corners), float (two cards above the edge)
+        property real lift: 60                  // how high the floating halves are, in units
         property string recent_emoji
     }
     // The phone's Settings and ours write these: "xx.qml". What we do not have is left out, and there is always one
@@ -72,22 +76,61 @@ Item {
     property bool emoji                         // the emoji stand where the keys were
     property var found: []
     readonly property bool upper: shift > 0 && page === "letters" && !pad
+    // On its side the keys may be two halves, in the lower corners or floating above the edge, with the words between them. Not the pads
+    // of digits, nor while the emoji are open: those take the whole width. The half beside the cutout begins 8 past it, as the other
+    // one 8 from its end, and its keys 5 further in. The cutout is at the app's left when the app is turned by 90, at its right by 270.
+    readonly property string landscape: wide && !pad && !emoji ? set.landscape : "full"
+    readonly property bool split: landscape === "split" || landscape === "float"
+    readonly property bool floats: landscape === "float"
+    readonly property var ends: [(angle === 90 ? notch : 0) + 13, (angle === 270 ? notch : 0) + 13]
     readonly property var board: Engine.keys(layout, { w: turned.width / u, wide: wide, page: page, type: type, numbers: set.numbers, comma: set.comma,
-                                                       globe: codes.length > 1, emoji: !secret && !seeking, pad: notch })
+                                                       globe: codes.length > 1, emoji: !secret && !seeking, pad: notch, split: kb.split ? kb.ends : null })
     readonly property real bar: pad ? 0 : Math.round((wide ? 46 : 44) * u)
     readonly property real foot: Math.round((wide ? 4 : 38) * u)        // the home screen's swipe begins below the keys
-    readonly property real high: bar + Math.round(board.height * u) + foot
+    readonly property real start: !split ? bar : Math.round((floats ? 16 : 6) * u)    // where the keys begin: below the words, or the halves' edge
+    property real dragged                       // a grip of the floating halves is held: so far up, in units
+    readonly property real lift: Math.max(4, Math.min(set.lift + dragged, turned.height / u - board.height - 82))      // the app keeps 60 above them
+    readonly property real lifted: floats ? Math.round(lift * u) : 0
+    readonly property real high: start + Math.round(board.height * u) + (floats ? Math.round(6 * u) + lifted : foot)
+    readonly property real reach: split ? high - start - Math.round(board.height * u) + bar : high          // up to the words
     property real ink: 1                        // the letters fade while the space bar moves the cursor
     Behavior on ink { NumberAnimation { duration: 150 } }
 
-    // Where it is on the screen, for the apps and for the home screen. Closed: at once nothing, and never an empty region, which would be the whole screen.
-    readonly property rect place: !shown ? Qt.rect(-1, -1, 1, 1) : angle === 90 ? Qt.rect(0, 0, high, height) : angle === 180 ? Qt.rect(0, 0, width, high)
-        : angle === 270 ? Qt.rect(width - high, 0, high, height) : Qt.rect(0, height - high, width, high)
-    onPlaceChanged: report()
+    // Where it is on the screen: a band along the app's lower edge, from far to near (pixels from that edge). place tells the home screen;
+    // closed, at once nothing, and never an empty region, which would be the whole screen. What takes the touches (parts) is the band too,
+    // but the halves take only themselves and the words between them: the page between them is the app's. The apps make room up to the
+    // words (area): a field at the app's lower edge comes up between the halves, and the page stays as large as it can.
+    function band(far, near) { return box(far, near, 0, turned.width) }
+    function box(far, near, x, w) {             // a part of the band: from x so wide along the app's lower edge
+        return angle === 90 ? Qt.rect(near, x, far - near, w) : angle === 180 ? Qt.rect(width - x - w, near, w, far - near)
+            : angle === 270 ? Qt.rect(width - far, height - x - w, far - near, w) : Qt.rect(x, height - far, w, far - near)
+    }
+    readonly property rect place: shown ? band(high, lifted) : Qt.rect(-1, -1, 1, 1)
+    readonly property rect area: shown ? band(reach, 0) : Qt.rect(0, 0, 0, 0)
+    // The halves from the lower edge or above it up to their top, so that the home screen sees the same thickness as with the band.
+    // While the list of layouts is open the band: a tap anywhere picks or closes it
+    readonly property var parts: !shown || !split || listed || !board.halves ? [place]
+        : board.halves.map(function (h) { return box(high, lifted, (h - 5) * u, (board.half + 10) * u) })
+            .concat([box(reach, reach - bar, (board.halves[0] + board.half + 13) * u, (board.halves[1] - board.halves[0] - board.half - 26) * u)])
+    // The keyboard program takes one rectangle only; more of them take the module Sharan.Keyboard (../src/region.cpp). Without it the band
+    readonly property QtObject region: { try { return Qt.createQmlObject("import Sharan.Keyboard 1.0; Region {}", kb) } catch (e) { return null } }
+    onPartsChanged: report()
+    onAreaChanged: report()
     Component.onCompleted: report()
     function report() {
-        im.setScreenRegion(place)
-        im.setInputMethodArea(shown ? place : Qt.rect(0, 0, 0, 0))
+        if (!region || !region.set(kb, parts)) im.setScreenRegion(place)
+        im.setInputMethodArea(area)
+    }
+    // The phone's own home screen learns the keyboard's thickness only from this signal, the one its keyboard sends, and makes a
+    // desktop program's window (the browser) end there, at whichever side the keyboard lies. Without it the keyboard covers the window.
+    // The listener connects only the signals that this description names.
+    DBusAdaptor {
+        service: "com.jolla.keyboard"
+        path: "/com/jolla/keyboard"
+        iface: "com.jolla.keyboard"
+        xml: '<interface name="com.jolla.keyboard"><signal name="keyboardHeightChanged"><arg type="d"/></signal></interface>'
+        readonly property real thickness: kb.shown ? kb.reach : 0          // split: up to the words between the halves, as the area
+        onThicknessChanged: emitSignal("keyboardHeightChanged", [thickness])
     }
 
     /* ---------- the text ---------- */
@@ -106,7 +149,8 @@ Item {
     readonly property bool predicts: im.predictionEnabled && !secret && type === 0 && !!layout.words
     readonly property int holdTime: set.hold
 
-    function tick() { if (set.vibrate && buzz.item) buzz.item.play() }
+    readonly property int buzzLevel: ["off", "light", "medium", "strong"].indexOf(set.vibration || (set.vibrate ? "light" : "off"))
+    function tick() { if (buzzLevel > 0 && buzz.item) buzz.item.play(buzzLevel) }
     function commit(text, back) {               // back: so many characters in front of the cursor go
         back = Math.min(back || 0, before.length)
         im.sendCommit(text, -back, back)
@@ -233,7 +277,9 @@ Item {
     // those words lie in the settings, are never written anywhere else, and never come from a field that hides its text.
     ConfigurationValue { id: learned; key: "/apps/phone-keyboard/learned/" + (kb.layout.words || "none"); defaultValue: "{}" }
     property string loaded: "-"
-    onCodeChanged: if (shown) load()
+    // In this moment layout and learned still belong to the layout before: they follow the code a moment later
+    onCodeChanged: if (shown) relist.restart()
+    Timer { id: relist; interval: 0; onTriggered: kb.load() }
     function own() { try { return JSON.parse(learned.value) } catch (e) { return {} } }
     function load() {
         if (loaded === code) return
@@ -353,7 +399,7 @@ Item {
         } else if (listed && id === last) {
             if (listFrom >= 0 && Math.abs(y - listFrom) < 10) return
             listFrom = -1
-            listRow = list.rowAt(x * u, (y + bar / u) * u)
+            listRow = list.rowAt(x * u, (y + start / u) * u)
         } else if (f.cursor || f.kind === "space") {
             steer(f)
         } else if (f.wipes || f.kind === "back") {
@@ -496,23 +542,58 @@ Item {
             width: parent.width
             height: kb.high
             visible: y < parent.height
-            color: kb.back
-            Behavior on y { NumberAnimation { id: rise; duration: 120; easing { type: Easing.OutCubic } } }
+            color: kb.split ? "transparent" : kb.back
+            Behavior on y { enabled: !kb.dragged; NumberAnimation { id: rise; duration: 120; easing { type: Easing.OutCubic } } }
 
+            Repeater {                          // the cards of the halves
+                model: kb.board.halves || []
+                Rectangle {
+                    x: (modelData - 5) * kb.u
+                    width: (kb.board.half + 10) * kb.u
+                    height: parent.height - kb.lifted + (kb.floats ? 0 : radius)        // the lower corners of those in the corners are beyond the edge
+                    radius: 14 * kb.u
+                    color: kb.back
+                    Rectangle { z: -1; visible: kb.floats; y: 3 * kb.u; width: parent.width; height: parent.height; radius: parent.radius; color: kb.shade }
+                    Rectangle { visible: kb.floats; x: (parent.width - width) / 2; y: 6 * kb.u; width: 36 * kb.u; height: 4 * kb.u; radius: height / 2; color: kb.sub }
+                }
+            }
             MultiPointTouchArea {
                 id: touches
                 anchors.fill: parent
-                function each(points, what) { for (var i = 0; i < points.length; ++i) what(points[i].pointId, points[i].x / kb.u, (points[i].y - kb.bar) / kb.u) }
+                function each(points, what) { for (var i = 0; i < points.length; ++i) what(points[i].pointId, points[i].x / kb.u, (points[i].y - kb.start) / kb.u) }
                 onPressed: each(touchPoints, kb.press)
                 onUpdated: each(touchPoints, kb.move)
                 onReleased: each(touchPoints, kb.release)
                 onCanceled: kb.letGo()
                 maximumTouchPoints: 5
             }
-            Bar { width: parent.width; height: kb.bar; visible: !kb.pad && !kb.emoji; opacity: kb.ink }
+            Repeater {                          // a grip of the floating halves, dragged: both go up or down, and stay there
+                model: kb.floats && kb.board.halves || []
+                MouseArea {
+                    property real from
+                    function at(mouse) { return mapToItem(turned, 0, mouse.y).y / kb.u }      // the grip moves with the finger
+                    x: (modelData - 5) * kb.u
+                    width: (kb.board.half + 10) * kb.u
+                    height: kb.start
+                    onPressed: from = at(mouse)
+                    onPositionChanged: kb.dragged = from - at(mouse)
+                    onReleased: { set.lift = kb.lift; kb.dragged = 0 }
+                    onCanceled: kb.dragged = 0
+                }
+            }
+            Rectangle {                         // the words: above the keys, or between the halves beside their lowest row
+                visible: !kb.pad && !kb.emoji
+                x: kb.board.halves ? (kb.board.halves[0] + kb.board.half + 13) * kb.u : 0
+                y: kb.board.halves ? kb.start + Math.round(kb.board.height * kb.u) - height : 0
+                width: kb.board.halves ? (kb.board.halves[1] - kb.board.halves[0] - kb.board.half - 26) * kb.u : parent.width
+                height: kb.bar
+                radius: 14 * kb.u
+                color: kb.split ? kb.back : "transparent"
+                Bar { anchors.fill: parent; opacity: kb.ink }
+            }
             Item {
                 id: keys
-                y: kb.bar
+                y: kb.start
                 width: parent.width
                 visible: !kb.emoji
                 Repeater {
@@ -618,7 +699,7 @@ Item {
             Rectangle {                         // the layouts, above the held globe
                 id: list
                 readonly property var key: kb.board.keys.filter(function (k) { return k.kind === "globe" })[0] || null
-                readonly property real row: Math.min(48 * kb.u, key ? (kb.bar + key.y * kb.u - 6 * kb.u) / kb.codes.length : 0)
+                readonly property real row: Math.min(48 * kb.u, key ? (kb.start + key.y * kb.u - 6 * kb.u) / kb.codes.length : 0)
                 function rowAt(x, y) { var n = Math.floor((y - list.y - 3 * kb.u) / row); return x > list.x && x < list.x + width && n >= 0 && n < kb.codes.length ? n : -1 }
                 function pick(n) {
                     kb.listed = false
@@ -626,7 +707,7 @@ Item {
                 }
                 visible: kb.listed && !!key
                 x: key ? Math.max(3 * kb.u, Math.min(key.x * kb.u, parent.width - width - 3 * kb.u)) : 0
-                y: key ? kb.bar + key.y * kb.u - height : 0
+                y: key ? kb.start + key.y * kb.u - height : 0
                 width: 210 * kb.u
                 height: kb.codes.length * row + 6 * kb.u
                 radius: 15 * kb.u

@@ -1,7 +1,9 @@
 """Runs inside the container, see ../check.py. Says what it does on stderr, its pictures go to stdout as a tar."""
 
+import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -12,6 +14,8 @@ from pathlib import Path
 HOME = Path(__file__).resolve().parent.parent
 OUT = Path("/tmp/out")
 JOBS = 8
+# the cross compilers call their own tools by name
+CROSS = os.environ | {"PATH": "/opt/cross/bin:" + os.environ["PATH"]}
 found = []
 
 
@@ -47,8 +51,16 @@ def finding(step, text):
     say(f"FOUND {step}: {text}")
 
 
+def configure(arch, kind):
+    """build/<arch>-<kind> with CMakeLists.txt; again each time, which is quick when nothing changed"""
+    out = f"build/{arch}-{kind}"
+    return out, run(["cmake", "-S", ".", "-B", out, "-G", "Ninja", f"-DARCH={arch}", f"-DKIND={kind}"], env=CROSS)
+
+
 def make(arch, kind):
-    p = run(["make", f"-j{JOBS}", f"ARCH={arch}", f"KIND={kind}"])
+    out, p = configure(arch, kind)
+    if not p.returncode:
+        p = run(["ninja", "-C", out, f"-j{JOBS}"], env=CROSS)
     if p.returncode:
         finding("compile", f"{arch} {kind}")
 
@@ -85,13 +97,16 @@ def board(to=None):
         finding("keyboard", "no word lists")
     if to:
         skip = lambda folder, names: [
-            n for n in names if n in ("data.py", "test.js") or (folder.endswith("words") and n.endswith(".txt"))
+            n
+            for n in names
+            if n in ("data.py", "test.js") or (folder.endswith("words") and (n.endswith(".txt") or n == "VERSION"))
         ]
         shutil.copytree(HOME / "keyboard", to, ignore=skip)
 
 
 def package():
-    """sharan-<version>.aarch64.rpm, with the Settings app, into the pictures' folder. Only when it is asked for.
+    """sharan-<version>.aarch64.rpm, with the Settings app, and sharan-words-<keyboard/words/VERSION>.noarch.rpm, the
+    keyboard's word lists, into the pictures' folder. Only when it is asked for.
     With ../more (root's part: updates and the look in the original apps, made by ../phone/package/pack.py, which calls this
     step) it is the package that is published. Without it the release number says so: 0.home"""
     make("aarch64", "release")
@@ -105,10 +120,31 @@ def package():
     run([f"{tools}strip", "-o", str(root / "bin/sharan"), "build/aarch64-release/bin/sharan-home"])
     (root / "bin/sharan-home").symlink_to("sharan")  # the start lines that 0.2.0 and older wrote name it
     shutil.copy(HOME / "install/start", root / "libexec/sharan")
+    module = "qml/Sharan/Keyboard"  # for the keyboard program, see src/region.cpp
+    (root / "lib64/qt5" / module).mkdir(parents=True)
+    shutil.copy(HOME / "build/aarch64-release" / module / "qmldir", root / "lib64/qt5" / module)
+    run(
+        [
+            f"{tools}strip",
+            "--strip-unneeded",
+            "-o",
+            str(root / "lib64/qt5" / module / "libsharankeyboard.so"),
+            f"build/aarch64-release/{module}/libsharankeyboard.so",
+        ]
+    )
     shutil.copytree(HOME / "qml", root / "share/sharan-home", ignore=shutil.ignore_patterns("keyboard"))
     board(root / "share/sharan-home/keyboard")
     for f in (HOME / "licenses").iterdir():
         shutil.copy(f, root / "share/licenses/sharan-home")
+    # the word lists go into a package of their own, sharan-words; fold.json stays: the emoji search needs it too
+    words = top / "words/usr/share/sharan-home/keyboard/words"
+    words.mkdir(parents=True)
+    for f in sorted((root / "share/sharan-home/keyboard/words").glob("*.json")):
+        if f.name != "fold.json":
+            shutil.move(f, words / f.name)
+    (top / "words/usr/share/licenses/sharan-words").mkdir(parents=True)
+    for n in ("LatinIME-Apache-2.0.txt", "CommonVoice-CC0.txt"):
+        shutil.copy(HOME / "licenses" / n, top / "words/usr/share/licenses/sharan-words")
     shutil.copytree(HOME.parent / "settings", top / "root", dirs_exist_ok=True)  # made by settings/package.py
     more = HOME.parent / "more"
     defines = []
@@ -122,7 +158,7 @@ def package():
             "--define",
             f"places {(more / 'places').read_text().strip()}",
         ]
-    run(["chmod", "-R", "u=rwX,go=rX", str(top / "root")])
+    run(["chmod", "-R", "u=rwX,go=rX", str(top / "root"), str(top / "words")])
     needed = re.findall(r"NEEDED\s+(\S+)", run([f"{tools}objdump", "-p", str(root / "bin/sharan")]).stdout)
     if not needed:
         finding("package", "the program names no libraries")
@@ -136,22 +172,28 @@ def package():
     p = run(
         ["rpmbuild", "-bb", "--target", "aarch64", "--define", f"_topdir {top}", *defines, str(top / "sharan.spec")]
     )
-    made = list(top.glob("RPMS/*/*.rpm"))
-    if p.returncode or not made:
+    (top / "sharan-words.spec").write_text(
+        (HOME / "sharan-words.spec")
+        .read_text()
+        .replace("@VERSION@", (HOME / "keyboard/words/VERSION").read_text().strip())
+    )
+    q = run(["rpmbuild", "-bb", "--define", f"_topdir {top}", *defines[:2], str(top / "sharan-words.spec")])
+    made = sorted(top.glob("RPMS/*/*.rpm"))
+    if p.returncode or q.returncode or len(made) != 2:
         finding("package", "no rpm")
         return
-    shutil.copy(made[0], OUT)
-    say(made[0].name)
-    say(run(["rpm", "-qp", "--dump", str(made[0])]).stdout[:300])
-    say(f"METRIC package MB={made[0].stat().st_size / 1e6:.2f}")
-    held = lambda part: (
-        sum(
-            f.stat().st_size for f in (root / "share/sharan-home/keyboard").rglob("*") if f.is_file() and part in str(f)
-        )
-        / 1e6
+    for rpm in made:
+        shutil.copy(rpm, OUT)
+        say(rpm.name)
+        say(run(["rpm", "-qp", "--dump", str(rpm)]).stdout[:300])
+        say(f"METRIC {'words' if rpm.name.startswith('sharan-words') else 'package'} MB={rpm.stat().st_size / 1e6:.2f}")
+    held = lambda folder, part="": (
+        sum(f.stat().st_size for f in folder.rglob("*") if f.is_file() and part in str(f)) / 1e6
     )
+    keyboard = root / "share/sharan-home/keyboard"
     say(
-        f"   the keyboard in it, before packing: {held(''):.1f} MB, of which words {held('/words/'):.1f}, emoji {held('/emoji/'):.1f}"
+        f"   the keyboard in it, before packing: {held(keyboard):.1f} MB, of which emoji {held(keyboard, '/emoji/'):.1f};"
+        f" the word lists in sharan-words: {held(words):.1f}"
     )
 
 
@@ -197,9 +239,27 @@ def format():
 
 def analyse():
     """clang-tidy, clazy, cppcheck, qmllint"""
-    flags = run(["make", "-s", "flags", "ARCH=aarch64", "KIND=test"]).stdout.split()
+    out, p = configure("aarch64", "test")
+    if p.returncode:
+        finding("compile", "aarch64 test")
+        return
+    # what CMake compiles each file with, without the compiler's own place, its output and -Werror
+    commands = {
+        c["file"]: shlex.split(c["command"]) for c in json.loads((HOME / out / "compile_commands.json").read_text())
+    }
+
+    def flags_of(name):
+        words, flags = commands[str(HOME / name)][1:], []
+        while words:
+            w = words.pop(0)
+            if w in ("-o", "-MT", "-MF"):
+                words.pop(0)
+            elif w not in ("-c", "-MD", "-Werror", str(HOME / name)) and not w.startswith(("-B", "--sysroot")):
+                flags.append(w)
+        return flags
+
     cxx = next(Path("/opt/cross/aarch64-meego-linux-gnu/include/c++").iterdir())
-    flags = [
+    head = [
         "--target=aarch64-meego-linux-gnu",
         "--sysroot=/sdk/aarch64",
         "-nostdinc++",
@@ -207,7 +267,6 @@ def analyse():
         str(cxx),
         "-isystem",
         f"{cxx}/aarch64-meego-linux-gnu",
-        *flags,
     ]
     # one line of Qt 5.6 is no C++ any more for a new clang: in this container it is written as today
     traits = Path("/sdk/aarch64/usr/include/qt5/QtCore/qtypetraits.h")
@@ -223,6 +282,7 @@ def analyse():
         )
     )
     for name in ours("src/*.cpp"):
+        flags = [*head, *flags_of(name)]
         p = run(["clang-tidy", "--quiet", name, "--", *flags], quiet=True)
         if p.returncode or "warning:" in p.stdout:
             say(p.stdout[-6000:])
@@ -355,7 +415,10 @@ def keyboard():
     board()
     (OUT / "keyboard").mkdir(exist_ok=True)
     phone.keyboard(
-        OUT / "keyboard", say, finding, [w for w in sys.argv[1:] if w in [part.__name__ for part in keys.PARTS]]
+        OUT / "keyboard",
+        say,
+        finding,
+        [w for w in sys.argv[1:] if w in [part.__name__ for part in (*keys.PARTS, *keys.ONLY_ON_REQUEST)]],
     )
 
 

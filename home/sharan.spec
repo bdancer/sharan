@@ -39,8 +39,9 @@ Obsoletes:  sharan-home < %{version}-%{release}, sharan-settings < %{version}-%{
 Sharan for Sailfish OS: a home screen with lock screen, notifications and quick controls as a program of its own on the open
 library Lipstick, a keyboard for the open keyboard program Maliit, written from nothing, and a Settings app.
 Nothing is different after the installation. The phone's user says what is used, without devel-su:
-  sharan on | off | status             the home screen, with the keyboard. It is on trial until you tap Keep on its screen.
-                                       Without that, after starts that failed, and after "sharan off" the original comes back.
+  sharan on | off | status             the home screen; "on" turns the keyboard on too, "off" leaves it as it is. It is on
+                                       trial until you tap Keep on its screen. Without that, after starts that failed, and
+                                       after "sharan off" the original home screen comes back.
   sharan keyboard on | off | status    the keyboard alone
   sharan skin on | off | status        Sharan's look in the phone's original apps. The package holds only Sharan's own changes;
                                        the phone builds the result from its own files, and only on the one version of
@@ -144,6 +145,7 @@ systemctl daemon-reload || :
 %dir /usr/libexec/sharan
 /usr/libexec/sharan/start
 /usr/share/sharan-home
+/usr/lib64/qt5/qml/Sharan
 /usr/share/licenses/sharan-home
 /usr/bin/sharan-settings
 /usr/share/applications/sharan-settings.desktop
@@ -160,7 +162,7 @@ systemctl daemon-reload || :
 /usr/lib/systemd/system/sharan-guard.service
 /usr/lib/systemd/system/sharan-daily.service
 /usr/lib/systemd/system/sharan-daily.timer
-/usr/lib/systemd/system/sharan-do@.service
+/usr/lib/systemd/system/sharan@.service
 /usr/lib/systemd/system/graphical.target.wants/sharan.service
 /usr/lib/systemd/system/graphical.target.wants/sharan-guard.service
 /usr/lib/systemd/system/timers.target.wants/sharan-daily.timer

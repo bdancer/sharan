@@ -52,7 +52,7 @@ when a single file differs, `skin on` says so and changes nothing, and a phone t
 ### Updates
 
 The packages are signed with the key Sharan Packages (`D8D2 8B27 F264 CDA3 3D8D 4BF5 5DE6 1F3E EC94 8598`), whose public half is in the
-package and on the website. Root's part of the updater (`/usr/libexec/sharan/helper`, asked through the units `sharan-do@`) fetches over
+package and on the website. Root's part of the updater (`/usr/libexec/sharan/helper`, asked through the units `sharan@`) fetches over
 https only, and installs a package only if it is newer, has the sum that the list names and carries this key's signature.
 After an update the home screen starts again by itself, when no package is being installed any more.
 
@@ -109,7 +109,7 @@ Sailfish OS. It is written from nothing, and nothing of the keyboard that the ph
 
 ```
 sharan keyboard on        # Sharan's keyboard. "on" for the home screen switches it on as well
-sharan keyboard off       # the original one, also with this home screen. "off" for the home screen switches it off as well
+sharan keyboard off       # the original one, also with this home screen. "off" for the home screen leaves it
 sharan keyboard status    # "status" alone says it in its second line
 ```
 

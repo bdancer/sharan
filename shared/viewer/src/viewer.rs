@@ -1,6 +1,7 @@
 //! One photo or video on the whole screen: grows out of its small picture and back, swipe, zoom, details, the film
 //! strip, and the actions.
 use crate::days;
+use crate::editor::{After, Editor};
 use crate::look::{self, medium, night, semi, BLACK};
 use crate::pictures::Look;
 use crate::shelf::Shelf;
@@ -22,6 +23,12 @@ const PLAY: f32 = 76.0;
 /// The film strip's top edge.
 fn film_y(w: f32, h: f32) -> f32 {
     h - if look::wide(w) { 64.0 } else { 150.0 }
+}
+/// Photos the editor can open: not videos, and not HEIC, which the phone can't decode yet
+fn editable(item: &Item) -> bool {
+    let heic =
+        item.path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("heic") || e.eq_ignore_ascii_case("heif"));
+    !item.video && !heic
 }
 /// The actions: at the bottom, or at the top right of a wide screen, where they leave the photo free.
 fn bar(w: f32, h: f32) -> Rect {
@@ -136,6 +143,10 @@ pub struct Viewer {
     /// While a finger moves along the time: where it is, 0 to 1.
     seek: Option<f32>,
     sharp: Option<(Job, decode::Rect)>,
+    /// Edit was tapped.
+    editor: Option<Editor>,
+    /// Save as Copy in the details, where it was drawn last.
+    copy_at: Rect,
     screen: (f32, f32),
     /// Pixels per unit.
     scale: f32,
@@ -174,6 +185,8 @@ impl Viewer {
             full: false,
             seek: None,
             sharp: None,
+            editor: None,
+            copy_at: Rect::new(0.0, 0.0, 0.0, 0.0),
             screen: (387.0, 852.0),
             scale: 1.0,
             shown: Rect::new(0.0, 0.0, 0.0, 0.0),
@@ -194,6 +207,9 @@ impl Viewer {
     }
     /// Nothing behind it can be seen.
     pub fn covers(&self) -> bool {
+        if self.editor.is_some() {
+            return true;
+        }
         self.leaving.is_none() && self.pull.1.to <= 0.0 && !self.pull.1.moving(now()) && !self.grow.moving(now())
     }
     /// The app went out of sight.
@@ -263,9 +279,9 @@ impl Viewer {
     }
 
     fn base(&self, item: &Arc<Item>, shelf: &Shelf) -> Rect {
-        let known = item.meta.width > 0 && item.meta.height > 0;
-        let mut aspect = if known { item.meta.width as f32 / item.meta.height as f32 } else { 0.75 };
-        for size in [Size::Thumb, Size::Screen].iter().filter(|_| !known) {
+        let known = shelf.size(item);
+        let mut aspect = known.map_or(0.75, |(w, h)| w as f32 / h as f32);
+        for size in [Size::Thumb, Size::Screen].iter().filter(|_| known.is_none()) {
             if let Look::Ready(t, _) = shelf.pics.look(&(item.clone(), *size)) {
                 aspect = t.w as f32 / t.h as f32;
             }
@@ -273,8 +289,8 @@ impl Viewer {
         fitted(aspect, self.screen.0, self.screen.1)
     }
     /// Until one pixel of the photo is two of the screen.
-    fn most(&self, item: &Item, base: Rect) -> f32 {
-        (2.0 * item.meta.width as f32 / (base.w * self.scale)).clamp(4.0, 24.0)
+    fn most(&self, shelf: &Shelf, item: &Item, base: Rect) -> f32 {
+        (2.0 * shelf.size(item).unwrap_or_default().0 as f32 / (base.w * self.scale)).clamp(4.0, 24.0)
     }
 
     /// `home` is the place and corner of the small picture that the current one belongs to, if it can be seen.
@@ -288,6 +304,18 @@ impl Viewer {
         }
         (self.screen, self.scale) = ((c.w, c.h), c.scale);
         self.sync(shelf);
+        shelf.editing = self.editor.is_some();
+        if let Some(e) = &mut self.editor {
+            shelf.dark = true;
+            let (moving, after) = e.draw(c, shelf);
+            if after == After::Closed {
+                // the photo may have another shape now
+                (self.editor, self.sharp, self.zoom, self.zooming) = (None, None, FITTED, Anim::at(1.0));
+                shelf.editing = false;
+                return true;
+            }
+            return moving;
+        }
         let moving = self.step(shelf, t);
         let k = self.grow.value(t);
         let dark = self.leaving.map_or(self.dark(), |l| l.1) * k;
@@ -339,8 +367,8 @@ impl Viewer {
         } else {
             picture(c, shelf, &item, r, corner, strength);
             if let Some((job, p)) = self.sharp.as_ref().filter(|_| zoom.z > 1.0) {
-                if let Look::Ready(tex, a) = shelf.pics.look(job) {
-                    let (kx, ky) = (r.w / item.meta.width as f32, r.h / item.meta.height as f32);
+                if let (Look::Ready(tex, a), Some((w, h))) = (shelf.pics.look(job), shelf.size(&item)) {
+                    let (kx, ky) = (r.w / w as f32, r.h / h as f32);
                     let part = Rect::new(r.x + p.x as f32 * kx, r.y + p.y as f32 * ky, p.w as f32 * kx, p.h as f32 * ky);
                     c.picture(tex, WHOLE, part, 0.0, fade(WHITE, a));
                 }
@@ -360,7 +388,8 @@ impl Viewer {
         if a > 0.0 && !self.full {
             self.draw_controls(c, shelf, &item, a);
         }
-        self.draw_info(c, &item);
+        let edited = shelf.edit_of(&item).is_some();
+        self.draw_info(c, &item, edited);
         let anims = [self.grow, self.slide, self.zooming, self.pull.0, self.pull.1, self.controls, self.info, self.film];
         moving || anims.iter().any(|a| a.moving(t))
     }
@@ -409,6 +438,7 @@ impl Viewer {
     }
     /// In the order of what is missed most.
     fn want(&mut self, shelf: &mut Shelf, item: &Arc<Item>, r: Rect, still: bool) {
+        let size = shelf.size(item).unwrap_or_default();
         let pics = &mut shelf.pics;
         if !pics.want((item.clone(), Size::Screen)) {
             pics.want((item.clone(), Size::Thumb));
@@ -416,7 +446,6 @@ impl Viewer {
         if let Some((job, _)) = &self.sharp {
             pics.want(job.clone());
         }
-        let size = (item.meta.width, item.meta.height);
         if still && self.zoom.z > 1.01 && !item.video && size.0 > 0 {
             let (part, eighths) = sharp_part(r, size, self.screen.0, self.screen.1, self.scale);
             let job = (item.clone(), Size::Part(part, eighths));
@@ -460,7 +489,10 @@ impl Viewer {
         shelf.draw_status(c, a);
         look::round_button(c, night(), look::back(w), icon::CHEVRON_LEFT, a);
         let day = days::short(item.when.div_euclid(86_400), shelf.today());
-        let place = format!("{}, {} of {}", days::clock(item.when), look::grouped(self.at + 1), look::grouped(self.items.len()));
+        let mut place = format!("{}, {} of {}", days::clock(item.when), look::grouped(self.at + 1), look::grouped(self.items.len()));
+        if shelf.edit_of(item).is_some() {
+            place += ", Edited";
+        }
         c.text(&day, 72.0, look::top(w) + 13.0, semi(16.0), Align::Left, fade(night().on, a));
         c.text(&place, 72.0, look::top(w) + 33.0, medium(13.0), Align::Left, fade(night().sub, a));
 
@@ -498,14 +530,14 @@ impl Viewer {
         let on = shelf.is_favorite(&item.path);
         let heart = if on { (icon::HEART_FILLED, night().bad) } else { (icon::HEART, night().on) };
         let mut list = vec![(icon::SHARE_2, "Share", night().on), (heart.0, "Favorite", heart.1)];
-        if !item.video {
+        if editable(item) {
             list.push((icon::ADJUSTMENTS, "Edit", night().on));
         }
         list.extend([(icon::INFO_CIRCLE, "Details", night().on), (icon::TRASH, "Delete", night().bad)]);
         look::actions(c, night(), &list, bar(w, h), a);
     }
 
-    fn draw_info(&mut self, c: &mut Canvas, item: &Arc<Item>) {
+    fn draw_info(&mut self, c: &mut Canvas, item: &Arc<Item>, edited: bool) {
         let k = self.info.value(now());
         if k <= 0.0 {
             return;
@@ -515,7 +547,9 @@ impl Viewer {
         }
         let Some(info) = &self.rows else { return };
         let row = if look::wide(c.w) { 36.0 } else { 44.0 };
-        self.info_h = 24.0 + 26.0 + 12.0 + row * info.rows.len() as f32 + row;
+        // an edited photo can be saved as a photo of its own, for other apps
+        let copy = if edited { 52.0 } else { 0.0 };
+        self.info_h = 24.0 + 26.0 + 12.0 + row * info.rows.len() as f32 + row + copy;
         let top = c.h - self.info_h * k;
         let (x, w) = look::middle(c.w);
         c.rect(Rect::new(x, top, w, self.info_h + 30.0), 24.0, night().sheet);
@@ -528,9 +562,18 @@ impl Viewer {
             let value = look::fit(c, value, medium(15.0), w - 16.0 - used);
             c.text(&value, x + w, y + row / 2.0, medium(15.0), Align::Right, night().on);
         }
+        self.copy_at = if edited {
+            let y = top + 62.0 + row * info.rows.len() as f32 + 6.0;
+            look::chip(c, "Save as Copy", x, y, false, (night().chip, night().on))
+        } else {
+            Rect::new(0.0, 0.0, 0.0, 0.0)
+        };
     }
 
     pub fn touch(&mut self, t: &Touch, shelf: &mut Shelf) {
+        if let Some(e) = &mut self.editor {
+            return e.touch(t);
+        }
         if t.phase == Phase::Down {
             self.speed = (0.0, 0.0);
             self.film_speed = 0.0;
@@ -543,7 +586,7 @@ impl Viewer {
             Gesture::Drag { x, y, dx, dy } => self.drag((x, y), (dx, dy), &item, shelf),
             Gesture::Pinch { x, y, dx, dy, by } if !self.full && self.info.to == 0.0 => {
                 let base = self.base(&item, shelf);
-                let z = self.zoom_now().by(by, self.most(&item, base), x, y, base);
+                let z = self.zoom_now().by(by, self.most(shelf, &item, base), x, y, base);
                 (self.zoom, self.zooming) = (Zoom { x: z.x + dx, y: z.y + dy, ..z }, Anim::at(1.0));
                 (self.slide, self.pull) = (Anim::at(0.0), (Anim::at(0.0), Anim::at(0.0)));
                 self.grab = Grab::Zoomed;
@@ -556,7 +599,9 @@ impl Viewer {
         let ((w, h), t) = (self.screen, now());
         if self.info.to > 0.0 {
             let (left, m) = look::middle(w);
-            if !Rect::new(left, h - self.info_h, m, self.info_h).has(x, y) {
+            if self.copy_at.grow(4.0).has(x, y) {
+                shelf.save_copy(item);
+            } else if !Rect::new(left, h - self.info_h, m, self.info_h).has(x, y) {
                 self.info.go(0.0, 240.0, t);
             }
             return;
@@ -574,12 +619,13 @@ impl Viewer {
             if look::back(w).grow(6.0).has(x, y) {
                 return self.leave();
             }
-            let n = if item.video { 4 } else { 5 };
+            let edit = editable(item);
+            let n = if edit { 5 } else { 4 };
             if let Some(i) = look::action_at(bar(w, h), n, x, y) {
-                return match if item.video && i > 1 { i + 1 } else { i } {
+                return match if !edit && i > 1 { i + 1 } else { i } {
                     0 => shelf.share(std::slice::from_ref(item)),
                     1 => shelf.favorite(std::slice::from_ref(item)),
-                    2 => shelf.edit(item),
+                    2 => self.editor = Some(Editor::open(item.clone(), shelf)),
                     3 => self.info.go(1.0, 240.0, t),
                     _ => shelf.delete(vec![item.clone()]),
                 };
@@ -608,7 +654,7 @@ impl Viewer {
         self.tap = None;
         let base = self.base(item, shelf);
         let z = self.zoom_now();
-        self.zoom_to(if z.z > 1.01 { FITTED } else { z.by(2.4, self.most(item, base), x, y, base).within(base, w, h) }, 240.0);
+        self.zoom_to(if z.z > 1.01 { FITTED } else { z.by(2.4, self.most(shelf, item, base), x, y, base).within(base, w, h) }, 240.0);
     }
     fn play(&mut self, item: &Item, shelf: &mut Shelf) {
         match &mut self.video {

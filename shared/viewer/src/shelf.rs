@@ -4,13 +4,14 @@ use crate::bus;
 use crate::look::{self, semi};
 use crate::pictures::Pictures;
 use crate::sheet::{Choice, Sheet};
+use library::edits::{self, Edit, Edits};
 use library::index::{local, Item};
 use library::store::{Album, Store};
 use library::trash::{self, Found, Trash};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::{channel, Receiver, Sender};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use ui::anim::Anim;
 use ui::sys::{clock, now};
@@ -64,6 +65,11 @@ fn today_s() -> i64 {
 pub struct Shelf {
     pub pics: Pictures,
     store: io::Result<Store>,
+    edits: edits::Shared,
+    /// Where edited photos are written for the share menu.
+    share_dir: PathBuf,
+    /// The editor is open: the window stays upright.
+    pub editing: bool,
     trash: Trash,
     /// Grows whenever favorites, albums or the deleted photos change.
     pub revision: u32,
@@ -88,23 +94,32 @@ pub struct Shelf {
     /// Our touches: they began on the message or while an album is chosen.
     ours: bool,
     fingers: u32,
-    failed: (Sender<String>, Receiver<String>),
+    /// Messages from other threads.
+    told: (Sender<String>, Receiver<String>),
     alarm: i64,
     /// Minute, and what stands beside the notch in it.
     status: (i64, String, String),
 }
 impl Shelf {
     /// `albums` is the file with favorites and albums, `cache` a folder of our own for thumbnails, `screen` the size
-    /// in pixels.
+    /// in pixels. The edits are in the file `edits` beside `albums`.
     pub fn new(albums: PathBuf, cache: PathBuf, screen: (u32, u32)) -> Shelf {
         // a file that cannot be read stays as it is: favorites then cannot be changed, instead of being lost
+        let edits = Edits::open(albums.with_file_name("edits")).unwrap_or_else(|e| {
+            eprintln!("edits: {e}");
+            Edits::default()
+        });
+        let edits = Arc::new(Mutex::new(edits));
         let store = Store::open(albums);
         if let Err(e) = &store {
             eprintln!("favorites and albums: {e}");
         }
         Shelf {
-            pics: Pictures::new(cache, screen),
+            pics: Pictures::new(cache.clone(), screen, edits.clone()),
             store,
+            edits,
+            share_dir: cache.with_file_name("share"),
+            editing: false,
             trash: Trash::default(),
             revision: 1,
             restored: None,
@@ -121,7 +136,7 @@ impl Shelf {
             gestures: Gestures::default(),
             ours: false,
             fingers: 0,
-            failed: channel(),
+            told: channel(),
             alarm: 0,
             status: (0, String::new(), String::new()),
         }
@@ -135,13 +150,44 @@ impl Shelf {
     pub fn albums(&self) -> &[Album] {
         self.store.as_ref().map_or(&[], |s| s.albums())
     }
-    /// How the window should be turned, like the phone: `held::turned`, but upright as the keyboard while a name is typed.
+    /// How the window should be turned, like the phone: `held::turned`, but upright as the keyboard while a name is typed,
+    /// and while a photo is edited.
     pub fn turned(&self) -> usize {
-        if self.sheet.as_ref().is_some_and(Sheet::naming) {
+        if self.editing || self.sheet.as_ref().is_some_and(Sheet::naming) {
             0
         } else {
             crate::held::turned()
         }
+    }
+    pub fn edit_of(&self, item: &Item) -> Option<Edit> {
+        if item.video {
+            return None;
+        }
+        edits::lock(&self.edits).get(item).cloned()
+    }
+    /// The size of the photo as it is shown, edited, in pixels; None if it is not known.
+    pub fn size(&self, item: &Item) -> Option<(u32, u32)> {
+        let (w, h) = (item.meta.width, item.meta.height);
+        (w > 0 && h > 0).then(|| self.edit_of(item).map_or((w, h), |e| e.size(w, h)))
+    }
+    /// The photo's edit from now on: all its pictures are made again. False: it could not be saved.
+    pub fn set_edit(&mut self, item: &Arc<Item>, edit: Edit) -> bool {
+        self.pics.forget(item);
+        let done = edits::lock(&self.edits).set(item, edit);
+        self.revision += 1;
+        if let Err(e) = &done {
+            eprintln!("edits: {e}");
+            self.say("Couldn't Be Saved");
+        }
+        done.is_ok()
+    }
+    /// Writes the edited photo beside the original, as a photo of its own for every app.
+    pub fn save_copy(&mut self, item: &Arc<Item>) {
+        let Some(edit) = self.edit_of(item) else { return };
+        let item = item.clone();
+        self.outside(Some("Saved as a Copy"), "The Copy Couldn't Be Saved", move || {
+            edits::save_copy(&item, &edit).map(drop).map_err(|e| format!("{}: {e}", item.path.display()))
+        });
     }
     /// Today on the wall clock, in days since 1970.
     pub fn today(&self) -> i64 {
@@ -279,6 +325,10 @@ impl Shelf {
         if homes.iter().any(known) {
             self.change(|s| s.forget(&homes));
         }
+        let forgot = edits::lock(&self.edits).forget(items);
+        if let Err(e) = forgot {
+            eprintln!("edits: {e}");
+        }
     }
     /// A photo was moved by us: the pages show it, and a list of Recently Deleted that was begun before is too old.
     fn changed(&mut self) {
@@ -297,21 +347,31 @@ impl Shelf {
     pub fn tidy(&self, all: &[Arc<Item>]) {
         self.pics.keep_only(&[all, self.deleted()].concat());
     }
+    /// An edited photo is shared as it is shown: drawn at full size into a file of its own first.
     pub fn share(&mut self, items: &[Arc<Item>]) {
-        let paths: Vec<PathBuf> = items.iter().map(|i| i.path.clone()).collect();
-        self.outside("Sharing Didn't Work", move || bus::share(&paths));
+        let photos: Vec<(Arc<Item>, Option<Edit>)> = items.iter().map(|i| (i.clone(), self.edit_of(i))).collect();
+        let dir = self.share_dir.clone();
+        self.outside(None, "Sharing Didn't Work", move || {
+            let edited: Vec<(Arc<Item>, Edit)> = photos.iter().filter_map(|(i, e)| Some((i.clone(), e.clone()?))).collect();
+            let mut made = edits::for_sharing(&dir, &edited).map_err(|e| format!("sharing edited photos: {e}"))?.into_iter();
+            let paths: Vec<PathBuf> =
+                photos.iter().map(|(i, e)| if e.is_some() { made.next().unwrap_or_default() } else { i.path.clone() }).collect();
+            bus::share(&paths)
+        });
     }
-    /// The phone's own editor opens in its gallery.
-    pub fn edit(&mut self, item: &Item) {
-        let path = item.path.clone();
-        self.outside("The Editor Didn't Open", move || bus::edit(&path));
-    }
-    fn outside(&mut self, failed: &'static str, f: impl FnOnce() -> Result<(), String> + Send + 'static) {
-        let tell = self.failed.0.clone();
+    /// On a thread: says `done` when it worked, `failed` when not.
+    fn outside(&mut self, done: Option<&'static str>, failed: &'static str, f: impl FnOnce() -> Result<(), String> + Send + 'static) {
+        let tell = self.told.0.clone();
         std::thread::spawn(move || {
-            if let Err(e) = f() {
-                eprintln!("{e}");
-                let _ = tell.send(failed.into());
+            let said = match f() {
+                Ok(()) => done,
+                Err(e) => {
+                    eprintln!("{e}");
+                    Some(failed)
+                }
+            };
+            if let Some(text) = said {
+                let _ = tell.send(text.into()); // nobody listens when the app closes
                 ui::wake();
             }
         });
@@ -345,7 +405,7 @@ impl Shelf {
     pub fn begin(&mut self) {
         self.dark = false;
         self.pics.begin();
-        while let Ok(text) = self.failed.1.try_recv() {
+        while let Ok(text) = self.told.1.try_recv() {
             self.say(&text);
         }
         if self.restored_until <= now() {
@@ -500,11 +560,18 @@ impl Shelf {
             look::theme()
         }
     }
-    /// The window is back in front: another app may have changed favorites and albums.
+    /// The window is back in front: another app may have changed favorites, albums and edits.
     pub fn reload(&mut self) {
         if let Ok(Err(e)) = self.store.as_mut().map(Store::reload) {
             eprintln!("favorites and albums: {e}");
         }
+        let mut e = edits::lock(&self.edits);
+        match e.reload() {
+            Ok(Some(old)) => self.pics.redo(|i| old.get(i) != e.get(i)),
+            Ok(None) => {}
+            Err(why) => eprintln!("edits: {why}"),
+        }
+        drop(e);
         self.revision += 1;
         self.look(); // the Camera may have deleted something
     }

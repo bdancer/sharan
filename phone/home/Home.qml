@@ -292,10 +292,10 @@ Item {
             boundsBehavior: Flickable.DragOverBounds
             interactive: !home.dragKey
             cacheBuffer: width * 20
-            delegate: MouseArea {       // empty places: hold to arrange, tap to finish
+            delegate: MouseArea {       // empty places: tap to finish arranging. A hold does nothing (a phone on a stand); arranging begins on an icon
                 width: pager.width
                 height: pager.height
-                onPressAndHold: if (index < home.pageCount) home.editing = true
+                onPressAndHold: {}
                 onClicked: home.stopEditing()
 
                 Loader {

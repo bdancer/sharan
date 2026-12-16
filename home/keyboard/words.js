@@ -27,12 +27,13 @@ function load(names, own) {
     var had = langs
     tables()
     langs = {}
-    order = names
     names.forEach(function (l) { if (had[l]) langs[l] = had[l] })
     had = null
     names.forEach(function (l) {
         if (langs[l]) return
-        var d = langs[l] = JSON.parse(read("words/" + l + ".json")), by = {}
+        var text = read("words/" + l + ".json")
+        if (!text) return                               // without the package sharan-words: no words to offer
+        var d = langs[l] = JSON.parse(text), by = {}
         d.all.split("\n").forEach(function (w) {
             var k = fold(w.slice(0, -1).toLowerCase(), d.keep)
             if (k) (by[k.length] = by[k.length] || []).push(k)
@@ -45,6 +46,7 @@ function load(names, own) {
         by = d = null
         if (typeof gc === "function") gc()              // megabytes of the file as it was, and of the last list
     })
+    order = names.filter(function (l) { return langs[l] })
     mine = Object.create(null)
     own.forEach(function (w) { mine[w[0]] = w[1] })
 }

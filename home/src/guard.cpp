@@ -60,6 +60,8 @@ void Guard::close(int &argc, char **argv)
     if (platform.substr(0, 7) == "wayland"sv) {
         if (setresgid(getgid(), getgid(), getgid()) != 0)
             _exit(1);
-        std::fputs("sharan: not the phone's display, so without the group\n", stderr);
+        // said when a home screen starts there, not for a command such as "sharan off" typed in the Terminal app
+        if (argc < 2 || argv[1][0] == '-')
+            std::fputs("sharan: not the phone's display, so without the group\n", stderr);
     }
 }

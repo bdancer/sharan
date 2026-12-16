@@ -1,5 +1,5 @@
-//! Messages to other programs of the phone: its share menu and its photo editor.
-use std::path::{Path, PathBuf};
+//! Messages to other programs of the phone: its share menu.
+use std::path::PathBuf;
 use ui::bus::{call, quote, Bus, Who};
 
 /// What kind of files these are, as the share menu wants to know it.
@@ -30,12 +30,6 @@ pub(crate) fn share(paths: &[PathBuf]) -> Result<(), String> {
     let text = format!("({{'resources': <[{}]>, 'mimeType': <'{}'>}},)", list.join(", "), mime(paths));
     const SHARE: Who = Who(Bus::Session, "org.sailfishos.share", "/", "org.sailfishos.share");
     call(&SHARE, "share", "(a{sv})", &text).map(drop)
-}
-/// Opens the photo in the editor of the phone's own gallery. It saves a copy beside the photo.
-pub(crate) fn edit(path: &Path) -> Result<(), String> {
-    let text = format!("({},)", quote(&path.to_string_lossy()));
-    const GALLERY: Who = Who(Bus::Session, "com.jolla.gallery", "/com/jolla/gallery/ui", "com.jolla.gallery.ui");
-    call(&GALLERY, "editFile", "(s)", &text).map(drop)
 }
 
 #[cfg(test)]

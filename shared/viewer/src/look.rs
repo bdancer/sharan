@@ -64,7 +64,8 @@ pub fn actions(c: &mut Canvas, t: Theme, list: &[(Icon, &str, Color)], bar: Rect
         c.text(word, r.center().0, r.y + 42.0, semi(12.0), Align::Center, fade(*color, a));
     }
 }
-fn action(bar: Rect, i: usize, n: usize) -> Rect {
+/// The place of the action `i` of `n`.
+pub fn action(bar: Rect, i: usize, n: usize) -> Rect {
     let each = (bar.w - 10.0 - 4.0 * (n as f32 - 1.0)) / n as f32;
     Rect::new(bar.x + 5.0 + (each + 4.0) * i as f32, bar.y + 5.0, each, 56.0)
 }

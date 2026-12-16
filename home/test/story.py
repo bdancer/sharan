@@ -107,10 +107,10 @@ def tell(p, out, say, finding):
         p.tap(0.5, 0.5)
         p.home()
         check("home by a swipe", "homeShown")
-        for n, (title, color) in enumerate((("Atlas", "#1a1b26"), ("Trains", "#3b2f4a"))):
-            p.client(title, color=color, cover=1)
+        for n, (title, color, cover) in enumerate((("Atlas", "#1a1b26", "cover"), ("Trains", "#3b2f4a", "late-cover"))):
+            p.client(title, color=color, **{cover: 1})
             check("another window", "windows.list.count", str(n + 2), 10)
-            covers = "[].filter.call(windows.frame.window.children, function (c) { return c.category === 'cover' })"
+            covers = "[].filter.call(windows.frame.window.children, function (c) { return c.title === '_CoverWindow' })"
             check(
                 "its cover is there, and not to be seen",
                 f"{covers}.map(function (c) {{ return c.visible }}).join()",
@@ -305,6 +305,25 @@ def tell(p, out, say, finding):
         p.ask("volumeControl.windowVisible = true")
         time.sleep(0.6)
         shot("volume")
+        time.sleep(1.6)  # its bar goes after 1.5 s
+        p.ask("shade.show(0)")
+        time.sleep(0.6)
+        p.ask("volumeControl.windowVisible = true")
+        check(
+            "over the open controls, with their own slider, the volume bar stays away", "!volumeControl.windowVisible"
+        )
+        was = p.ask("volumeControl.volume")
+        p.ask("volumeControl.volumeKeyPressed(Qt.Key_VolumeUp)")
+        p.ask("volumeControl.volumeKeyReleased(Qt.Key_VolumeUp)")
+        time.sleep(0.3)
+        check("a key there: no bar either", "!volumeControl.windowVisible")
+        check("and it moves their slider", f"volumeControl.volume !== {was} || volumeControl.maximumVolume === 0")
+        p.ask("shade.hide()")
+        time.sleep(1.6)
+        p.ask("volumeControl.volumeKeyPressed(Qt.Key_VolumeDown)")
+        p.ask("volumeControl.volumeKeyReleased(Qt.Key_VolumeDown)")
+        check("a volume key changes the volume and shows its bar", "volumeControl.windowVisible")
+        time.sleep(1.6)
 
     def calls():
         p.set("/test/call", "true")

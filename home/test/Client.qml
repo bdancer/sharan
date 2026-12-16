@@ -7,7 +7,7 @@ Rectangle {
     readonly property real wide: turned ? height : width
     color: kind === "dialog" || kind === "overlay" ? "transparent" : paint
     Rectangle { visible: kind === "overlay"; y: 1500; width: parent.width; height: parent.height - y; color: "#16161e" }
-    MouseArea { anchors.fill: parent; enabled: kind !== "overlay"; onClicked: page.taps++ }
+    MouseArea { anchors.fill: parent; enabled: kind !== "overlay"; onClicked: console.log("APP tap " + ++page.taps) }
     Item {
         anchors.centerIn: parent
         width: page.wide; height: turned ? parent.width : parent.height; rotation: turned ? 90 : 0

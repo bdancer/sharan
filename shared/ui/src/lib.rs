@@ -2,6 +2,7 @@
 //! An app implements `App` and hands itself to `run`.
 pub mod anim;
 pub mod bus;
+mod fonts;
 mod gl;
 #[cfg(unix)]
 pub mod held;
@@ -30,11 +31,11 @@ mod value;
 mod wl;
 
 pub use bus::Value;
-pub use gl::{cover, display, fade, rgb, Align, Canvas, Color, Part, Rect, Style, Tex, Upload, Weight, WHITE, WHOLE};
+pub use gl::{cover, display, fade, rgb, Align, Canvas, Color, Edited, Part, Rect, Style, Tex, Upload, Weight, WHITE, WHOLE};
 pub use touch::{Gesture, Gestures, Phase, Touch};
 
 use std::ffi::c_int;
-use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicI32, AtomicI64, Ordering};
 
 pub trait App {
     /// Draws the whole frame. `true` asks for the next one at once, because something is moving.
@@ -61,6 +62,23 @@ static SHOT: std::sync::Mutex<Option<std::path::PathBuf>> = std::sync::Mutex::ne
 static MEASURE: AtomicBool = AtomicBool::new(false);
 static GPU: AtomicBool = AtomicBool::new(false);
 static QUIT: AtomicBool = AtomicBool::new(false);
+static FRAME: AtomicI64 = AtomicI64::new(0);
+
+/// When the picture now drawn is to be seen, in ns of `sys::now`: one refresh of the screen (90 a second) after the last
+/// one while things move, so that what moves takes even steps, however unevenly the pictures get drawn.
+pub fn frame_time() -> i64 {
+    match FRAME.load(Ordering::Relaxed) {
+        0 => sys::now(),
+        t => t,
+    }
+}
+fn next_frame() {
+    const PERIOD: i64 = 1_000_000_000 / 90;
+    let (now, last) = (sys::now(), FRAME.load(Ordering::Relaxed));
+    // after a rest it starts again from now; it never falls a refresh behind nor runs more ahead than the pictures on their way
+    let t = if now - last > 3 * PERIOD { now } else { (last + PERIOD).clamp(now - PERIOD, now + 3 * PERIOD) };
+    FRAME.store(t, Ordering::Relaxed);
+}
 extern "C" {
     fn eventfd(n: u32, flags: c_int) -> c_int;
     fn write(fd: c_int, p: *const u64, n: usize) -> isize;
@@ -223,8 +241,9 @@ fn turn<A: App>(win: &mut wl::Window, c: &mut Canvas, mut app: A) -> Result<A, S
     let mut fingers = 0u32; // one bit for each on the screen
     let mut times = Times::default();
     // Frames on their way to the screen at the same time. With one, the compositor's answer comes too late for its next
-    // round, and the screen (90 Hz) shows every second picture only. Each more is a picture more behind the finger.
-    let most = std::env::var("UI_FRAMES").ok().and_then(|v| v.parse().ok()).filter(|n| (1..=3).contains(n)).unwrap_or(2);
+    // round, and the screen (90 Hz) shows every second picture only; with two still about one in four is missed
+    // (measured on the phone: a new picture every 13.9 ms, with three every 11.3). Each more is a picture more behind the finger.
+    let most = std::env::var("UI_FRAMES").ok().and_then(|v| v.parse().ok()).filter(|n| (1..=3).contains(n)).unwrap_or(3);
     loop {
         // the compositor says it; a frame that is not shown for long says it too, as with the display off
         let late = win.news().hidden || win.news().flying > 0 && sys::ms(sys::now() - asked) > 900.0;
@@ -245,6 +264,7 @@ fn turn<A: App>(win: &mut wl::Window, c: &mut Canvas, mut app: A) -> Result<A, S
         if dirty && win.news().flying < most {
             let t = [sys::now(), asked];
             let spins = c.spin();
+            next_frame();
             dirty = app.draw(c) | spins;
             win.ask_frame();
             asked = sys::now();

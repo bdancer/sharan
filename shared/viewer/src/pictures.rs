@@ -1,4 +1,5 @@
 //! Decoded pictures on the graphics chip: what the frame needs is loaded, what no frame needs goes when room is short.
+use library::edits;
 use library::index::Item;
 use library::load::{Job, Loader};
 use std::collections::{HashMap, VecDeque};
@@ -41,10 +42,10 @@ pub struct Pictures {
     frame: u64,
 }
 impl Pictures {
-    /// `cache` is a folder of our own for thumbnails, `screen` the size in pixels.
-    pub fn new(cache: PathBuf, screen: (u32, u32)) -> Pictures {
+    /// `cache` is a folder of our own for thumbnails, `screen` the size in pixels. Pictures are drawn with the edits.
+    pub fn new(cache: PathBuf, screen: (u32, u32), edits: edits::Shared) -> Pictures {
         let (tell, came) = channel();
-        let loader = Loader::new(cache, 512 << 20, screen, 6, move |job, picture| {
+        let loader = Loader::new(cache, 512 << 20, screen, 6, edits, move |job, picture| {
             let _ = tell.send((job, picture)); // nobody listens any more when the app closes
             ui::wake();
         });
@@ -99,6 +100,10 @@ impl Pictures {
     pub fn forget(&mut self, item: &Item) {
         self.have.retain(|job, _| *job.0 != *item);
         self.loader.forget(item);
+    }
+    /// The pictures of these photos are made again: another app changed their edits.
+    pub fn redo(&mut self, again: impl Fn(&Item) -> bool) {
+        self.have.retain(|job, _| !again(&job.0));
     }
     /// Removes the thumbnails of everything but these photos from the folder.
     pub fn keep_only(&self, items: &[Arc<Item>]) {

@@ -2,7 +2,7 @@
 # dependencies = ["pillow", "fonttools", "resvg-py", "playwright", "ziglang", "cargo-zigbuild"]
 # ///
 """uv run pack.py [--again] [folder]     makes sharan-<version>-1.aarch64.rpm in build/package/rpms (or the folder): the one
-package for everybody. Run ../../settings/package.py first, then this one (it uses the build container).
+package for everybody, and beside it sharan-words, the keyboard's word lists with a version of their own. Run ../../settings/package.py first, then this one (it uses the build container).
 
 It builds root's part of the package (the look in the phone's original apps as recipes, the program that follows them on the
 phone, the helper for updates, the units, the key that updates are signed with) and hands it to ../../home/check.py package,
@@ -10,12 +10,11 @@ which builds the home screen and makes the rpm of everything with ../../home/sha
 built the last time.
 
 Of the phone maker's work nothing goes in. A file of ours that was made from one of theirs becomes a recipe: which parts of
-the files on the phone it takes, and our words between them, see sync/src/main.rs. Every sum is checked on the phone, so the
+the files on the phone it takes, and our words between them, see sync/src/lib.rs. Every sum is checked on the phone, so the
 recipes fit one version of Sailfish OS only (made-for), and the phone leaves its apps alone on every other one.
 clean.py checks the finished package once more, file by file, against every original file that lies on this computer.
 """
 
-import hashlib
 import io
 import json
 import os
@@ -24,7 +23,6 @@ import shutil
 import subprocess
 import sys
 import tarfile
-from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -32,149 +30,45 @@ PHONE = HERE.parent
 sys.path.insert(0, str(PHONE))
 import release
 
-B = release.B = PHONE / "build/package"
+# SHARAN_PACKAGE: a folder of one's own, to build beside another build
+B = release.B = Path(os.environ.get("SHARAN_PACKAGE") or PHONE / "build/package")
 ROOT, OUT = B / "root", B / "rpms"
 HOME = PHONE.parent / "home"
 # The keyboard is a program of our own now (home/keyboard): the look does not reach into the original one any more
 PLACES = {p: v for p, v in release.PLACES.items() if not p.startswith("over/Key")}
 TARGET = "aarch64-unknown-linux-musl"
 IMAGE = "sharan-package"
-N = 24  # a piece this long that is the same in one of the phone's own files is taken from there
-LONG = 40  # no piece of ours this long may be found in one of the original files
 # the places that every phone has: a piece of any file may come from there. (An app of the other places may have been removed.)
 CORE = ("ui", "over/Silica", "over/Lipstick", "settings", "over/Settings")
-TEXT = (".qml", ".js", ".qm", ".ttf", "", ".conf")
-sha = lambda data: hashlib.sha256(data).hexdigest()
 
 
-def table(piece):
-    """Is it a row of numbers, 1 2 3 4, as in every font and picture?"""
-    step = lambda n: max(Counter((y - x) % 256 for x, y in zip(piece, piece[n:])).values()) / len(piece)
-    return (0 in piece or not piece.isascii()) and max(step(1), step(2)) > 0.4
-
-
-class Stock:
-    """The phone's own files in the folders that we show, as they are on the phone."""
-
-    def __init__(self):
-        self.files, self.index, self.near = [], {}, {}  # near: the first one in each place
-        for place, (target, folder) in PLACES.items():
-            # the folders of some places hold the copies of others, too
-            for f in sorted(Path(folder).glob("*" if place in ("fonts", "over/KeyEntry") else "**/*")):
-                if f.is_file():
-                    self.files.append((f"{target[1:]}/{f.relative_to(folder).as_posix()}", f.read_bytes()))
-                    for at in range(0, len(self.files[-1][1]) - N, 8):
-                        key = self.files[-1][1][at : at + N]
-                        self.near.setdefault((place, key), (len(self.files) - 1, at))
-                        if place in CORE:
-                            self.near.setdefault(key, (len(self.files) - 1, at))
-                        if len(many := self.index.setdefault(key, [])) < 50:
-                            many.append((len(self.files) - 1, at))
-        self.number = {name: i for i, (name, _) in enumerate(self.files)}
-
-    def delta(self, data, own, place):
-        """data as [bytes of ours | (file, from, length)]. From its own file first, from the same place, then from what every phone has: an app may have been removed."""
-        local = {}
-        if own is not None:
-            theirs = self.files[own][1]
-            for at in range(len(theirs) - N):
-                local.setdefault(theirs[at : at + N], (own, at))
-        ops, ours, p, last = [], bytearray(), 0, None
-        while p < len(data):
-            key, hit = data[p : p + N], None
-            if len(key) == N:
-                if last and (at := self.files[last[0]][1].find(key, last[1])) >= 0:  # go on where the last piece ended
-                    hit = last[0], at
-                hit = hit or local.get(key) or self.near.get((place, key)) or self.near.get(key)
-            if not hit:
-                ours.append(data[p])
-                p += 1
-                continue
-            (i, at), theirs, length = hit, self.files[hit[0]][1], N
-            while p + length < len(data) and at + length < len(theirs) and data[p + length] == theirs[at + length]:
-                length += 1
-            if ours:
-                ops.append(bytes(ours))
-                ours = bytearray()
-            ops.append((i, at, length))
-            p, last = p + length, (i, at + length)
-        return ops + [bytes(ours)] * bool(ours)
-
-    def found(self, data):
-        """The longest piece of data that is in one of the phone's own files, if it is long"""
-        best, p = (0, ""), 0
-        while p < len(data) - N:
-            most = N
-            for i, at in self.index.get(data[p : p + N], ()):
-                theirs, a, z = self.files[i][1], 0, N
-                while a < p and a < at and data[p - a - 1] == theirs[at - a - 1]:
-                    a += 1
-                while p + z < len(data) and at + z < len(theirs) and data[p + z] == theirs[at + z]:
-                    z += 1
-                most = max(most, z)
-                piece = data[p - a : p + z]
-                if (size := len(b" ".join(piece.split()))) > best[0] and not table(piece):  # spaces are nobody's work
-                    best = size, self.files[i][0]
-            p += most - N + 1  # what begins before the end of this piece is also found from there, backwards
-        return best if best[0] >= LONG else None
+def maker():
+    """The program that makes the recipes and looks for the phone's software in a package (sync/src/bin/pack.rs), built for
+    this computer"""
+    here = HERE / "sync"
+    subprocess.run(
+        ["cargo", "build", "--quiet", "--release", "--features", "maker", "--bin", "pack"], cwd=here, check=True
+    )
+    return here / "target/release" / ("pack.exe" if os.name == "nt" else "pack")
 
 
 def recipes():
-    """Fills root/usr/share/sharan. Says what is in it."""
-    stock, parts, where, of, lines, used = Stock(), bytearray(), {}, {}, [], {}
-    number = lambda i: used.setdefault(i, len(used))
-    name = {p: p.replace("/", "-") for p in PLACES}  # one folder for each, without folders above it
-    whole = {}
-    for place, (target, _) in PLACES.items():
-        folder = B / ("release-ui" if place == "ui" else place)
-        for f in sorted(x for x in folder.rglob("*") if x.is_file()):
-            path, data = f.relative_to(folder).as_posix(), f.read_bytes()
-            own = stock.number.get(f"{target[1:]}/{path}")
-            if own is not None and stock.files[own][1] == data:
-                continue
-            base = "-" if own is None else number(own)
-            ops = stock.delta(data, own, place) if f.suffix in TEXT else [data]
-            taken = sum(o[2] for o in ops if isinstance(o, tuple))
-            if taken < N:
-                whole[sha(data)] = data
-                lines.append(f"F {sha(data)} {base} {name[place]}/{path}")
-                continue
-            made = []
-            for o in ops:
-                if isinstance(o, tuple):
-                    made.append(f"c{number(o[0])}:{o[1]}:{o[2]}")
-                else:
-                    if o not in where:
-                        where[o], of[o] = len(parts), path
-                        parts += o
-                    made.append(f"p{where[o]}:{len(o)}")
-            lines.append(f"R {sha(data)} {base} {','.join(made)} {name[place]}/{path}")
-    # nothing of the phone's own software
-    bad, theirs = [], {sha(d) for _, d in stock.files}
-    for what, data in [(of[p], p) for p in where] + [(next(x for x in lines if h in x), d) for h, d in whole.items()]:
-        if sha(data) in theirs:
-            bad.append(f"this is a file of the phone: {what}")
-        if len(data) >= LONG and not re.search(r"OFL-|\.ttf$", what) and (hit := stock.found(data)):
-            bad.append(f"{hit[0]} bytes of {what} are in the phone's {hit[1]}")
-        if re.search(rb"(?i)copyright[^\n]{0,40}jolla|jolla ltd", re.sub(rb"// Based on [^\n]*", b"", data)):
-            bad.append(f"the maker's name as the author: {what}")
-    if bad:
-        raise SystemExit("\n".join(bad))
-    ours = ROOT / "usr/share/sharan"
-    (ours / "files").mkdir(parents=True)
-    for h, data in whole.items():
-        (ours / "files" / h).write_bytes(data)
-    (ours / "parts").write_bytes(parts)
-    text = (
-        [f"P {name[p]} {t}" for p, (t, _) in PLACES.items()]
-        + [f"S {sha(stock.files[i][1])} {stock.files[i][0]}" for i in used]
-        + lines
+    """Fills root/usr/share/sharan, see sync/src/bin/pack.rs. Says what is in it."""
+    places = B / "places.txt"
+    places.write_text(
+        "".join(
+            f"{p}\t{t}\t{Path(copy)}\t{B / ('release-ui' if p == 'ui' else p)}"
+            # the folders of some places hold the copies of others, too
+            f"\t{'top' if p in ('fonts', 'over/KeyEntry') else 'all'}\t{'core' if p in CORE else '-'}\n"
+            for p, (t, copy) in PLACES.items()
+        ),
+        encoding="utf-8",
     )
-    (ours / "recipes").write_text("\n".join(text) + "\n", encoding="utf-8", newline="\n")
-    print(
-        f"{len(lines)} files: {len(whole)} different whole ones ({sum(map(len, whole.values())) >> 10} KB), the rest from {len(used)} of the phone's with {len(parts) >> 10} KB of ours"
-    )
-    return name
+    # what each file came to is kept beside root/, which is made anew each time
+    made = subprocess.run([maker(), "recipes", places, ROOT / "usr/share/sharan", B / "recipes.cache"], check=False)
+    if made.returncode:
+        raise SystemExit(made.returncode)
+    return {p: p.replace("/", "-") for p in PLACES}
 
 
 def rust():
@@ -191,6 +85,25 @@ def rust():
         check=True,
         env=env,
     )
+    for test in ([], ["--profile", "test"]):  # the maker, for this computer, and its tests
+        subprocess.run(
+            [
+                "cargo",
+                "clippy",
+                "--quiet",
+                *test,
+                "--features",
+                "maker",
+                "--bin",
+                "pack",
+                "--lib",
+                "--",
+                "-D",
+                "warnings",
+            ],
+            cwd=here,
+            check=True,
+        )
     # the program must not tell where it was built
     remap = json.dumps([f"--remap-path-prefix={Path.home()}=~", f"--remap-path-prefix={PHONE.parent}=src"])
     subprocess.run(
@@ -236,7 +149,7 @@ def contents():
         "sharan-guard.service",
         "sharan-daily.service",
         "sharan-daily.timer",
-        "sharan-do@.service",
+        "sharan@.service",
     ):
         add(units / u, f"{system}/{u}")
     add(units / "sharan-tidy.service", f"{user}/sharan-tidy.service")
@@ -326,9 +239,10 @@ def rpm(version, out):
         env=os.environ | {"SHARAN_MORE": str(part), "OUT": str(made), "PYTHONUTF8": "1"},
     )
     out.mkdir(parents=True, exist_ok=True)
-    file = out / f"sharan-{version}-1.aarch64.rpm"
-    shutil.copy(made / file.name, file)
-    print(f"{file}: {file.stat().st_size >> 10} KB")
+    words = (HOME / "keyboard/words/VERSION").read_text().strip()  # the word lists: a package of their own
+    for name in (f"sharan-{version}-1.aarch64.rpm", f"sharan-words-{words}-1.noarch.rpm"):
+        shutil.copy(made / name, out / name)
+        print(f"{out / name}: {(out / name).stat().st_size >> 10} KB")
 
 
 def quoted(text):

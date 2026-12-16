@@ -65,6 +65,7 @@ class Keys:
         self.p, self.out, self.finding, self.say = p, out, finding, say
         self.code, self.codes, self.page, self.type, self.wide, self.secret = "en", ["en"], "letters", 0, False, False
         self.numbers, self.comma, self.app, self.seen, self.boards, self.checks = False, True, None, 0, {}, 0
+        self.landscape = "full"  # Settings, In Landscape: full, split, float
         self.all = node("layouts")
 
     # ---------- where things are ----------
@@ -80,6 +81,8 @@ class Keys:
             "globe": len(self.codes) > 1,
             "emoji": not self.secret,
             "pad": NOTCH / U if self.wide else 0,
+            # the test turns the app by 90: the cutout at its left
+            "split": [NOTCH / U + 13, 13] if self.split() else None,
         }
         key = self.code + json.dumps(o)
         if key not in self.boards:
@@ -89,12 +92,24 @@ class Keys:
     def bar(self):
         return 0 if self.type in (1, 2) else round((46 if self.wide else 44) * U)
 
+    def split(self):
+        return self.wide and self.type not in (1, 2) and self.landscape != "full"
+
+    def top(self):
+        """Where the keys begin: below the words, or inside the halves' cards"""
+        return round((16 if self.landscape == "float" else 6) * U) if self.split() else self.bar()
+
+    def lifted(self):
+        """How far the floating halves are above the edge, as long as nobody moved them"""
+        return round(60 * U) if self.split() and self.landscape == "float" else 0
+
     def high(self):
-        return self.bar() + round(self.board()["height"] * U) + round((4 if self.wide else 38) * U)
+        under = round(6 * U) + self.lifted() if self.lifted() else round((4 if self.wide else 38) * U)
+        return self.top() + round(self.board()["height"] * U) + under
 
     def screen(self, x, y):
         """A place of the keyboard, in units from the upper left corner of its keys, as a part of the screen"""
-        x, y = x * U, (W if self.wide else H) - self.high() + self.bar() + y * U
+        x, y = x * U, (W if self.wide else H) - self.high() + self.top() + y * U
         return ((W - y) / W, x / H) if self.wide else (x / W, y / H)
 
     def key(self, what):
@@ -189,12 +204,13 @@ class Keys:
         self.seen = len(self.p.said())
         self.type = {"number": 1, "phone": 2, "email": 3, "url": 4}.get(kind, 0)
         self.secret, self.wide, self.page = kind == "hidden", turned, "letters"
+        title = more.pop("title", "Notes")
         options = {"field": kind, **more}
         self.app = self.p.start(
             [
                 self.p.stranger,
                 "--title",
-                "Notes",
+                title,
                 *(["--turned"] if turned else []),
                 *[w for k, v in options.items() for w in ("--" + k, str(v))],
             ],
@@ -202,7 +218,7 @@ class Keys:
         )
         self.true(
             f"a field ({kind}{', turned' if turned else ''}): the keyboard comes, as high as its keys",
-            lambda: abs(self.shown() - self.high()) < 2,
+            lambda: abs(self.shown() - self.high() + self.lifted()) < 2,
             20,
         )
         time.sleep(0.5)
@@ -232,7 +248,11 @@ def run(p, server, out, finding, say, parts=(), lists=None, real=False):
     began = time.time()
     server()
     say(f"METRIC keyboard program start ms={(time.time() - began) * 1000:.0f}")
-    todo = [part for part in PARTS if (not parts or part.__name__ in parts) and not (real and part in ONLY_VIRTUAL)]
+    todo = [
+        part
+        for part in (*PARTS, *ONLY_ON_REQUEST)
+        if (part.__name__ in parts if parts else part not in ONLY_ON_REQUEST) and not (real and part in ONLY_VIRTUAL)
+    ]
     for part in todo:
         t, before = time.time(), k.checks
         try:
@@ -439,6 +459,40 @@ def turned(k, p):
     k.shot("turned-number")
 
 
+def landscape(k, p):
+    """On its side, Split and Floating Halves (Settings, In Landscape): both halves type, the words sit between them, nothing
+    between the halves types but reaches the app, and the emoji take the whole width"""
+    k.layouts(["en"])
+    for way in ("split", "float"):
+        k.set(SET + "landscape", f"'{way}'")
+        k.landscape = way
+        k.field("free", turned=True)
+        k.typed("zo ba")
+        right = [x for x in k.board()["keys"] if x["kind"] == "space"][1]
+        k.tap(right)
+        k.typed("hy")
+        # between the halves, above the words and below the field: the app's page, which counts the tap
+        b, taps = k.board(), p.said().count("APP tap ")
+        p.tap(
+            *k.screen((b["halves"][0] + b["half"] + b["halves"][1]) / 2, b["height"] - k.bar() / U - 15), wait_for=0.4
+        )
+        k.true(
+            f"{way}: a tap between the halves reaches the app beneath",
+            lambda taps=taps: p.said().count("APP tap ") > taps,
+        )
+        k.want(f"{way}: the letters of both halves and their space bars, and nothing between them", "Zo ba hy")
+        k.shot(f"turned-{way}")
+        k.tap("signs")
+        k.typed("19")
+        k.tap("letters")
+        k.want(f"{way}: signs", "Zo ba hy19")
+        k.tap("emoji", 1.2)
+        k.shot(f"turned-{way}-emoji")
+    k.set(SET + "landscape", "'full'")
+    k.landscape = "full"
+    k.close()
+
+
 def words(k, p, lists):
     """The bar of words: what completes, what comes next, what was learned and is forgotten again, and the correction on the space bar"""
     k.layouts(["en"])
@@ -501,6 +555,17 @@ def words(k, p, lists):
     k.typed("gruf")
     k.offer(1)
     k.true("what was typed into a hidden field is not learned", lambda: "grufty" not in k.text())
+    k.field("words")
+    k.layouts(["bg", "en"], "bg")  # while the keyboard is shown: its list comes with it
+    made = node("wrong", "bg", lists)
+    k.typed(made["word"][:4])
+    began = time.time()
+    while k.text() == made["word"][:4] and time.time() - began < 30:
+        k.offer(1)
+    k.true(
+        f"a layout chosen while typing brings its own list ({made['begins'][1:2]})",
+        lambda: k.text() == made["begins"][1] + " ",
+    )
 
 
 def emoji(k, p):
@@ -755,7 +820,60 @@ def fallback(k, p, server):
         server()
 
 
-PARTS = (letters, signs, pads, turned, words, emoji, cursor, settings, close, paste, switch, fallback, layouts)
+def showcase(k, p):
+    """The three pictures of the site: a search, emoji that were entered, Bulgarian. Only on request: check.py keyboard showcase"""
+
+    def warm(first):  # the list of words is read when the first word is asked for
+        k.field("words")
+        k.typed(first)
+        began = time.time()
+        while k.text() == first and time.time() - began < 180:
+            k.offer(1)
+        k.say(f"showcase: the list of {k.code} after {time.time() - began:.0f} s, {first!r} became {k.text()!r}")
+
+    k.layouts(["en"])
+    warm("hell")
+    k.field("words", title="Search")
+    k.typed("youtube sailfish os revi")
+    time.sleep(1.5)
+    k.shot("showcase-search")
+    k.layouts(["en"])
+    k.field("words", title="Messages")
+    k.typed("see you at the lake ")
+    k.tap("emoji", 1.5)
+    head, cell, across = 35, 46, (387 - 16) // 46
+    spot = lambda n: k.screen(
+        8 + (n % across + 0.5) * (387 - 16) / across, -k.bar() / U + head + (n // across + 0.5) * cell
+    )
+    for n in (11, 3, 19):
+        p.tap(*spot(n), wait_for=0.5)
+    k.say(f"showcase text: {k.text()!r}")
+    k.shot("showcase-emoji")
+    k.layouts(["bg", "en"], "bg")
+    warm("здра")
+    k.field("words", title="Messages")
+    k.typed("добро утр")
+    time.sleep(1.5)
+    k.shot("showcase-bulgarian")
+
+
+PARTS = (
+    letters,
+    signs,
+    pads,
+    turned,
+    landscape,
+    words,
+    emoji,
+    cursor,
+    settings,
+    close,
+    paste,
+    switch,
+    fallback,
+    layouts,
+)
+ONLY_ON_REQUEST = (showcase,)
 ONLY_VIRTUAL = (
     paste,
     switch,

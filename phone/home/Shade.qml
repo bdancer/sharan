@@ -123,7 +123,9 @@ Item {
     Component {
         id: slider
         MouseArea {
-            property real value             // 0..1
+            property real value             // 0..1, as the system has it
+            property real finger            // 0..1, where the finger is: shown at once, the system follows a moment later
+            readonly property real shown: going && pressed || settle.running ? finger : value
             property string icon
             property bool auto             // it follows the light in the room
             property real from
@@ -134,11 +136,13 @@ Item {
             preventStealing: true
             onPressed: { from = value; y0 = mouse.y; going = false }
             onClicked: if (!going) tapped()
-            onPositionChanged: if (going = going || Math.abs(mouse.y - y0) > look.s8) moved(Math.max(0, Math.min(1, from + (y0 - mouse.y) / height)))
+            onPositionChanged: if (going = going || Math.abs(mouse.y - y0) > look.s8) { finger = Math.max(0, Math.min(1, from + (y0 - mouse.y) / height)); moved(finger) }
+            onReleased: if (going) settle.restart()
+            Timer { id: settle; interval: 700 }
             Rectangle { anchors.fill: parent; radius: look.r24; color: look.c.chip }
             Item {
                 anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
-                height: parent.height * parent.value
+                height: parent.height * parent.shown
                 clip: true
                 Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: parent.parent.height; radius: look.r24; color: look.c.accent }
             }
@@ -146,9 +150,9 @@ Item {
                 visible: parent.auto
                 anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: look.s12 }
                 text: "Auto"; font { family: medium.name; pixelSize: look.small }
-                color: parent.value > .85 ? look.c.onAccent : look.c.on
+                color: parent.shown > .85 ? look.c.onAccent : look.c.on
             }
-            Glyph { anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: (parent.width - height) / 2 } name: parent.icon; color: parent.value > .25 ? look.c.onAccent : look.c.on }
+            Glyph { anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: (parent.width - height) / 2 } name: parent.icon; color: parent.shown > .25 ? look.c.onAccent : look.c.on }
         }
     }
 
@@ -312,6 +316,9 @@ Item {
                     x: controls.cx(3); y: controls.cy(2); width: shade.itemSize; height: controls.pair
                     sourceComponent: slider
                     onLoaded: { item.icon = "vol"; item.value = Qt.binding(function () { return sound.volume / Math.max(1, sound.maximumVolume) }) }
+                    // this control of its own hears of a change by the keys only when the sound system has made it, which lags
+                    Connections { target: Lipstick.compositor; onVolumeNowChanged: if (Lipstick.compositor.volumeNow >= 0) loud.item.value = Lipstick.compositor.volumeNow / Math.max(1, sound.maximumVolume) }
+                    Connections { target: sound; onVolumeChanged: loud.item.value = sound.volume / Math.max(1, sound.maximumVolume) }
                     Connections { target: loud.item; onMoved: sound.volume = Math.min(sound.restrictedVolume, Math.round(to * sound.maximumVolume)) }
                 }
                 Repeater {

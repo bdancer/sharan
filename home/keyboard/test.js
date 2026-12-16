@@ -55,6 +55,48 @@ for (const code of codes) {
     ok(l.upper === false ? letters.every(k => k.upper === k.text) : letters.some(k => k.upper !== k.text), code + " capitals")
     ok(E.places(letters).every(p => p.length === 3 && p[1] >= 0 && p[2] >= 0), code)
 }
+// on its side, split: two halves in the lower corners, the cutout's one beside it, every row parted in its middle
+for (const code of codes) {
+    const l = L[code]
+    for (const page of ["letters", "signs", "more"]) for (const type of [0, 3, 4]) for (const all of [false, true]) for (const ends of [[33, 8], [8, 33]]) {
+        const why = ["split", code, page, type, all, ends].join(" ")
+        const b = E.keys(l, { w: 852, wide: true, page, type, numbers: all, comma: all, globe: all, emoji: all, split: ends })
+        const [at, w] = [b.halves, b.half], halves = [b.keys.filter(k => k.x < at[1]), b.keys.filter(k => k.x >= at[1])]
+        ok(w >= 193 && w < 215 && at[0] === ends[0] && Math.abs(at[1] + w - (852 - ends[1])) < 1e-6 && at[0] + w + 300 < at[1], why)
+        halves.forEach((keys, n) => {
+            const rows = {}
+            keys.forEach(k => (rows[k.y] = rows[k.y] || []).push(k))
+            eq(Object.keys(rows).length * 46, b.height, why + " rows of half " + n)
+            for (const y in rows) rows[y].sort((a, b) => a.x - b.x).forEach((k, i, row) => {
+                ok(k.w >= 25 && k.x >= at[n] - 1e-6 && k.x + k.w <= at[n] + w + 1e-6 && k.fx >= k.x - 1e-6 && k.fx + k.fw <= k.x + k.w + 1e-6, why + " " + k.text + " " + k.w)
+                ok(!i || k.x >= row[i - 1].x + row[i - 1].w - 1e-6, why + " overlaps at " + k.text)
+                eq(b.keys[E.at(b.keys, k.fx + k.fw / 2, k.y + k.h / 2)], k, why)
+            })
+        })
+        eq(E.at(b.keys, (at[0] + w + at[1]) / 2, b.height - 1), -1, why + ": nothing between the halves")
+        const kinds = halves.map(h => h.map(k => k.kind)), count = (n, kind) => kinds[n].filter(k => k === kind).length
+        ok(count(1, "enter") === 1 && count(1, "back") === 1 && count(0, "enter") + count(0, "back") === 0, why)
+        ok(count(0, "space") === 1 && count(1, "space") === 1 && count(0, "page") === (page === "letters" ? 1 : 2) && count(1, "page") === 0, why)
+        eq(count(0, "globe"), all ? 1 : 0, why)
+        eq(count(0, "shift"), page === "letters" && l.upper !== false ? 1 : 0, why)
+        const texts = halves.map(h => h.filter(k => k.kind === "char").map(k => k.text))
+        if (page === "letters") l.rows.forEach(r => r.forEach((t, i) => ok(texts[i < Math.ceil(r.length / 2) ? 0 : 1].indexOf(t) >= 0, why + " " + t + " in its half")))
+        if (type === 4) ok(texts[1].indexOf("/") >= 0, why)
+        if (all && page !== "more") "1234567890".split("").forEach((d, i) => ok(texts[i < 5 ? 0 : 1].indexOf(d) >= 0, why + " " + d))
+    }
+}
+{
+    const half = (b, n) => b.keys.filter(k => (k.x < b.halves[1]) === !n)
+    const rows = (code, page) => {
+        const b = E.keys(L[code], { w: 852, wide: true, page: page || "letters", comma: true, globe: true, emoji: true, split: [33, 8] })
+        return [0, 1].map(n => [0, 1, 2, 3].map(r => half(b, n).filter(k => k.y === r * 46).map(k => k.kind === "char" ? k.text : k.kind).join(" ")))
+    }
+    eq(rows("en"), [["q w e r t", "a s d f g", "shift z x c v", "page globe emoji space"], ["y u i o p", "h j k l", "b n m back", "space , . enter"]])
+    eq(rows("ru")[0][0], "й ц у к е н"); eq(rows("ru")[1][2], "т ь б ю back"); eq(rows("ar")[0][2], "ذ ء ؤ ر ى", "no shift")
+    eq(rows("en", "signs"), [["1 2 3 4 5", "- / : ; (", "page . , ?", "page globe emoji space"], ["6 7 8 9 0", ") $ & @ \"", "! ' back", "space , . enter"]])
+    eq(E.keys(L.en, { w: 852, wide: true, page: "letters", split: [33, 8] }).half, 193.5, "five keys of the upright keyboard")
+}
+
 // the layouts that are switched on
 const first = codes[0], second = codes[1]
 eq(E.enabled([first + ".qml", "no_such.qml", second.toUpperCase().replace("-", "_") + ".qml", first], L, ""), [first, second])
@@ -107,7 +149,7 @@ const file = name => name === "words/fold.json" ? JSON.stringify(fold) : fs.read
     const words = [["zorn", 200], ["zornik", 180], ["blafe", 190], ["tumbo", 185], ["quiff", 170], ["plumé", 160], ["Q", 200], ["Zanzi", 150], ["mo", 200], ["zorb", 60], ["éte", 150], ["ete", 100]]
     const keys = [["q", 0, 0], ["w", 1, 0], ["e", 2, 0], ["r", 3, 0], ["t", 4, 0], ["z", 0, 2], ["x", 1, 2], ["b", 4, 2], ["n", 5, 2], ["m", 6, 2], ["o", 8, 0], ["p", 9, 0], ["l", 8, 1], ["a", 0, 1], ["f", 3, 1], ["é", 10, 0]]
     const next = { blafe: [["tumbo", 90], ["quiff", 20]] }
-    const ask = worker(name => name === "words/made.json" ? made(words, next, "") : name === "words/kept.json" ? made(words, next, "é") : file(name))
+    const ask = worker(name => name === "words/made.json" ? made(words, next, "") : name === "words/kept.json" ? made(words, next, "é") : name === "words/gone.json" ? "" : file(name))
     ask({ load: ["made"], own: [["grufty", 3], ["snarp", 1]], keys })
     const texts = (word, before) => ask({ word, before: before || [], question: 1 }).words.map(w => w.text)
     eq(texts("zor"), ["zor", "zorn", "zornik"]); eq(texts("Zor"), ["Zor", "Zorn", "Zornik"]); eq(texts("ZOR")[1], "ZORN")
@@ -126,6 +168,9 @@ const file = name => name === "words/fold.json" ? JSON.stringify(fold) : fs.read
     ask({ load: ["kept"], own: [], keys })
     eq(texts("ete"), ["ete"]); eq(texts("ét")[1], "éte"); eq(texts("plume")[1], "plumé", "one wrong letter now"); eq(fix("plume"), "", "and not a sure one: the keys are far apart"); eq(texts("zor")[1], "zorn")
     ask({ load: [], own: [] }); eq(ask({ word: "zor", before: [], question: 3 }), undefined, "no list, no answer")
+    // the lists are a package of their own: without it the keyboard asks and gets no answer, and nothing breaks
+    ask({ load: ["gone"], own: [] }); eq(ask({ word: "zor", before: [], question: 4 }), undefined, "a list that is not installed")
+    ask({ load: ["made", "gone"], own: [] }); eq(texts("zor"), ["zor", "zorn", "zornik"], "the lists that are there still answer")
 }
 // every real list: read as the phone reads it, its words are found, beginnings are completed
 if (lists) {

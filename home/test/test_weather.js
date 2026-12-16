@@ -9,7 +9,7 @@ const last = { time, say: W.parse(text, [S, N]) }, alone = W.parse(JSON.stringif
 assert.throws(() => W.parse(text, [S])); assert.throws(() => W.parse('{"error":true,"reason":"no"}', [S])); assert.throws(() => W.parse("<html>", [S]))
 eq(W.kept(JSON.stringify(last)), last); eq(W.kept(""), { time: 0, say: {} }); eq(W.kept("{"), { time: 0, say: {} })
 let v = W.view(last, S, time)
-eq([v.t, v.kind, v.say, v.hours.length, v.hours[0].h, v.days.length, v.days[0].name, v.days[1].name], [-1.6, "night", "Mainly Clear", 24, 18, 7, "Today", "Sun"])
+eq([v.t, v.kind, v.say, v.hours.length, v.hours[0].h, v.days.length, v.days[0].name, v.days[1].name], [-1.6, "night-2", "Mainly Clear", 24, 18, 7, "Today", "Sun"])
 eq(W.view(last, N, time).hours[0].h, 11); eq(W.clock(last, N, time, C), "11:50"); eq(W.clock(last, N, time, US), "11:50 AM"); eq(W.clock(last, S, time, US), "6:50 PM")
 // later the hours and days move on; after six hours there is nothing
 v = W.view(last, S, time + 5.5 * H); eq([v.hours[0].h, v.hours.length, v.days[0].name, v.days[1].name, v.days.length], [0, 24, "Today", "Mon", 7]); eq(v.t, last.say[S].hours[6].t)
@@ -41,4 +41,6 @@ eq([W.line(w("rain", hours("rain", "cloudy")), C), W.line(w("clear", hours("clea
 const warn = (ds, t) => W.warning(Object.assign(w("cloudy", hours("cloudy", "cloudy"), ds), { t: t === undefined ? 8 : t }), C)
 eq([warn([day("Today", 4, 9, { gusts: 72 })]), warn([day("Today", 4, 9, { mm: 25 })]), warn([day("Today", -2, 9)]), warn([day("Today", 4, 9), day("Sun", 2, 8), day("Mon", -6, 1)]), warn([day("Today", -2, 9)], 1), warn([day("Today", 20, 30), day("Sun", 20, 36)]), warn([day("Today", 4, 9)])],
    ["Gusts Up to 72 km/h Today", "Heavy Rain Today, 25 mm", "Frost Tonight, Down to −2°", "Frost Mon Night, Down to −6°", "", "Heat Sun, Up to 36°", ""])
+// the moon: new on December 9, 2026, first quarter on the 17th, full on the 24th; seen the other way round in Sydney
+eq([Date.UTC(2026, 11, 9, 12), Date.UTC(2026, 11, 17, 12), Date.UTC(2026, 11, 24, 12)].map(t => W.moon(t, S)), ["-0", "-4", "-8"]); eq(W.moon(Date.UTC(2026, 11, 17, 12), "-33.87,151.21"), "-12")
 console.log("ok, weather")

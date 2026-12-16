@@ -41,9 +41,13 @@ function currencies(layout) {
 }
 
 // Every key of what is to be seen. o: w (units), wide, page (letters, signs, more), type (content), numbers, comma, globe, emoji,
-// pad (free at both ends). A key: kind, x y w h (where it is touched), fx fw (where it is drawn), text, upper, more, moreUpper.
+// pad (free at both ends), split (two halves, see split()), half (left, right: only that half, as wide as w).
+// A key: kind, x y w h (where it is touched), fx fw (where it is drawn), text, upper, more, moreUpper.
 function keys(layout, o) {
-    var from = o.pad || 0, to = o.w - from, W = to - from, h = o.wide ? ROW_WIDE : ROW, b = o.wide ? 1 : 0, list = [], y = 0
+    if (o.split) return split(layout, o)
+    var from = o.pad || 0, to = o.w - from, W = to - from, h = o.wide ? ROW_WIDE : ROW, b = o.wide && !o.half ? 1 : 0, list = [], y = 0
+    var left = o.half !== "right", right = o.half !== "left"       // which ends of the rows are there
+    function part(r) { var m = Math.ceil(r.length / 2); return !o.half ? r : left ? r.slice(0, m) : r.slice(m) }      // T | Y, G | H, V | B
     function put(kind, x, w, text, more) {
         more = more && more.length > 1 ? more : []
         var one = { kind: kind, x: x, y: y, w: w, h: h, fx: x, fw: w, text: text || "", upper: text || "", more: more, moreUpper: more }
@@ -80,30 +84,32 @@ function keys(layout, o) {
         })
         return { keys: list, height: y }
     }
-    var letters = o.page === "letters", rows = letters ? layout.rows : PAGES[o.page], uppers = letters ? upperRows(layout) : rows
-    var cell = W / Math.max(10, Math.max.apply(null, rows.map(function (r) { return r.length })))
-    if (o.numbers) row(DIGITS, null, from, to, W / 10, sign)
+    var letters = o.page === "letters", all = letters ? layout.rows : PAGES[o.page], rows = all.map(part), uppers = (letters ? upperRows(layout) : all).map(part)
+    var cell = W / Math.max(o.half ? 5 : 10, Math.max.apply(null, rows.map(function (r) { return r.length })))
+    var digits = part(DIGITS)
+    if (o.numbers) row(digits, null, from, to, W / digits.length, sign)
     if (!letters) {
         var money = o.page === "signs" ? layout.money : layout.money === "€" ? "$" : "€", second = rows[1].map(function (t) { return t === "$" || t === "€" ? money : t })
-        row(o.numbers ? PAGES.more[0] : rows[0], null, from, to, cell, sign)
+        row(o.numbers ? part(PAGES.more[0]) : rows[0], null, from, to, cell, sign)
         row(second, null, from, to, cell, sign)
-        put("page", from, SIDE, o.page === "signs" ? "#+=" : "123").to = o.page === "signs" ? "more" : "signs"
-        row(LAST, null, from + SIDE, to - SIDE, (W - 2 * SIDE) / LAST.length, sign)
+        if (left) put("page", from, SIDE, o.page === "signs" ? "#+=" : "123").to = o.page === "signs" ? "more" : "signs"
+        var signs = part(LAST)
+        row(signs, null, from + (left ? SIDE : 0), to - (right ? SIDE : 0), (W - (left + right) * SIDE) / signs.length, sign)
         y -= h
-        put("back", to - SIDE, SIDE)
+        if (right) put("back", to - SIDE, SIDE)
         y += h
     } else {
         for (var i = 0; i < rows.length - 1; ++i) row(rows[i], uppers[i], from, to, cell)
-        var last = rows[rows.length - 1], free = W - last.length * cell, shift = layout.upper !== false
-        var side = shift ? free / 2 : Math.min(free, 58)
-        if (side < SLIM) {              // a full row: its letters are narrower
+        var last = rows[rows.length - 1], free = W - last.length * cell, shift = layout.upper !== false && left, ends = shift + right
+        var side = ends > 1 ? free / 2 : ends ? Math.min(free, 58) : 0
+        if (ends && side < SLIM) {      // a full row: its letters are narrower
             side = SLIM
-            cell = (W - (shift ? 2 : 1) * side) / last.length
+            cell = (W - ends * side) / last.length
         }
         if (shift) put("shift", from, side)
-        row(last, uppers[rows.length - 1], from + (shift ? side : 0), to - side, cell)
+        row(last, uppers[rows.length - 1], from + (shift ? side : 0), to - (right ? side : 0), cell)
         y -= h
-        put("back", to - side, side)
+        if (right) put("back", to - side, side)
         y += h
     }
     var x = from
@@ -112,15 +118,42 @@ function keys(layout, o) {
         x += w
         return one
     }
-    next("page", BOTTOM.page[b], letters ? "123" : "ABC").to = letters ? "signs" : "letters"
-    if (o.globe) next("globe", BOTTOM.small[b])
-    if (o.emoji) next("emoji", BOTTOM.small[b])
-    var mark = o.type === URL ? "/" : o.type === EMAIL ? "@" : o.comma ? layout.comma[0] : ""
-    if (mark) next("char", BOTTOM.mark[b], mark, mark === layout.comma[0] ? [mark].concat(layout.comma.length > 1 ? layout.comma.slice(1) : [";", ":", "!", "?"]) : [])
-    next("space", to - x - BOTTOM.mark[b] - BOTTOM.enter[b])
-    next("char", BOTTOM.mark[b], layout.dot[0], layout.dot)
-    next("enter", BOTTOM.enter[b])
+    if (left) {
+        next("page", BOTTOM.page[b], letters ? "123" : "ABC").to = letters ? "signs" : "letters"
+        if (o.globe) next("globe", BOTTOM.small[b])
+        if (o.emoji) next("emoji", BOTTOM.small[b])
+    }
+    // the comma, or what the field wants: before the space bar, in the right half after it
+    var mark = !right ? "" : o.type === URL ? "/" : o.type === EMAIL ? "@" : o.comma ? layout.comma[0] : ""
+    function marked() { next("char", BOTTOM.mark[b], mark, mark === layout.comma[0] ? [mark].concat(layout.comma.length > 1 ? layout.comma.slice(1) : [";", ":", "!", "?"]) : []) }
+    if (mark && left) marked()
+    next("space", to - x - (right ? (mark && !left ? BOTTOM.mark[b] : 0) + BOTTOM.mark[b] + BOTTOM.enter[b] : 0))
+    if (mark && !left) marked()
+    if (right) {
+        next("char", BOTTOM.mark[b], layout.dot[0], layout.dot)
+        next("enter", BOTTOM.enter[b])
+    }
     return { keys: list, height: y + h }
+}
+
+// A phone on its side: two halves in the lower corners, each as wide as half of the upright keyboard, its keys as large.
+// o.split: [where the left half's keys begin, where the right one's end, counted from the right]. The keys of both are in one list,
+// at their places across the whole width; halves: where each begins, half: how wide each is.
+function split(layout, o) {
+    var n = Math.max(10, Math.max.apply(null, layout.rows.map(function (r) { return r.length }))), w = 387 / n * Math.ceil(n / 2)
+    function one(half, at) {
+        var p = {}
+        for (var k in o) p[k] = o[k]
+        p.split = null
+        p.pad = 0
+        p.w = w
+        p.half = half
+        var b = keys(layout, p)
+        b.keys.forEach(function (k) { k.x += at; k.fx += at })
+        return b
+    }
+    var at = [o.split[0], o.w - o.split[1] - w], a = one("left", at[0]), b = one("right", at[1])
+    return { keys: a.keys.concat(b.keys), height: a.height, halves: at, half: w }
 }
 
 // The key at this place, -1: none

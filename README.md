@@ -91,7 +91,7 @@ Your apps in front of you, and nothing to learn first.
 The package is `sharan`, from the package source on [sailfish.bnblab.io](https://sailfish.bnblab.io/install.html#home). It brings the home screen and Settings. Installing only adds the Settings app. Then, in the phone's Terminal:
 
     sharan on              Sharan's home screen, and its keyboard with it, on trial for three minutes
-    sharan off             the original home screen and keyboard are back
+    sharan off             the original home screen is back; Sharan's keyboard stays until "sharan keyboard off"
     sharan status          whether it is on
     sharan keyboard off    the original keyboard back while the home screen stays (on: Sharan's again); Sharan Settings has a switch too
     sharan skin on         Sharan's look in the phone's original apps (off: as they were); open apps close

@@ -7,6 +7,18 @@ license = "MIT"
 
 [dependencies]
 sha2 = "0.11"
+# only for the maker of the recipes, which runs on the computer that builds the package: nothing of it goes to the phone
+rayon = { version = "1", optional = true }
+memchr = { version = "2", optional = true }
+regex = { version = "1", optional = true, default-features = false, features = ["std", "perf"] }
+tar = { version = "0.4", optional = true, default-features = false }
+
+[features]
+maker = ["dep:rayon", "dep:memchr", "dep:regex", "dep:tar"]
+
+[[bin]]
+name = "pack"
+required-features = ["maker"]
 
 [lints.rust]
 unsafe_code = "forbid"

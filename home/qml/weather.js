@@ -85,9 +85,12 @@ function due(last, ats, time) { return ats.length > 0 && (time < last.time || ti
 
 /* ---------- what it means ---------- */
 
-function kind(code, day) {
-    if (code <= 1) return day ? "clear" : "night"
-    if (code === 2) return day ? "partly" : "partlynight"
+// The moon tonight, as "-0" (new) to "-15", "-8" full: it grows on the right, and the other way round south of the equator.
+var MONTH = 29.530588853 * 86400000, NEW = Date.UTC(2000, 0, 6, 18, 14)
+function moon(time, at) { var n = Math.round(((time - NEW) / MONTH % 1 + 1) % 1 * 16) % 16; return "-" + (at.charAt(0) === "-" ? (16 - n) % 16 : n) }
+function kind(code, day, moon) {
+    if (code <= 1) return day ? "clear" : "night" + (moon || "")
+    if (code === 2) return day ? "partly" : "partlynight" + (moon || "")
     if (code === 45 || code === 48) return "fog"
     if (code >= 51 && code <= 57) return "drizzle"
     if (code >= 61 && code <= 67 || code >= 80 && code <= 82) return "rain"
@@ -105,9 +108,9 @@ function view(last, at, time) {
     var local = new Date(time + f.off * 1000).toISOString()
     var hours = f.hours.filter(function (h) { return h.h >= local.slice(0, 13) }).slice(0, 24), days = f.days.filter(function (d) { return d.d >= local.slice(0, 10) }).slice(0, 7)
     if (hours.length < 2 || !days.length) return null
-    var now = age > HOUR ? hours[0] : f.now
-    return { t: now.t, feels: now.feels, code: now.code, kind: kind(now.code, now.day), say: SAY[now.code] || "Cloudy", wind: f.now.wind, from: f.now.from, wet: f.now.wet,
-             hours: hours.map(function (h) { return { h: +h.h.slice(11), t: h.t, rain: h.rain, kind: kind(h.code, h.day) } }),
+    var now = age > HOUR ? hours[0] : f.now, m = moon(time, at)
+    return { t: now.t, feels: now.feels, code: now.code, kind: kind(now.code, now.day, m), say: SAY[now.code] || "Cloudy", wind: f.now.wind, from: f.now.from, wet: f.now.wet,
+             hours: hours.map(function (h) { return { h: +h.h.slice(11), t: h.t, rain: h.rain, kind: kind(h.code, h.day, m) } }),
              days: days.map(function (d, i) { return { name: i ? WEEKDAYS[new Date(d.d + "T12:00:00Z").getUTCDay()] : "Today", kind: kind(d.code, true), lo: d.lo, hi: d.hi, rain: d.rain, mm: d.mm, uv: d.uv, gusts: d.gusts } }) }
 }
 function clock(last, at, time, u) {         // the time in another place

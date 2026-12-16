@@ -16,7 +16,7 @@ KEY=ec948598                    # the end of the fingerprint of "Sharan Packages
 COMMAND=/usr/bin/sharan
 U=100000
 D=$(getent passwd $U | cut -d: -f1)
-PROGRAMS="sharan sharan-browser sharan-camera sharan-gallery"
+PROGRAMS="sharan sharan-words sharan-browser sharan-camera sharan-gallery"     # sharan-words: the keyboard's word lists
 
 user() { su "$D" -s /bin/sh -c "export XDG_RUNTIME_DIR=/run/user/$U DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$U/dbus/user_bus_socket; $1"; }
 now() { date +%s; }
@@ -73,7 +73,8 @@ state() {       # what is being done, what went wrong
 }
 skin_status() {         # one line, the third one of "sharan status"
     w=$(why_off)
-    if ! wanted; then
+    if systemctl is-active -q sharan-live.service; then echo "skin $(wanted && echo on || echo off): the session starts again in a moment, open apps close"
+    elif ! wanted; then
         if fits; then echo "skin off"; else echo "skin off. $(unfit)"; fi
     elif [ -n "$(first $RUN/stamp)" ] && [ "$(first $RUN/stamp)" = "$(stamp)" ]; then echo "skin on"
     elif [ -n "$w" ]; then echo "skin on, but not shown: $w"
@@ -129,6 +130,27 @@ go() {
     systemctl is-active -q sharan-live.service && return 0
     cat $0 > /run/sharan-live && systemd-run --collect --unit=sharan-live /bin/sh /run/sharan-live live > /dev/null 2>&1
 }
+# The phone's Android support may not end when the session ends, and systemd waits its three minutes: after 15 seconds it is ended
+hurry_android() {
+    sleep 15
+    [ "$(user 'systemctl --user show -p SubState --value appsupport.service')" != stop-sigterm ] || user 'systemctl --user kill -s KILL appsupport.service'
+}
+# A process of the old session that lives on (a booster of the media apps that forked itself) keeps it "closing" for good, and
+# Android App Support starts only with one session on the seat. Ended before the new session: the user's own on seat0 that
+# are closing, never the active one or one without a seat (ssh). After 5 seconds with KILL; the new session comes all the same.
+closing() {
+    for s in $(loginctl list-sessions --no-legend 2>/dev/null | awk '{ print $1 }'); do
+        [ "$(loginctl show-session "$s" -p Seat -p State -p User 2>/dev/null | sort | tr '\n' ' ')" != "Seat=seat0 State=closing User=$U " ] || echo "$s"
+    done
+}
+leftovers() {
+    for i in $(seq 10); do
+        s=$(closing); [ -n "$s" ] || return 0
+        for x in $s; do if [ "$i" -le 5 ]; then loginctl terminate-session "$x"; else loginctl kill-session -s KILL "$x"; fi; done 2>/dev/null
+        sleep 1
+    done
+    say "Sessions that did not end: $(closing | tr '\n' ' ')"
+}
 packages() { pgrep -x rpm > /dev/null || { pgrep -x packagekitd > /dev/null && gdbus call --system --timeout 5 --dest org.freedesktop.PackageKit --object-path /org/freedesktop/PackageKit --method org.freedesktop.PackageKit.GetTransactionList 2>/dev/null | grep -q "'"; }; }
 live() {
     sleep 1
@@ -137,7 +159,7 @@ live() {
     if [ ! -e /run/sharan-session ]; then       # the home screen alone, as its new version and without a new trial
         if [ "$was" = active ] && own_home_on && [ -x $COMMAND ]; then
             notify "Sharan Was Updated" "The home screen starts again. Open apps close."
-            sleep ${SHARAN_NOTE:-5}
+            sleep ${SHARAN_NOTE:-2}
             user "$COMMAND restart" > /dev/null 2>&1
         fi
         rm -f /run/sharan-live
@@ -148,14 +170,15 @@ live() {
     if [ "$was" != inactive ]; then
         if [ -e $OURS/version ] && wanted && [ ! -s $KEEP/off ]; then t="Sharan's Look Starts Now"; else t="Sharan's Look Stops Now"; fi
         notify "$t" "Open apps close. The screen is dark for a moment."
-        sleep ${SHARAN_NOTE:-5}
+        sleep ${SHARAN_NOTE:-2}
     fi
     systemctl stop sharan-guard.service 2>/dev/null
-    [ "$was" = inactive ] || systemctl stop user@$U.service autologin@$U.service
+    [ "$was" = inactive ] || { hurry_android > /dev/null 2>&1 & systemctl stop user@$U.service autologin@$U.service; }
     if [ -e $OURS/version ]; then boot; else rm -rf $RUN $KEEP; rm -f $STATE $WHY /etc/tmpfiles.d/sharan-leave.conf; fi
     sync
     if [ "$was" != inactive ]; then
         systemctl reset-failed user@$U.service autologin@$U.service 2>/dev/null
+        leftovers
         systemctl start autologin@$U.service && systemctl start user@$U.service || { say "The session did not start again. Restarting the phone."; systemctl reboot; exit 1; }
     fi
     [ ! -d $RUN ] || systemctl start sharan-guard.service
@@ -221,8 +244,7 @@ daily() {       # every hour while the phone is awake: once a day, on Wi-Fi only
     echo "$new" > $KEEP/told
     notify "Update Available" "$([ "$(echo "$new" | wc -l)" = 1 ] && echo "There is a new version of a Sharan app." || echo "There are new versions of Sharan apps.")"
 }
-get() {         # one of our programs, from our source only, signed by us, and never an older one
-    case " $PROGRAMS " in *" $1 "*) ;; *) return 1;; esac
+take() {        # one of our programs, from our source only, signed by us, and never an older one
     state "$1"
     is=$(installed $1)
     set -- $(grep "^$1 " $KEEP/latest 2>/dev/null); f=$KEEP/$1.rpm; error=
@@ -235,7 +257,16 @@ get() {         # one of our programs, from our source only, signed by us, and n
     elif ! said=$(rpm -U "$f" 2>&1); then say "$said"; error="The phone did not accept the package."; fi
     rm -f "$f"
     [ -z "$error" ] || say "$1: $error"
-    exec $0 state "" "$error"       # an update of Sharan has replaced this file
+}
+get() {
+    case " $PROGRAMS " in *" $1 "*) ;; *) return 1;; esac
+    # Sharan's word lists first, when they are missing or newer: rpm lets two packages hold the same file, so the lists stay in
+    # place while they move out of a Sharan up to 0.2.4. Sharan comes all the same when they fail: it works without them.
+    error=
+    [ "$1" != sharan ] || ! grep -q "^sharan-words " $KEEP/latest 2>/dev/null || take sharan-words
+    words=$error
+    take "$1"
+    exec $0 state "" "${error:-$words}"       # an update of Sharan has replaced this file
 }
 skin() {        # on, off
     if [ $1 = on ]; then
@@ -350,7 +381,7 @@ installed_now() {       # 1: the first time, 2: an update
 removed() {
     systemctl stop sharan-guard.service sharan-daily.timer 2>/dev/null
     user "sh $0 leave-later"
-    rm -f $STATE $WHY /run/sharan-do.lock
+    rm -f $STATE $WHY /run/sharan.lock
     # no look in this session: nothing holds the folder, it goes now. Otherwise with the session, or at the next start of the phone
     if [ ! -d $RUN ]; then rm -rf $KEEP; say "Sharan is removed."; return 0; fi
     mkdir -p /etc/tmpfiles.d
@@ -368,7 +399,7 @@ case $1 in
             *) echo "sharan skin on|off|status"; exit 2;;
         esac;;
     status) echo "Sharan $(first $OURS/version)"; skin_status; [ ! -s $KEEP/changed ] || cat $KEEP/changed;;
-    on|off) echo "Type this as the phone's user, without devel-su: sharan $1"; exit 1;;
+    on|off|update) echo "Type this as the phone's user, without devel-su: sharan $1"; exit 1;;
     boot|guard|daily) root; $1;;
     live) root; live;;
     do) root; ask "$2";;
@@ -378,5 +409,5 @@ case $1 in
     followed) root; followed;;
     tidy|leave) $1;;
     leave-later) leave_later;;
-    *) echo "sharan on|off|status, sharan keyboard on|off|status, sharan skin on|off|status"; exit 2;;
+    *) echo "sharan on|off|status|update, sharan keyboard on|off|status, sharan skin on|off|status"; exit 2;;
 esac

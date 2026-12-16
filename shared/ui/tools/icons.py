@@ -96,6 +96,20 @@ OUTLINE = [
     "phone-off",
     "video",
     "tool",
+    "crop",
+    "filters",
+    "arrow-back-up",
+    "arrow-forward-up",
+    "wand",
+    "brightness-half",
+    "contrast",
+    "sun-high",
+    "shadow",
+    "droplet",
+    "temperature",
+    "color-filter",
+    "vignette",
+    "flip-horizontal",
 ]
 FILLED = ["battery-3", "heart", "player-pause", "player-play", "sun"]
 ui, fonts = Path(__file__).parent.parent, Path(sys.argv[1]) / "dist/fonts"

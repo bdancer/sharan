@@ -6,101 +6,18 @@
 //! The phone's own files are only read. Before anything is written each one that a recipe uses must have the right sum: else it
 //! names those that differ and ends with 2. It can run at any time and writes only what is not yet as it should be.
 //!
-//! The lines of "recipes" (a path is always the rest of the line):
-//!   P <place> <folder of the phone>
-//!   S <sum> <file of the phone, without the first />         numbered from 0
-//!   F <sum> <S or -> <place>/<path>                          a whole file of ours: files/<sum>
-//!   R <sum> <S or -> <op,op,...> <place>/<path>              made of c<S>:<from>:<length> and p<from>:<length> (of "parts")
-//! The S after the sum is the file which ours stands for. When it is missing, the app was removed and ours is left out.
-use sha2::{Digest, Sha256};
+//! The lines of "recipes": see src/lib.rs.
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::io::{self, ErrorKind, Write};
 use std::os::unix::fs::{symlink, MetadataExt, OpenOptionsExt, PermissionsExt};
-use std::path::{Component, Path, PathBuf};
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
-
-type Result<T> = std::result::Result<T, String>;
-
-enum From {
-    Stock(usize, usize, usize),
-    Parts(usize, usize),
-}
-struct Ours {
-    sum: String,
-    stands_for: Option<usize>,
-    /// None: a whole file
-    made_of: Option<Vec<From>>,
-}
-#[derive(Default)]
-struct Recipes {
-    places: Vec<(String, String)>,
-    stock: Vec<(String, String)>,
-    /// by place and path
-    ours: HashMap<String, HashMap<PathBuf, Ours>>,
-}
-
-fn sum(data: &[u8]) -> String {
-    Sha256::digest(data).iter().map(|b| format!("{b:02x}")).collect()
-}
+use sync::{read_recipes, rebuild, sum, From, Ours, Recipes, Result};
 
 /// Says which file an error is about
 fn at<T>(path: &Path, r: io::Result<T>) -> Result<T> {
     r.map_err(|e| format!("{}: {e}", path.display()))
-}
-
-fn inside(path: &str) -> Result<PathBuf> {
-    let p = PathBuf::from(path);
-    if path.is_empty() || !p.components().all(|c| matches!(c, Component::Normal(_))) {
-        return Err(format!("not a path inside a folder: {path}"));
-    }
-    Ok(p)
-}
-
-fn op(text: &str) -> Option<From> {
-    let mut n = text.get(1..)?.split(':').map(str::parse);
-    let mut next = || n.next()?.ok();
-    match text.as_bytes().first()? {
-        b'c' => Some(From::Stock(next()?, next()?, next()?)),
-        b'p' => Some(From::Parts(next()?, next()?)),
-        _ => None,
-    }
-}
-
-fn read_recipes(text: &str) -> Result<Recipes> {
-    let mut out = Recipes::default();
-    for line in text.lines() {
-        let bad = || format!("a line that can't be read: {line}");
-        let (kind, rest) = line.split_once(' ').ok_or_else(bad)?;
-        let (first, rest) = rest.split_once(' ').ok_or_else(bad)?;
-        match kind {
-            "P" => {
-                inside(first)?;
-                out.places.push((first.into(), rest.into()));
-            }
-            "S" => {
-                inside(rest)?;
-                out.stock.push((first.into(), rest.into()));
-            }
-            "F" | "R" => {
-                let (base, mut rest) = rest.split_once(' ').ok_or_else(bad)?;
-                let stands_for = if base == "-" { None } else { Some(base.parse().map_err(|_| bad())?) };
-                let mut made_of = None;
-                if kind == "R" {
-                    let (ops, path) = rest.split_once(' ').ok_or_else(bad)?;
-                    made_of = Some(ops.split(',').map(op).collect::<Option<Vec<_>>>().ok_or_else(bad)?);
-                    rest = path;
-                }
-                let (place, path) = rest.split_once('/').ok_or_else(bad)?;
-                if first.len() != 64 || !first.bytes().all(|b| b.is_ascii_hexdigit()) {
-                    return Err(bad());
-                }
-                out.ours.entry(place.into()).or_default().insert(inside(path)?, Ours { sum: first.into(), stands_for, made_of });
-            }
-            _ => return Err(bad()),
-        }
-    }
-    Ok(out)
 }
 
 /// The phone's own files that the recipes use: None for a missing one. Err: the names of those that are others.
@@ -140,21 +57,7 @@ impl Sync<'_> {
                 let path = self.from.join("files").join(&ours.sum);
                 at(&path, fs::read(&path))?
             }
-            Some(ops) => {
-                let mut data = vec![];
-                for op in ops {
-                    let (all, from, length) = match op {
-                        From::Parts(from, length) => (self.parts, *from, *length),
-                        From::Stock(file, from, length) => {
-                            let all = self.stock.get(*file).and_then(Option::as_deref);
-                            (all.ok_or("one of the phone's own files that we need is missing")?, *from, *length)
-                        }
-                    };
-                    let piece = from.checked_add(length).and_then(|end| all.get(from..end));
-                    data.extend_from_slice(piece.ok_or("a recipe asks for more than there is")?);
-                }
-                data
-            }
+            Some(ops) => rebuild(ops, |i| self.stock.get(i).and_then(Option::as_deref), self.parts)?,
         };
         if sum(&data) != ours.sum {
             return Err(format!("{} came out wrong", ours.sum));
@@ -393,12 +296,5 @@ mod tests {
         assert_eq!(go(), ExitCode::from(2));
         assert_eq!(read("a/more/z"), "z");
         fs::remove_dir_all(&t).expect("cleaned");
-    }
-
-    #[test]
-    fn refuses_bad_recipes() {
-        for bad in ["X", "S abc ../etc/passwd", "S abc /etc/passwd", "F abc - a/b", "R 1 - z0 a/b", "P ../x /usr"] {
-            assert!(read_recipes(bad).is_err(), "{bad}");
-        }
     }
 }

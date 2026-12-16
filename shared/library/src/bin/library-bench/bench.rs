@@ -176,7 +176,7 @@ fn thumbs(dir: &Path, work: &Path, threads: usize) -> Res {
     };
     let run = || -> Res {
         let (tell, told) = mpsc::channel();
-        let loader = Loader::new(cache.clone(), u64::MAX, SCREEN, threads, move |_, image| drop(tell.send(image)));
+        let loader = Loader::new(cache.clone(), u64::MAX, SCREEN, threads, Default::default(), move |_, image| drop(tell.send(image)));
         loader.want(photos.iter().map(|p| (p.clone(), Size::Thumb)));
         for _ in &photos {
             told.recv()??;

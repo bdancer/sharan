@@ -213,20 +213,45 @@ bool startAgain()
     if (!run({"systemctl", "--user", "--no-ask-password", "daemon-reload"}) ||
         !run({"systemctl", "--user", "--no-ask-password", "--no-block", "restart", "lipstick.service"}))
         return false;
+    say("The home screen starts again. Open apps close. This takes up to a minute...");
+    std::fflush(stdout);
     // clients that don't find a new compositor by themselves
     run({"systemctl", "--user", "--no-ask-password", "--no-block", "try-restart", KEYBOARD_SERVICE, "jolla-signon-ui.service",
          "lipstick-security-ui.service"});
+    // The phone's Android support ends before the home screen and starts again after it. When it doesn't end, systemd waits its
+    // three minutes, with the old home screen in front all the while: after 15 seconds it is ended. Over when the new one runs.
+    run({"sh", "-c",
+         "n=0; for i in $(seq 60); do sleep 1; systemctl --user list-jobs | grep -q lipstick.service || exit 0;"
+         " [ \"$(systemctl --user show -p SubState --value appsupport.service)\" = stop-sigterm ] && n=$((n+1)) || n=0;"
+         " [ $n -ne 1 ] || echo 'Waiting for Android App Support to stop (at most 15 seconds)...';"
+         " [ $n -lt 15 ] || { echo 'Android App Support did not stop: it is ended.';"
+         " exec systemctl --user kill -s KILL appsupport.service; }; done"});
     return true;
 }
 
 int on()
 {
+    // kept and running; after failed starts the original runs, and "on" is the way to try ours again
+    if (isOn() && !QFile::exists(trial()) && !QFile::exists(failedNow()) && !QFile::exists(failedForGood()))
+        return say("Sharan's home screen is on already. Nothing is changed.");
     const std::string timer = fmt::format("{}.timer", TRIAL_UNIT); // of the trial before, if there is one
+    const std::string service = fmt::format("{}.service", TRIAL_UNIT);
     if (run({"systemctl", "--user", "--no-ask-password", "--quiet", "is-active", timer.c_str()}))
         run({"systemctl", "--user", "--no-ask-password", "stop", timer.c_str()});
-    // one that ended with an error would keep the name
-    run({"systemctl", "--user", "--no-ask-password", "reset-failed", fmt::format("{}.service", TRIAL_UNIT).c_str(),
-         timer.c_str()});
+    // A trial's units are files in the runtime folder. When the session started again (Sharan's look on or off) the next
+    // systemd finds them there, keeps them as units of its own, and refuses a new trial with "already exists".
+    bool left = false;
+    for (const std::string &unit : {timer, service}) {
+        const QString file = qt("{}/systemd/transient/{}", qgetenv("XDG_RUNTIME_DIR").constData(), unit);
+        if (QFile::exists(file) && QFile::remove(file))
+            left = true;
+    }
+    if (left)
+        run({"systemctl", "--user", "--no-ask-password", "daemon-reload"});
+    // one that ended with an error would keep the name; asked first, so that nothing is said about units that are not there
+    for (const std::string &unit : {timer, service})
+        if (run({"systemctl", "--user", "--no-ask-password", "--quiet", "is-failed", unit.c_str()}))
+            run({"systemctl", "--user", "--no-ask-password", "reset-failed", unit.c_str()});
     const qint64 end = QDateTime::currentMSecsSinceEpoch() + qint64(Switch::TRIAL) * 1000;
     if (!QDir().mkpath(folder()) || !write(trial(), fmt::format("{} {}", boot().constData(), end)) ||
         !writeWhole(dropIn(), startLine()))
@@ -235,9 +260,15 @@ int on()
     forgetFailures();
     const bool typed = keyboardIsOn(); // the keyboard comes with the home screen, where the package has it and nobody said no
     keyboard(typed || !QFile::exists(otherKeyboard()));
-    const bool timed =
-        run({"systemd-run", "--user", "--no-ask-password", "--quiet", "--collect", fmt::format("--unit={}", TRIAL_UNIT).c_str(),
-             fmt::format("--on-active={}", Switch::TRIAL + 5).c_str(), OURS, "back"});
+    // right after a daemon-reload, a busy phone's systemd may still turn callers away for a moment
+    const std::string unit = fmt::format("--unit={}", TRIAL_UNIT), after = fmt::format("--on-active={}", Switch::TRIAL + 5);
+    bool timed = false;
+    for (int tries = 0; tries < 10 && !timed; ++tries) {
+        if (tries)
+            usleep(500000);
+        timed = run(
+            {"systemd-run", "--user", "--no-ask-password", "--quiet", "--collect", unit.c_str(), after.c_str(), OURS, "back"});
+    }
     if (!timed || !startAgain()) {
         remove(dropIn());
         remove(trial());
@@ -286,22 +317,43 @@ void colorsBack()
     whole.sync();
 }
 
+// Sharan's look in the original apps lays files of ours over the original home screen's too: off is the original as it is
+// Sharan Settings can't look into ~/.config/systemd from its sandbox: whether this home screen is on, for its switch
+int told(int code)
+{
+    run({"dconf", "write", "/sharan/home", isOn() ? "true" : "false"});
+    return code;
+}
+
+bool skinWanted()
+{
+    return QFile::exists(QStringLiteral("/var/lib/sharan/skin"));
+}
+
 int off()
 {
+    if (!isOn() && !(skinWanted() && QFile::exists(QString::fromLatin1(HELPER))))
+        return say("Sharan's home screen is off already. Nothing is changed.");
     for (const QString &name : {dropIn(), oldDropIn()}) {
         if (QFile::exists(name) && !QFile::remove(name))
             return say(fmt::format("Cannot remove {}", name), 1);
     }
     remove(trial());
-    keyboard(false);
+    // the keyboard stays as it is: "sharan keyboard off" is for that
     forgetFailures();
     // Ours gives the colors back when it ends (stopped() below). Here for the case that it is not the one that runs: after failed
     // starts the original does, and nobody would.
     colorsBack();
     run({"systemctl", "--user", "--no-ask-password", "--no-block", "start", ASKER});
+    // root's part takes the look away and starts the session again, which brings the original home screen
+    if (skinWanted() && QFile::exists(QString::fromLatin1(HELPER))) {
+        if (!run({"systemctl", "--no-ask-password", "start", "sharan@skin-off.service"}))
+            return say("The phone did not allow it. With the developer's password: devel-su sharan skin off", 1);
+        return say("The original home screen comes in a moment, without Sharan's look. Open apps close.");
+    }
     if (!startAgain())
         return say("systemd did not take the change", 1);
-    return say("The original home screen is back");
+    return say("The original home screen is on.");
 }
 
 // After an update: the home screen that is switched on starts again, as the new version and without a new trial
@@ -310,7 +362,7 @@ int restart()
     forgetFailures();
     if (!startAgain())
         return say("systemd did not take the change", 1);
-    return say("The home screen starts again. Open apps close.");
+    return say("The home screen started again.");
 }
 
 // The keyboard alone: Settings has a switch for it
@@ -337,10 +389,51 @@ int skin(const QString &what)
         return 2;
     if (!QFile::exists(QString::fromLatin1(HELPER)))
         return say("This build of Sharan has no look for the original apps", 1);
-    const std::string unit = fmt::format("sharan-do@skin-{}.service", what);
+    const std::string unit = fmt::format("sharan@skin-{}.service", what);
     if (what != QLatin1String("status") && !run({"systemctl", "--no-ask-password", "start", unit.c_str()}))
         return say(fmt::format("The phone did not allow it. With the developer's password: devel-su sharan skin {}", what), 1);
     return run({HELPER, "skin", "status"}) ? 0 : 1;
+}
+
+// Every one of our packages that is installed and has a newer version on our server, through root's part (sharan@.service),
+// which takes only what our key signed. Sharan itself comes last: after it the session starts again and open apps close.
+int update()
+{
+    const auto start = [](std::string_view job) {
+        const std::string unit = fmt::format("sharan@{}.service", job);
+        return run({"systemctl", "--no-ask-password", "start", unit.c_str()});
+    };
+    const auto now = [] { return QJsonDocument::fromJson(read(QStringLiteral("/run/sharan.json"))).object(); };
+    const auto text = [](const QJsonObject &o, const char *key) { return o.value(QLatin1String(key)).toString().toStdString(); };
+    say("Looking for updates...");
+    std::fflush(stdout);
+    if (!start("check"))
+        return say("The phone did not allow it. With the developer's password: devel-su systemctl start sharan@check", 1);
+    const QJsonObject state = now();
+    if (const std::string error = text(state, "error"); !error.empty())
+        return say(error, 1);
+    std::vector<QJsonObject> news;
+    const QJsonArray programs = state.value(QLatin1String("programs")).toArray();
+    for (const QJsonValue &p : programs)
+        if (!text(p.toObject(), "installed").empty() && !text(p.toObject(), "new").empty())
+            news.push_back(p.toObject());
+    if (news.empty())
+        return say("Everything is up to date.");
+    std::stable_partition(news.begin(), news.end(), [&](const QJsonObject &p) { return text(p, "name") != "sharan"; });
+    int code = 0;
+    for (const QJsonObject &p : news) {
+        const std::string name = text(p, "name");
+        if (name == "sharan")
+            say("Sharan comes last: after it the home screen starts again, and open apps close, this one too.");
+        say(fmt::format("{} {} -> {}, {} MB...", name, text(p, "installed"), text(p, "new"),
+                        static_cast<long long>(p.value(QLatin1String("size")).toDouble() / 1e6 + 0.999)));
+        std::fflush(stdout);
+        const bool asked = start(fmt::format("get-{}", name));
+        const std::string error = asked ? text(now(), "error") : "The phone did not allow it.";
+        say(error.empty() ? "  installed" : fmt::format("  {}", error));
+        code = error.empty() ? code : 1;
+    }
+    return code;
 }
 
 int status()
@@ -395,21 +488,27 @@ int Switch::command(int argc, char **argv)
     }
     const QCoreApplication app(argc, argv);
     const QString what = QCoreApplication::arguments().value(1);
+    // the whole session starts again just now (after "sharan skin on|off" or an update): it would end this one halfway
+    const bool live = run({"systemctl", "--quiet", "is-active", "sharan-live.service"});
+    if (live && (what == QLatin1String("on") || what == QLatin1String("off") || what == QLatin1String("restart")))
+        return say("The session is starting again just now. Try again in a minute.", 1);
     if (what == QLatin1String("on"))
-        return on();
+        return told(on());
     if (what == QLatin1String("off"))
-        return off();
+        return told(off());
     if (what == QLatin1String("back")) // the timer, when the trial is over
-        return QFile::exists(trial()) ? off() : 0;
+        return QFile::exists(trial()) ? told(off()) : 0;
     if (what == QLatin1String("restart"))
         return isOn() ? restart() : say("Sharan's home screen is off");
     if (what == QLatin1String("status"))
         return status();
+    if (what == QLatin1String("update"))
+        return update();
     const QString more = QCoreApplication::arguments().value(2);
     const int code = what == QLatin1String("keyboard") ? keys(more) : what == QLatin1String("skin") ? skin(more) : 2;
     if (code != 2)
         return code;
-    return say("sharan on|off|status\nsharan keyboard on|off|status\nsharan skin on|off|status", 2);
+    return say("sharan on|off|status|update\nsharan keyboard on|off|status\nsharan skin on|off|status", 2);
 }
 
 void Switch::alone()

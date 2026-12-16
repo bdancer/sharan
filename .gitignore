@@ -10,7 +10,7 @@ __pycache__/
 /design/assets/*.jpg
 /phone/package/sync/target/
 
-# What builds on Jolla's interface quotes it: it stays on this computer, in a repository of its own (C:/src/jolla-private/sharan.git, see private.py)
+# What builds on Jolla's interface quotes it: it stays on this computer, never in this repository
 /phone/patch.py
 /phone/silica.py
 /phone/settings.py
@@ -30,6 +30,5 @@ __pycache__/
 /phone/Remote.qml
 /phone/FakeDialog.qml
 /phone/test_drawn.py
-/private.py
 /design/readme/preview.html
 /test.py

@@ -4,4 +4,4 @@ Description=Sharan: %i
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/flock /run/sharan-do.lock /usr/libexec/sharan/helper do %i
+ExecStart=/usr/bin/flock /run/sharan.lock /usr/libexec/sharan/helper do %i

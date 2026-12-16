@@ -26,7 +26,7 @@ pub fn sharan(p: &Phone) -> Rows {
     let text = |k: &str| now.get(k).text();
     let (busy, off) = (text("busy"), !text("why").is_empty());
     let start = |what: &str| {
-        let args = format!("('sharan-do@{what}.service', 'replace')");
+        let args = format!("('sharan@{what}.service', 'replace')");
         call("org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager.StartUnit", "(ss)", args)
     };
     let close = |title: &str, yes: &'static str, what: &str| {
@@ -40,8 +40,8 @@ pub fn sharan(p: &Phone) -> Rows {
         _ => "",
     };
     let mut all: Rows = vec![tell("Version", short(text("version")))];
-    all.extend(known("Status", &Value::Text(state.into())));
-    if off {
+    all.extend(known("Look in Original Apps", &Value::Text(state.into())));
+    if off && text("why") != "It is turned off." {
         all.push(note(text("why")));
     }
     if restart {
@@ -52,6 +52,7 @@ pub fn sharan(p: &Phone) -> Rows {
         let (id, is, new) = (a.get("name").text(), a.get("installed").text(), a.get("new").text());
         let name = match id {
             "sharan" => "Sharan",
+            "sharan-words" => "Keyboard Words",
             "sharan-browser" => "Browser",
             "sharan-camera" => "Camera",
             "sharan-gallery" => "Gallery",
@@ -77,10 +78,29 @@ pub fn sharan(p: &Phone) -> Rows {
     let checked = now.get("checked").int().map_or(String::new(), |t| format!("Last checked {}. ", ago(t, p.now().0).to_lowercase()));
     let wrong = if text("error").is_empty() { String::new() } else { format!("{}\n", text("error")) };
     all.push(note(format!("{wrong}{checked}Your phone checks once a day on Wi-Fi. It never installs updates on its own.")));
-    all.push(head("Home Screen"));
-    let turn = if off { close("Turn On Sharan?", "Turn On", "on") } else { close("Turn Off Sharan?", "Turn Off", "off") };
-    all.push(Row::new("Use Sharan", Kind::Switch(!off, turn)).icon(icon::HEART, MAGENTA).into());
-    all.push(note("When it's off, your phone shows its original home screen. Your settings are kept."));
+    all.push(head("On and Off"));
+    // Sharan's home screen is on where its start line for the original's unit is (home/src/switch.cpp), as "sharan on" left it
+    // "sharan on|off" tells it in /sharan/home; before it ever ran, the file (which the sandbox may hide)
+    let home = match p.setting("/sharan/home") {
+        Value::Bool(on) => on,
+        _ => !p.file(&format!("{}/.config/systemd/user/lipstick.service.d/50-sharan.conf", p.home())).is_empty(),
+    };
+    let switch = if home {
+        ask(
+            "Turn Off Sharan's Home Screen?",
+            "The original home screen comes back. All open apps will close.",
+            "Turn Off",
+            false,
+            Act::Command("off".into()),
+        )
+    } else {
+        let text = "All open apps will close. Then tap Keep within 3 minutes, or the original home screen comes back.";
+        ask("Turn On Sharan's Home Screen?", text, "Turn On", false, Act::Command("on".into()))
+    };
+    all.push(Row::new("Sharan's Home Screen", Kind::Switch(home, switch)).icon(icon::HEART, MAGENTA).into());
+    let turn = if off { close("Turn On Sharan's Look?", "Turn On", "on") } else { close("Turn Off Sharan's Look?", "Turn Off", "off") };
+    all.push(Row::new("Look in Original Apps", Kind::Switch(!off, turn)).icon(icon::PALETTE, INDIGO).into());
+    all.push(note("The look gives the phone's own apps, like Phone, Messages and the original Settings, Sharan's colors and shapes. Each works without the other. Your settings are kept."));
     all
 }
 
@@ -260,12 +280,25 @@ fn typing(p: &Phone) -> Rows {
         switch("Comma Key", "/apps/phone-keyboard/comma", true).note("Beside the space bar").into(),
         switch("Number Row", "/apps/phone-keyboard/numbers", false).note("Above the letters").into(),
         switch("Correct Words on Space", "/apps/phone-keyboard/correct", false).note("Backspace brings back what you typed").into(),
-        switch("Key Vibration", "/apps/phone-keyboard/vibrate", true).into(),
         head("Hold a Key for Accents"),
     ];
     let now = p.setting(HOLD).int().unwrap_or(350);
     let delays = [(250, "Short"), (350, "Normal"), (500, "Long")];
     all.extend(choices(now, delays.map(|(ms, name)| (ms, name.to_owned(), Act::Set(HOLD, ms.to_string())))));
+    // the phone's own three press buzzes; before there were levels it was a switch, "vibrate", whose on is Light
+    const VIBRATION: &str = "/apps/phone-keyboard/vibration";
+    all.push(head("Key Vibration"));
+    let now = p.setting(VIBRATION);
+    let before = if let Value::Bool(false) = p.setting("/apps/phone-keyboard/vibrate") { "off" } else { "light" };
+    let now = if now.text().is_empty() { before } else { now.text() };
+    let levels = [("off", "Off"), ("light", "Light"), ("medium", "Medium"), ("strong", "Strong")];
+    all.extend(choices(now, levels.map(|(level, name)| (level, name.to_owned(), Act::Set(VIBRATION, quote(level))))));
+    const LANDSCAPE: &str = "/apps/phone-keyboard/landscape";
+    all.push(head("In Landscape"));
+    let now = p.setting(LANDSCAPE);
+    let now = if now.text().is_empty() { "full" } else { now.text() };
+    let ways = [("full", "Full Width"), ("split", "Split"), ("float", "Floating Halves")];
+    all.extend(choices(now, ways.map(|(way, name)| (way, name.to_owned(), Act::Set(LANDSCAPE, quote(way))))));
     all
 }
 /// Sharan's keyboard: whether it is the one that is used, its layouts and what else it lets one choose. With the original keyboard
@@ -320,6 +353,7 @@ pub fn lock(p: &Phone) -> Rows {
     let after = match get("automatic_locking").parse::<i64>() {
         Ok(-1) => "Never".into(),
         Ok(0) => "Immediately".into(),
+        Ok(254..) => "Manual Only".into(), // only when somebody locks it
         Ok(n) => format!("After {}", seconds(60 * n)),
         Err(_) => String::new(),
     };

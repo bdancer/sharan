@@ -2,6 +2,7 @@
 //! A frame is collected as one list of corners and drawn in a few calls.
 use crate::anim::Anim;
 use crate::api;
+use crate::fonts::{self, Others};
 use crate::icon::Icon;
 use crate::sys::{Lib, V};
 use std::collections::HashMap;
@@ -10,7 +11,8 @@ use std::marker::PhantomData;
 use std::ptr::{null, null_mut};
 use std::sync::OnceLock;
 use swash::scale::{Render, ScaleContext, Source};
-use swash::shape::ShapeContext;
+use swash::shape::{Direction, ShapeContext};
+use swash::text::Script;
 use swash::{FontRef, GlyphId};
 
 api!(Egl {
@@ -52,6 +54,7 @@ api!(Gl {
     glUseProgram(u32);
     glGetUniformLocation(u32, *const c_char) -> c_int;
     glUniform2f(c_int, f32, f32);
+    glUniform4f(c_int, f32, f32, f32, f32);
     glGenBuffers(c_int, *mut u32);
     glBindBuffer(u32, u32);
     glBufferData(u32, isize, *const c_void, u32);
@@ -295,6 +298,31 @@ void main(){vec4 c=v_col;
   c.a*=clamp(.5-d,0.,1.);}
  gl_FragColor=c;}";
 
+/// A photo's edit, drawn by the graphics chip: the twin of `Look` in shared/library, edits.rs. Only for pictures.
+const EDITED: &str = "precision highp float;uniform sampler2D s;uniform vec4 a;uniform vec4 b;uniform vec4 within;
+varying vec2 v_in;varying vec4 v_box;varying vec3 v_uv;varying vec4 v_col;
+float tone(float x){x=clamp(x,0.,1.);x=pow(x,exp2(-a.x));float s=x*x*(3.-2.*x);
+ x=a.y>=0.?x+(s-x)*a.y:x+(.5+(x-.5)*.5-x)*(-a.y);
+ x+=a.w*.25*6.75*x*(1.-x)*(1.-x);x+=a.z*.25*6.75*x*x*(1.-x);return clamp(x,0.,1.);}
+void main(){vec2 uv=v_uv.xy;vec4 t=texture2D(s,uv);
+ vec3 c=t.rgb*vec3(1.+.2*b.y,1.-.15*b.z,1.-.2*b.y);c=vec3(tone(c.r),tone(c.g),tone(c.b));
+ float l=dot(c,vec3(.2126,.7152,.0722));
+ vec2 p=within.xy+(v_in/v_box.xy*.5+.5)*within.zw;float d=min(length((p-.5)*2.)/1.41421356,1.);
+ t.rgb=clamp((l+(c-l)*(1.+b.x))*(1.-.6*b.w*smoothstep(.35,1.,d)),0.,1.);
+ if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)t.a=0.;
+ vec4 o=v_col*t;
+ vec2 q=abs(v_in)-v_box.xy+v_box.z;float e=length(max(q,0.))+min(max(q.x,q.y),0.)-v_box.z;
+ o.a*=clamp(.5-e,0.,1.);gl_FragColor=o;}";
+
+/// How a picture is drawn edited: light, contrast, highlights, shadows, color, warmth, tint and vignette (-1 to 1), and
+/// which part of the edited picture the rectangle shows (left, top, width, height, 0 to 1), for the vignette. Outside
+/// the picture (a part beyond 0 to 1) nothing is drawn.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Edited {
+    pub look: [f32; 8],
+    pub within: [f32; 4],
+}
+
 struct Glyph {
     uv: [f32; 4],
     w: f32,
@@ -306,6 +334,7 @@ struct Batch {
     tex: u32,
     kind: u32,
     clip: Option<Rect>,
+    edit: Option<Edited>,
     end: usize,
 }
 
@@ -371,8 +400,15 @@ pub struct Canvas {
     turn: Turn,
     spin: Anim,
     programs: [(u32, c_int); 2],
+    /// For edited pictures, made when it is first needed: the program, and its `size`, `a`, `b` and `within`. None: it
+    /// could not be made, and edited pictures are drawn as they are.
+    edit_program: Option<Option<(u32, [c_int; 4])>>,
+    /// What `quad` gives to its picture.
+    edit: Option<Edited>,
     /// Medium, semibold, icons, filled icons.
     fonts: [FontRef<'static>; 4],
+    /// The phone's fonts for the letters that Inter has not, from `fonts::FIRST` on.
+    others: Others,
     shaping: ShapeContext,
     scaling: ScaleContext,
     glyphs: HashMap<(GlyphId, u8, u16), Glyph>,
@@ -445,12 +481,15 @@ impl Canvas {
                 turn: Turn::upright(w, h),
                 spin: Anim::at(0.0),
                 programs,
+                edit_program: None,
+                edit: None,
                 fonts: [
                     font(include_bytes!("../assets/Medium.ttf"))?,
                     font(include_bytes!("../assets/Semibold.ttf"))?,
                     font(include_bytes!("../assets/icons.ttf"))?,
                     font(include_bytes!("../assets/icons-filled.ttf"))?,
                 ],
+                others: Others::default(),
                 shaping: ShapeContext::new(),
                 scaling: ScaleContext::new(),
                 glyphs: HashMap::new(),
@@ -548,9 +587,15 @@ impl Canvas {
     pub fn picture(&mut self, tex: &Tex, part: Part, r: Rect, corner: f32, color: Color) {
         self.quad(r, corner, 0.0, (Some((tex.id, tex.kind)), part, 2.0), color, color)
     }
+    /// A picture with an edit: see `Edited`.
+    pub fn edited(&mut self, tex: &Tex, part: Part, r: Rect, corner: f32, edit: Edited, color: Color) {
+        self.edit = Some(edit);
+        self.picture(tex, part, r, corner, color);
+        self.edit = None;
+    }
     /// `cy` is the middle of the line. Returns the width.
     pub fn text(&mut self, s: &str, x: f32, cy: f32, font: Style, align: Align, c: Color) -> f32 {
-        let (size, weight) = font;
+        let size = font.0;
         let (letters, w) = self.shape(s, font);
         let x = match align {
             Align::Left => x,
@@ -558,26 +603,67 @@ impl Canvas {
             Align::Right => x - w,
         };
         let baseline = ((cy + size * 0.3638) * self.scale).round(); // (ascent - descent) / 2 of the font
-        for (id, at) in letters {
-            self.glyph(id, weight as u8, size, (x * self.scale + at).round(), baseline, c);
+        for (font, id, at, up) in letters {
+            self.glyph(id, font, size, (x * self.scale + at).round(), (baseline - up).round(), c);
         }
         w
     }
     pub fn width(&mut self, s: &str, font: Style) -> f32 {
         self.shape(s, font).1
     }
-    /// The letters with their places in pixels, and the width in units.
-    fn shape(&mut self, s: &str, (size, weight): Style) -> (Vec<(GlyphId, f32)>, f32) {
-        let mut shaper = self.shaping.builder(self.fonts[weight as usize]).size(size * self.scale).build();
+    /// The letters with their fonts and places in pixels (across, and up from the baseline), and the width in units.
+    fn shape(&mut self, s: &str, (size, weight): Style) -> (Vec<(u8, GlyphId, f32, f32)>, f32) {
+        let (px, main) = (size * self.scale, weight as u8);
+        let mut letters = Vec::with_capacity(s.len());
+        if s.is_ascii() {
+            let end = self.shape_piece(s, main, px, 0.0, &mut letters);
+            return (letters, end / self.scale);
+        }
+        let starts = fonts::pieces(s, (main, self.fonts[main as usize]), &mut self.others);
+        let ends = starts.iter().skip(1).map(|p| p.0).chain([s.len()]);
+        let mut pieces: Vec<(&str, u8)> = starts.iter().zip(ends).map(|(&(a, font), b)| (&s[a..b], font)).collect();
+        if fonts::rtl(s) {
+            pieces.reverse();
+        }
+        let mut pen = 0.0;
+        for (piece, font) in pieces {
+            pen = self.shape_piece(piece, font, px, pen, &mut letters);
+        }
+        (letters, pen / self.scale)
+    }
+    /// One piece in one font and script, from `pen` on (pixels). Returns where it ends.
+    fn shape_piece(&mut self, s: &str, font: u8, px: f32, start: f32, out: &mut Vec<(u8, GlyphId, f32, f32)>) -> f32 {
+        let (script, rtl) = if s.is_ascii() { (Script::Latin, false) } else { (fonts::script(s), fonts::rtl(s)) };
+        let way = if rtl { Direction::RightToLeft } else { Direction::LeftToRight };
+        let f = self.font(font);
+        let mut shaper = self.shaping.builder(f).script(script).direction(way).size(px).build();
         shaper.add_str(s);
-        let (mut letters, mut pen) = (Vec::with_capacity(s.len()), 0.0);
+        let (from, mut pen, mut clusters) = (out.len(), start, vec![]);
         shaper.shape_with(|cluster| {
+            let at = pen;
             for g in cluster.glyphs {
-                letters.push((g.id, pen + g.x));
+                out.push((font, g.id, pen + g.x, g.y));
                 pen += g.advance;
             }
+            if rtl {
+                clusters.push((out.len(), at, pen));
+            }
         });
-        (letters, pen / self.scale)
+        // right to left the clusters come in the order of the text: the first goes to the right end
+        let mut i = from;
+        for (end, a, b) in clusters {
+            for l in &mut out[i..end] {
+                l.2 += start + pen - b - a;
+            }
+            i = end;
+        }
+        pen
+    }
+    fn font(&self, i: u8) -> FontRef<'static> {
+        match i.checked_sub(fonts::FIRST) {
+            Some(other) => self.others.get(other),
+            None => self.fonts[i as usize],
+        }
     }
     pub fn icon(&mut self, i: Icon, cx: f32, cy: f32, size: f32, c: Color) {
         let (x, y) = ((cx - size / 2.0) * self.scale, (cy + size * 0.4) * self.scale);
@@ -587,6 +673,10 @@ impl Canvas {
     }
     /// A copy of a part of a picture, `w` x `h` pixels: a small picture of the preview, or its last frame.
     pub fn copy(&mut self, tex: &Tex, part: Part, w: i32, h: i32) -> Tex {
+        self.copy_edited(tex, part, w, h, None)
+    }
+    /// The same, drawn with an edit.
+    pub fn copy_edited(&mut self, tex: &Tex, part: Part, w: i32, h: i32, edit: Option<Edited>) -> Tex {
         let gl = &t().gl;
         let out = Tex::new(FLAT, w, h);
         let mut fb = 0;
@@ -595,7 +685,9 @@ impl Canvas {
         // rows of the copy start at the top like those of every other picture
         let part = [part[3], part[2], part[1], part[0]];
         let k = self.scale;
+        self.edit = edit;
         self.picture(tex, part, Rect::new(0.0, 0.0, w as f32 / k, h as f32 / k), 0.0, WHITE);
+        self.edit = None;
         // SAFETY: OpenGL calls on the drawing thread (see Tex), with sizes and pointers of live values
         unsafe {
             (gl.glTexImage2D)(FLAT, 0, 0x1908, w, h, 0, 0x1908, 0x1401, null());
@@ -639,7 +731,8 @@ impl Canvas {
         let px = size * self.scale;
         let key = (id, font, (px * 4.0).round() as u16);
         if !self.glyphs.contains_key(&key) {
-            let mut scaler = self.scaling.builder(self.fonts[font as usize]).size(px).build();
+            let f = self.font(font);
+            let mut scaler = self.scaling.builder(f).size(px).build();
             let image = Render::new(&[Source::Outline]).render(&mut scaler, id).unwrap_or_default(); // a space has none
             let (w, h) = (image.placement.width as i32, image.placement.height as i32);
             if self.shelf.0 + w + 1 > ATLAS {
@@ -710,8 +803,8 @@ impl Canvas {
         let end = self.corners.len() / FLOATS;
         match self.batches.last_mut() {
             // a plain shape does not look at the picture, so it fits into any batch
-            Some(b) if b.clip == self.clip && ((b.tex, b.kind) == (tex, kind) || what == 0.0) => b.end = end,
-            _ => self.batches.push(Batch { tex, kind, clip: self.clip, end }),
+            Some(b) if b.clip == self.clip && b.edit == self.edit && ((b.tex, b.kind) == (tex, kind) || what == 0.0) => b.end = end,
+            _ => self.batches.push(Batch { tex, kind, clip: self.clip, edit: self.edit, end }),
         }
     }
     fn flush(&mut self, w: i32, h: i32) {
@@ -728,11 +821,28 @@ impl Canvas {
                 (gl.glEnableVertexAttribArray)(i as u32);
                 at += n as usize;
             }
+            if self.batches.iter().any(|b| b.edit.is_some()) && self.edit_program.is_none() {
+                self.edit_program = Some(program(EDITED).map_err(|e| eprintln!("edited pictures: {e}")).ok().map(|(p, size)| {
+                    let at = |n: &CStr| (gl.glGetUniformLocation)(p, n.as_ptr());
+                    (p, [size, at(c"a"), at(c"b"), at(c"within")])
+                }));
+            }
             let mut from = 0;
             for b in &self.batches {
-                let (program, size) = self.programs[(b.kind == EXTERNAL) as usize];
+                let edit = b.edit.zip(self.edit_program.flatten());
+                let (program, size) = match edit {
+                    Some((_, (p, u))) => (p, u[0]),
+                    None => self.programs[(b.kind == EXTERNAL) as usize],
+                };
                 (gl.glUseProgram)(program);
                 (gl.glUniform2f)(size, w as f32, h as f32);
+                if let Some((e, (_, u))) = edit {
+                    let [l, c, hi, sh, co, wa, ti, vi] = e.look;
+                    let [x, y, ww, hh] = e.within;
+                    (gl.glUniform4f)(u[1], l, c, hi, sh);
+                    (gl.glUniform4f)(u[2], co, wa, ti, vi);
+                    (gl.glUniform4f)(u[3], x, y, ww, hh);
+                }
                 (gl.glBindTexture)(b.kind, b.tex);
                 // a slanting edge cannot be cut, so for the moment of the turn nothing is
                 let clip = b.clip.filter(|_| self.turn.spin.0 == 0.0);
@@ -801,6 +911,7 @@ fn proc(egl: &Egl, name: &CStr) -> Result<V, String> {
         (!p.is_null()).then_some(p).ok_or_else(|| format!("{} is missing", name.to_string_lossy()))
     }
 }
+/// A program of the vertex shader and this fragment shader, and the place of its `size`.
 fn program(fragment: &str) -> Result<(u32, c_int), String> {
     // SAFETY: OpenGL calls on the drawing thread (see Tex), with sizes and pointers of live values
     unsafe {

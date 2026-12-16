@@ -60,7 +60,7 @@ systemctl daemon-reload || :
 /usr/lib/systemd/system/sharan-guard.service
 /usr/lib/systemd/system/sharan-daily.service
 /usr/lib/systemd/system/sharan-daily.timer
-/usr/lib/systemd/system/sharan-do@.service
+/usr/lib/systemd/system/sharan@.service
 /usr/lib/systemd/system/graphical.target.wants/sharan.service
 /usr/lib/systemd/system/graphical.target.wants/sharan-guard.service
 /usr/lib/systemd/system/timers.target.wants/sharan-daily.timer
