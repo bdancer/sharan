@@ -16,7 +16,7 @@ from math import cos, pi, sin
 from pathlib import Path
 
 import resvg_py
-from PIL import Image
+from PIL import Image, ImageChops, ImageFilter
 
 HERE = Path(__file__).parent
 SVG, OUT = HERE / "tabler", HERE / "build/icons"
@@ -156,6 +156,17 @@ MARKS = {
 }
 
 
+# the battery's outline (Tabler's), and how full it is inside in tenths
+BATTERY = "M6 7h11a2 2 0 0 1 2 2v.5a.5 .5 0 0 0 .5 .5a.5 .5 0 0 1 .5 .5v3a.5 .5 0 0 1 -.5 .5a.5 .5 0 0 0 -.5 .5v.5a2 2 0 0 1 -2 2h-11a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2"
+
+BOLT = "M12.6 7.6l-4 5.2h2.6l-.9 3.6l4.1 -5.2h-2.6z"
+
+
+def battery(n):
+    full = f'<rect x="6.5" y="9.5" width="{10 * n / 10:g}" height="5" rx="1" fill="white" stroke="none"/>' if n else ""
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{BATTERY}"/>{full}</svg>'
+
+
 def strength(parts, n, width, mark=""):
     body = "".join(f'<path d="{d}" opacity="{1 if i < n else 0.35}"/>' for i, d in enumerate(parts))
     body += f'<path d="{mark}" stroke-width="1.9"/>' if mark else ""
@@ -293,6 +304,29 @@ def main(tabler=None):
         draw("cc-" + n, read(d), 186, 1)
     for n, d in STATUS.items():
         draw("icon-status-" + n, read(d), 72, *WIDE.get("wlan" if n == "wlan-available" else n, (1.18,)))
+    for i in range(11):
+        draw(f"icon-status-battery-{i}", battery(i), 72, *WIDE["battery"])
+    # What is left, alone, to be laid in red (low) or green (charging) over the empty battery, and the bolt of the charging one
+    # on top: from the same pictures, so they fit
+    empty = Image.open(OUT / "icon-status-battery-0.png").getchannel("A")
+    draw(
+        "icon-status-battery-bolt",
+        battery(0).replace("</svg>", f'<path d="{BOLT}" fill="white" stroke="none"/></svg>'),
+        72,
+        *WIDE["battery"],
+    )
+    bolt = ImageChops.subtract(Image.open(OUT / "icon-status-battery-bolt.png").getchannel("A"), empty)
+    gap = bolt.filter(ImageFilter.MaxFilter(5))  # the fill keeps clear of the bolt
+    for name, alone in [
+        (f"fill-{i}", ImageChops.subtract(Image.open(OUT / f"icon-status-battery-{i}.png").getchannel("A"), empty))
+        for i in range(1, 11)
+    ] + [("bolt", bolt)]:
+        part = Image.new("RGBA", alone.size, "white")
+        part.putalpha(alone)
+        part.save(OUT / f"icon-status-battery-{name}.png", optimize=True)
+        if name != "bolt":
+            part.putalpha(ImageChops.subtract(alone, gap))
+            part.save(OUT / f"icon-status-battery-charge-{name}.png", optimize=True)
     for n, d in SYSTEM.items():
         draw("icon-system-" + n, read(d), 72, 1.18)
     for i in range(5):

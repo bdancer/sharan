@@ -42,7 +42,7 @@ const DOOR: &CStr = c"<node><interface name='io.bnblab.sharan.settings'>
 </interface></node>";
 
 /// Sharan's own command, which switches the home screen and the keyboard. Its name stands here and nowhere else.
-pub const COMMAND: &str = "sharan";
+pub const COMMAND: &str = "/usr/bin/sharan"; // by its path: in the sandbox no search may find it
 /// In the home folder: where the open keyboard program keeps which keyboard it shows. The command writes it.
 pub const KEYBOARD: &str = ".config/maliit.org/server.conf";
 /// The line in there that says it is Sharan's.

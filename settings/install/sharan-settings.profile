@@ -34,7 +34,8 @@ whitelist /usr/share/sharan-home/keyboard
 whitelist /usr/share/sounds
 whitelist /usr/share/lipstick/devicelock
 # The keyboard is switched by Sharan's own command, which looks whether the keyboard is there (the line above) and writes into the keyboard
-# program's settings. That program is started again then.
+# program's settings. That program is started again then. The sandbox's /usr/bin has only the app itself, and the programs named here.
+private-bin sharan
 mkdir ${HOME}/.config/maliit.org
 whitelist ${HOME}/.config/maliit.org
 dbus-user.call org.freedesktop.systemd1=org.freedesktop.systemd1.Manager.TryRestartUnit@/org/freedesktop/systemd1

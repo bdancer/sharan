@@ -72,7 +72,10 @@ Item {
 
     /* ---------- battery, sound and the rest ---------- */
 
-    readonly property string batterySign: charging ? "status-charge" : level.percent < 10 && level.valid ? "status-battery-warning" : "status-battery"
+    // as full as it is, in tenths, never empty while there is some: green with a bolt while charging, red at 20% and less (Sign.qml)
+    readonly property int tenths: Math.max(level.percent > 0 ? 1 : 0, Math.round(level.percent / 10))
+    readonly property string batterySign: !level.valid ? (charging ? "status-charge" : "status-battery")
+        : charging ? "status-battery-charge-" + Math.max(1, tenths) : level.percent <= 20 ? "status-battery-low-" + Math.max(1, tenths) : "status-battery-" + tenths
     readonly property bool charging: charger.charging
     readonly property alias battery: level
     readonly property bool silent: profile.profile === "silent"
