@@ -111,8 +111,8 @@ bool Phone::fillsTile(const QString &icon)
     static QHash<QString, bool> seen;
     if (icon.isEmpty())
         return false;
-    if (const auto known = seen.constFind(icon); known != seen.cend())
-        return *known;
+    if (const auto before = seen.constFind(icon); before != seen.cend())
+        return *before;
     const bool fills = RoundPictures::fills(icon);
     // a program's own picture may be written after its desktop file, or changed: that one is looked at again next time
     if (fills || !icon.startsWith(QLatin1Char('/')))
