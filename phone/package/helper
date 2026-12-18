@@ -16,7 +16,7 @@ KEY=ec948598                    # the end of the fingerprint of "Sharan Packages
 COMMAND=/usr/bin/sharan
 U=100000
 D=$(getent passwd $U | cut -d: -f1)
-PROGRAMS="sharan sharan-words sharan-browser sharan-camera sharan-gallery"     # sharan-words: the keyboard's word lists
+PROGRAMS="sharan sharan-words sharan-browser sharan-camera sharan-gallery raze"     # sharan-words: the keyboard's word lists
 
 user() { su "$D" -s /bin/sh -c "export XDG_RUNTIME_DIR=/run/user/$U DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$U/dbus/user_bus_socket; $1"; }
 now() { date +%s; }

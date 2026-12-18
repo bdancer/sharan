@@ -56,6 +56,7 @@ pub fn sharan(p: &Phone) -> Rows {
             "sharan-browser" => "Browser",
             "sharan-camera" => "Camera",
             "sharan-gallery" => "Gallery",
+            "raze" => "Raze",
             other => other,
         };
         let size = bytes(a.get("size").int().unwrap_or(0) as u64);

@@ -1,7 +1,7 @@
 # /// script
 # dependencies = ["pillow", "ziglang", "cargo-zigbuild"]
 # ///
-"""uv run raze.py [folder/]     makes sharan-raze-<version>.aarch64.rpm in build/package/rpms, or in the folder
+"""uv run raze.py [folder/]     makes raze-<version>.aarch64.rpm in build/package/rpms, or in the folder
 
 Raze for Sailfish OS with the game launcher. The launcher lies beside this repository (../sharan_games) and is built here
 by shared/check.py; Raze is built on ssh cachyos by ~/src/raze/sailfish/build.py, which puts it into
@@ -18,7 +18,7 @@ from pathlib import Path
 import apps
 from PIL import Image
 
-NAME, VERSION = "sharan-raze", "0.1.0"
+NAME, VERSION = "raze", "0.1.0"
 FOLDER = apps.REPO.parent / "sharan_games"
 STAGE = "build/raze-sailfish/stage"
 IMAGE = "raze-sailfish-build"
@@ -119,7 +119,7 @@ def first_comment(text):
 
 
 def licenses(files, describe):
-    """The texts for /usr/share/licenses/sharan-raze: of Raze and of what is built into it and beside it."""
+    """The texts for /usr/share/licenses/raze: of Raze and of what is built into it and beside it."""
     text = lambda p: files[p.lstrip("/")].decode("utf-8", errors="replace").strip()
     parts = []
     for who, places in PARTS.items():
@@ -135,8 +135,8 @@ def licenses(files, describe):
         parts.append(who + "\n\n" + "\n\n".join(texts))
     out = {name: text(p) + "\n" for name, p in WHOLE.items()}
     out["NOTICES"] = LINE.join(parts) + "\n"
-    out["sharan-raze-launcher"] = (
-        f"The launcher, /usr/bin/sharan-raze ({LAUNCHER})\n\n"
+    out["raze-launcher"] = (
+        f"The launcher, /usr/bin/raze ({LAUNCHER})\n\n"
         + (FOLDER / "LICENSE").read_text(encoding="utf-8").strip()
         + LINE
         + apps.notices(FOLDER)
@@ -147,9 +147,9 @@ It came with Raze's source (soundfont/raze.sf2) without a license of its own. Ra
 (https://www.vogons.org/viewtopic.php?f=9&t=45600); the file names itself "Sound Canvas Pure.sf2" and says
 "Copyright 1996 Roland Corporation U.S.". It is the same file that Raze's own releases carry.
 """
-    out["README"] = f"""sharan-raze: Raze for Sailfish OS, with touch controls and a game launcher
+    out["README"] = f"""raze: Raze for Sailfish OS, with touch controls and a game launcher
 
-Raze {describe} (the source of Raze by the ZDoom team, with its port to Sailfish OS), in /usr/libexec/sharan-raze.
+Raze {describe} (the source of Raze by the ZDoom team, with its port to Sailfish OS), in /usr/libexec/raze.
 Its source is at {PORT}, branch sailfish, commit {describe.rsplit("-g", 1)[-1]}; sailfish/Dockerfile there names the
 sources of the libraries in lib/ (SDL2, OpenAL Soft, ZMusic) and builds them; lib/libatomic.so.1 is GCC 13's, from
 the Sailfish SDK's cross compiler (GCC 13.4, https://gcc.gnu.org). Raze's own code is under the GNU
@@ -165,7 +165,7 @@ https://github.com/ZDoom/ZMusic (tag 1.1.14). On request, for three years from t
 complete corresponding source of everything in this package under the GPL or the LGPL is available as well, for no
 more than the cost of sending it: https://github.com/bdancer/sharan/issues.
 
-The launcher, /usr/bin/sharan-raze, is under the MIT License: sharan-raze-launcher, with the licenses of its parts.
+The launcher, /usr/bin/raze, is under the MIT License: raze-launcher, with the licenses of its parts.
 Its source is at {LAUNCHER}.
 
 NOTICES has the licenses of the parts of Raze and of the libraries in lib/; soundfonts-raze.sf2 tells where the
