@@ -485,6 +485,7 @@ fn also(name: &str) -> &'static str {
         "Notifications" => "alerts events led light do not disturb",
         "Do Not Disturb" => "dnd quiet silent",
         "Missed Calls" | "Email" => "notification light led blink mail tone sound",
+        "Charging" => "light led battery full locked",
         "Weather" => "city temperature forecast",
         "Add City" => "place location weather",
         "°C" | "°F" => "temperature celsius fahrenheit units",

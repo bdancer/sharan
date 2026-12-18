@@ -106,6 +106,12 @@ pub fn notifications(p: &Phone) -> Rows {
         let on = p.mce(&key).on();
         all.push(Row::new(title, Kind::Switch(on, mce(&key, &(!on).to_string()))).icon(sign, color).into());
     }
+    // the light that stays on while it charges, also on a locked phone, and the one when it is full
+    let charging = ["leds/PatternBatteryCharging", "leds/PatternBatteryChargingFlat", "leds/PatternBatteryFull"];
+    let on = p.mce(charging[0]).on();
+    let set = Act::All(charging.iter().map(|key| mce(key, &(!on).to_string())).collect());
+    all.push(Row::new("Charging", Kind::Switch(on, set)).icon(icon::BATTERY_3_FILLED, GREEN).into());
+    all.push(note("The light stays on while the phone charges, also when it is locked."));
     all.push(head("Sounds"));
     all.push(open("Sound and Vibration", Page::Sounds).icon(icon::VOLUME, PINK).into());
     all

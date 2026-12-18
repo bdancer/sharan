@@ -54,6 +54,7 @@ com.nokia.mce /com/nokia/mce/request com.nokia.mce.request.get_config ('/system/
 com.nokia.mce /com/nokia/mce/request com.nokia.mce.request.get_config ('/system/osso/dsm/leds/PatternCommunicationSMS',) = (true,)
 com.nokia.mce /com/nokia/mce/request com.nokia.mce.request.get_config ('/system/osso/dsm/leds/PatternCommunicationIM',) = (true,)
 com.nokia.mce /com/nokia/mce/request com.nokia.mce.request.get_config ('/system/osso/dsm/leds/PatternCommunicationEmail',) = (false,)
+com.nokia.mce /com/nokia/mce/request com.nokia.mce.request.get_config ('/system/osso/dsm/leds/PatternBatteryCharging',) = (true,)
 com.nokia.mce /com/nokia/mce/request com.nokia.mce.request.get_battery_level = (73,)
 com.nokia.mce /com/nokia/mce/request com.nokia.mce.request.get_battery_state = ('discharging',)
 com.nokia.mce /com/nokia/mce/request com.nokia.mce.request.get_charger_state = ('off',)

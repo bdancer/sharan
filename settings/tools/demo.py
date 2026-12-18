@@ -257,6 +257,7 @@ for key, x in {
     "leds/PatternCommunicationSMS": True,
     "leds/PatternCommunicationIM": True,
     "leds/PatternCommunicationEmail": False,
+    "leds/PatternBatteryCharging": True,
 }.items():
     say(f"{MCE}.get_config ('/system/osso/dsm/{key}',)", x)
 say(f"{MCE}.get_battery_level", 73)
