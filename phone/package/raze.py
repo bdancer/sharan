@@ -23,6 +23,7 @@ FOLDER = apps.REPO.parent / "sharan_games"
 STAGE = "build/raze-sailfish/stage"
 IMAGE = "raze-sailfish-build"
 PORT, BRANCH = "https://github.com/bdancer/raze_rtx", "raze_sailfish"
+LAUNCHER = "https://github.com/bdancer/sharan_games"
 # what SDL2, OpenAL Soft and ZMusic open by name while Raze runs: the window, OpenGL ES, the sound, music files
 OPENED = [
     "libwayland-client.so.0",
@@ -135,7 +136,7 @@ def licenses(files, describe):
     out = {name: text(p) + "\n" for name, p in WHOLE.items()}
     out["NOTICES"] = LINE.join(parts) + "\n"
     out["raze-launcher"] = (
-        "The launcher, /usr/bin/raze\n\n"
+        f"The launcher, /usr/bin/raze ({LAUNCHER})\n\n"
         + (FOLDER / "LICENSE").read_text(encoding="utf-8").strip()
         + LINE
         + apps.notices(FOLDER)
@@ -163,6 +164,7 @@ by other builds of the same libraries. Their source: https://github.com/kcat/ope
 https://github.com/ZDoom/ZMusic (tag 1.1.14).
 
 The launcher, /usr/bin/raze, is under the MIT License: raze-launcher, with the licenses of its parts.
+Its source is at {LAUNCHER}.
 
 NOTICES has the licenses of the parts of Raze and of the libraries in lib/; soundfonts-raze.sf2 tells where the
 soundfont comes from.
@@ -248,7 +250,7 @@ Requires:   glibc >= 2.38, libjpeg-turbo >= 3
 %description
 Raze, the Build engine games' port by the ZDoom team, built for Sailfish OS with touch controls, and a launcher that
 puts your games from ~/games on a shelf. No game files come with it.
-Raze {describe}: {PORT}, branch {BRANCH}.
+Raze {describe}: {PORT}, branch {BRANCH}. The launcher: {LAUNCHER}.
 %install
 cp -a /work/root/. %{{buildroot}}/
 %files
