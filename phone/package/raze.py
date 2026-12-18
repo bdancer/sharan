@@ -18,7 +18,7 @@ from pathlib import Path
 import apps
 from PIL import Image
 
-NAME, VERSION = "raze", "0.1.0"
+NAME, VERSION = "raze", "0.1.1"
 FOLDER = apps.REPO.parent / "sharan_games"
 STAGE = "build/raze-sailfish/stage"
 IMAGE = "raze-sailfish-build"

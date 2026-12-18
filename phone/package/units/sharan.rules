@@ -3,6 +3,6 @@
 // in the original apps on and off. Nothing else, and no other unit.
 polkit.addRule(function (action, subject) {
     if (action.id === "org.freedesktop.systemd1.manage-units" && action.lookup("verb") === "start" && subject.isInGroup("sailfish-system") &&
-        /^sharan@(check|on|off|skin-on|skin-off|restart|get-sharan(-words|-browser|-camera|-gallery)?)\.service$/.test(action.lookup("unit")))
+        /^sharan@(check|on|off|skin-on|skin-off|restart|get-sharan(-words|-browser|-camera|-gallery)?|get-raze)\.service$/.test(action.lookup("unit")))
         return polkit.Result.YES
 })
