@@ -45,7 +45,8 @@
 <code>devel-su pkcon install sharan-words</code>
 <code>devel-su pkcon install sharan-browser</code>
 <code>devel-su pkcon install sharan-camera</code>
-<code>devel-su pkcon install sharan-gallery</code></pre>
+<code>devel-su pkcon install sharan-gallery</code>
+<code>devel-su pkcon install raze</code></pre>
 <p><kbd>sharan</kbd> is the home screen with Settings. It needs one more step after the install: <a href="#home">turn it on</a>. <kbd>sharan-words</kbd> holds the keyboard's word lists.</p>
 <p>If it asks <b>Proceed with changes? [N/y]</b>, type <kbd>y</kbd> and tap Enter. Enter alone means no.</p>
 </div></li>
@@ -89,7 +90,7 @@
 <pre class="cmd"><code>sharan update</code></pre>
 <p>Or with the package source:</p>
 <pre class="cmd"><code>devel-su pkcon refresh</code>
-<code>devel-su pkcon update sharan sharan-words sharan-browser sharan-camera sharan-gallery</code></pre>
+<code>devel-su pkcon update sharan sharan-words sharan-browser sharan-camera sharan-gallery raze</code></pre>
 <p>Leave out what you don't have. If the keyboard offers no words, install its word lists once: <kbd>devel-su pkcon install sharan-words</kbd>. After an update of <kbd>sharan</kbd>, Sharan's home screen starts again by itself with the new version: the screen is black for some seconds, and open apps close. If it says <b>There is no update candidate</b>, you already have the newest version. Without the source, download the app again and install it over the old one.</p>
 <h3 id="check">Check a Package Yourself</h3>
 <p><kbd>pkcon</kbd> does not check who made a package. The updates in Sharan's Settings do, before they install. By hand, with a package you downloaded:</p>

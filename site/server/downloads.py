@@ -17,6 +17,7 @@ PROGRAMS = (
     "sharan-gallery",
     "sharan-settings",
     "sharan-home",
+    "raze",
 )
 
 

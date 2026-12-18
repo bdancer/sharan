@@ -75,6 +75,7 @@ ul.points.cols li { break-inside: avoid }
 .shots figcaption { text-align: center }
 .shots figure { margin: 0; flex: 1 1 150px; max-width: 200px }
 .shots figure.side { flex-basis: 100%; max-width: 560px }
+.shots.two figure { flex: 1 1 320px; max-width: none }       /* landscape pictures, two in a row */
 .shots figure img { display: block; width: 100%; height: auto; border-radius: 18px }
 /* a picture still to be taken on the phone: clearly not a picture */
 .todo { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; aspect-ratio: 413 / 909; padding: 16px; text-align: center;

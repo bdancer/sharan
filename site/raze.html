@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Raze: Sharan for Sailfish OS</title>
+<meta name="description" content="Raze for Sailfish OS: Duke Nukem 3D, Blood, Shadow Warrior, Redneck Rampage and Exhumed with touch controls, on the whole screen, from the files of the games you own.">
+<meta property="og:title" content="Raze for Sailfish OS">
+<meta property="og:description" content="Duke Nukem 3D, Blood and other Build engine games with touch controls, from the files of the games you own.">
+<meta property="og:image" content="https://sailfish.bnblab.io/raze.webp">
+<link rel="icon" href="sharan.png">
+<link rel="stylesheet" href="guide.css">
+<main>
+<nav aria-label="Sections"><a class="brand" href="./"><img src="sharan.png" alt="">Sharan</a><span class="now">Features</span><button class="menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><div class="list"><a href="home.html" aria-current="true">Features</a><a href="install.html">Install</a></div></nav>
+<header><img src="raze.png" alt=""><div><h1>Raze</h1><p>Duke Nukem 3D, Blood and other Build engine games for Sailfish OS.</p></div></header>
+<div class="pages"><a href="home.html">Home Screen</a><a href="keyboard.html">Keyboard</a><a href="browser.html">Browser</a><a href="camera.html">Camera</a><a href="gallery.html">Gallery</a><a href="settings.html">Settings</a><a href="look.html">Look in Original Apps</a><a href="raze.html" aria-current="true">Raze</a></div>
+<img class="hero" src="raze.webp" width="1600" height="727" alt="Duke Nukem 3D on the phone, with the touch controls at the sides">
+
+<p class="lead">Raze plays the Build engine games of the nineties on your phone, with touch controls and on the whole screen, also beside the camera. It needs the files of the games you own: none come with it.</p>
+
+<h2 id="play">Five Games</h2>
+<p>Each one on the phone, in its first level.</p>
+<div class="shots two">
+<figure><img src="raze-winter.webp" width="1136" height="516" loading="lazy" alt="Duke Nukem 3D: Nuclear Winter, in a warehouse"><figcaption>Duke Nukem 3D: Nuclear Winter</figcaption></figure>
+<figure><img src="raze-redneck.webp" width="1136" height="516" loading="lazy" alt="Redneck Rampage, a dirt road at sunset"><figcaption>Redneck Rampage</figcaption></figure>
+<figure><img src="raze-blood.webp" width="1136" height="516" loading="lazy" alt="Blood, a stone corridor, with the pitchfork"><figcaption>Blood</figcaption></figure>
+<figure><img src="raze-cryptic.webp" width="1136" height="516" loading="lazy" alt="Blood: Cryptic Passage, a pier by the water"><figcaption>Blood: Cryptic Passage</figcaption></figure>
+</div>
+
+<h2 id="games">Your Games</h2>
+<p>Each game goes into a folder of its own in <kbd>games</kbd>, in your home folder: for example <kbd>games/duke</kbd> and <kbd>games/blood</kbd>. Raze knows a game by its main file, in capitals or not:</p>
+<table>
+<tr><td>Duke Nukem 3D</td><td><kbd>DUKE3D.GRP</kbd>, from any edition: the CD, Atomic Edition, 20th Anniversary World Tour, GOG, Steam. The add-ons <kbd>DUKEDC.GRP</kbd>, <kbd>NWINTER.GRP</kbd> and <kbd>VACATION.GRP</kbd> go beside it.</td></tr>
+<tr><td>Blood</td><td><kbd>BLOOD.RFF</kbd> and <kbd>SOUNDS.RFF</kbd>, with the other files of the game, from One Unit Whole Blood or Fresh Supply. Fresh Supply's <kbd>addons</kbd> folder comes along: Cryptic Passage is in it.</td></tr>
+<tr><td>Shadow Warrior</td><td><kbd>SW.GRP</kbd></td></tr>
+<tr><td>Redneck Rampage</td><td><kbd>REDNECK.GRP</kbd>, and the music as <kbd>redneck02.ogg</kbd> to <kbd>redneck10.ogg</kbd>, if you have it</td></tr>
+<tr><td>Exhumed (Powerslave)</td><td><kbd>STUFF.DAT</kbd></td></tr>
+</table>
+<p>An add-on in a folder of its own goes into <kbd>addons</kbd> in the game's folder, as <kbd>games/duke/addons/Nuclear Winter</kbd>.</p>
+
+<h2 id="copy">Copy Them to the Phone</h2>
+<ol>
+<li class="plain"><div><h3>Find the Files</h3><p>GOG puts a game in <kbd>C:\Program Files (x86)\GOG Galaxy\Games</kbd> unless you chose another folder. Steam puts it in <kbd>steamapps\common</kbd> in its own folder. Take the whole folder of the game; the program files for Windows (<kbd>.exe</kbd>, <kbd>.dll</kbd>) can stay behind.</p></div></li>
+<li class="plain"><div><h3>Copy Them Over</h3><p>Connect the phone with a USB cable and choose <b>Media Transfer (MTP)</b>. The phone's home folder opens on your computer. Make a folder <kbd>games</kbd> there and copy each game into a folder of its own in it. With <b>Developer mode</b> on, <kbd>scp</kbd> works as well.</p></div></li>
+<li class="plain"><div><h3>A Poster</h3><p>A picture named <kbd>poster.jpg</kbd> in a game's folder becomes its poster on the shelf. Without one, Raze makes a poster of the game's name.</p></div></li>
+</ol>
+
+<h2 id="shelf">The Shelf</h2>
+<p>With one game, tapping <b>Raze</b> starts it at once. With more, their posters stand on a shelf. Tap a poster to choose the game, an add-on to choose the add-on, and <b>Play</b>. When you quit the game, the shelf comes back.</p>
+<ul class="points">
+<li>Under the gear: <b>Always Start the Last Game</b>, which skips the shelf. It comes back after the game.</li>
+<li>Without games, the shelf says which files each game needs and where they go.</li>
+</ul>
+<img class="hero" src="raze-shelf.webp" width="1600" height="727" loading="lazy" alt="The shelf: Blood chosen, with Cryptic Passage, then Duke Nukem 3D and Redneck Rampage">
+<img class="hero" src="raze-empty.webp" width="1136" height="516" loading="lazy" alt="No Games Yet: which files each game needs">
+
+<h2 id="touch">Touch Controls</h2>
+<ul class="points">
+<li><b>Move</b>: put your left thumb anywhere on the left part of the screen and slide it. Push to the edge to run.</li>
+<li><b>Look</b>: drag anywhere on the right part.</li>
+<li><b>Fire</b> is the large round button, <b>Use</b> above it opens doors and presses switches. It glows when there is something to use. <b>Jump</b> and <b>Crouch</b> are below.</li>
+<li><b>Weapon</b>, top right: tap its arrows for the next or the last weapon. <b>Item</b>, top left: tap the arrow for the next item, the rest of it to use it.</li>
+<li><b>Menu</b> and <b>Map</b> are at the top left. In the menus, tap what you want.</li>
+<li>Under <b>Options</b>, <b>Touch Controls</b>: hide them, swap the sides for the left hand, and set their opacity, their size and how fast you look.</li>
+</ul>
+
+<h2 id="screen">The Whole Screen</h2>
+<p>The games are always in landscape, whichever way you turn the phone and whether the rotation is locked or not. The picture goes to the edges, also on both sides of the camera, and the controls keep clear of it.</p>
+
+<h2 id="install">Install</h2>
+<p>Download the file from <a href="./#raze">the front page</a>, or install it from <a href="install.html#source">the package source</a>. It works with Sharan's home screen and without it.</p>
+<pre class="cmd"><code>devel-su pkcon install raze</code></pre>
+
+<h2 id="source">Made With Raze</h2>
+<p><a href="https://github.com/ZDoom/Raze">Raze</a> is the ZDoom team's engine for the Build games, under the GNU GPL. This port for Sailfish OS, with its touch controls, is at <a href="https://github.com/bdancer/raze_rtx/tree/raze_sailfish">github.com/bdancer/raze_rtx</a>, branch <kbd>raze_sailfish</kbd>. The licenses of every part are on the phone in <kbd>/usr/share/licenses/raze</kbd>. Duke Nukem 3D, Blood, Shadow Warrior, Redneck Rampage and Exhumed belong to their owners; buy them where they are sold, as on GOG or Steam.</p>
+
+<footer><p>For Sailfish OS 5.2. Tested on the Jolla Phone (2026) only. Sharan is an independent project, not made or supported by the maker of Sailfish OS or by the Raze team. Questions and faults: <a href="https://github.com/bdancer/sharan/issues">the issues page</a>.</p></footer>
+</main>
+<script>
+// on a phone the links are behind the Menu button
+var bar = document.querySelector("nav"), menu = bar.querySelector(".menu")
+menu.onclick = function () { menu.setAttribute("aria-expanded", bar.classList.toggle("open")) }
+</script>
+</html>
