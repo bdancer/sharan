@@ -1,8 +1,10 @@
 """uv run server.py <folder with rpms> <new folder>     everything that https://sailfish.bnblab.io/ needs of our packages
 
 Beside the rpm files: <name>.rpm, always the newest; "latest", the list that the phones read (name, version, size,
-sha256, file); repodata, the list for pkcon and zypper; and the public half of the key that signed them. Made in the container of pack.py on the Linux box. Every rpm is signed first, and the list of repodata afterwards (repomd.xml.asc), on this computer:
-the key never leaves it, see sign.py. The folder with the rpms is not changed.
+sha256, file); repodata, the list for pkcon and zypper; and the public half of the key that signed them. Every rpm is
+signed first, and the list of repodata afterwards (repomd.xml.asc), where this runs: on the Linux box, so the packages stay
+there (box.py, whose container makes the lists). The key never goes to the web server, see sign.py. The folder with the
+rpms is not changed.
 """
 
 import io
@@ -12,7 +14,7 @@ import tarfile
 from pathlib import Path
 
 import sign
-from pack import IMAGE, container, quoted
+from box import IMAGE, box, container, quoted
 
 MAKE = r"""mkdir /work /work/out && cd /work/out && tar x && chmod 644 *.rpm
 rpm -qp --qf '%{NAME} %{VERSION}-%{RELEASE} %{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}.rpm\n' *.rpm 2> /dev/null | sort -V > /work/all
@@ -39,7 +41,7 @@ def main(rpms, out):
             tar.addfile(t, io.BytesIO(data))
     container()
     data = subprocess.run(
-        ["ssh", "cachyos", f"docker run --rm -i {IMAGE} sh -c {quoted(MAKE)}"],
+        box(f"docker run --rm -i {IMAGE} sh -c {quoted(MAKE)}"),
         input=buf.getvalue(),
         check=True,
         stdout=subprocess.PIPE,

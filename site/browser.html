@@ -103,6 +103,17 @@
 <h2 id="theme">Follows Your Theme</h2>
 <p>The bar, the menu, the tabs and the browser's own pages take the colors of your Sharan theme, and change with it at once. Websites learn whether your theme is light or dark.</p>
 
+<h2 id="other-phones">Other Phones</h2>
+<p>Sharan Browser is made and tested on the Jolla Phone (2026) with Sailfish OS 5.2. Other phones with Sailfish OS 5.2 may run it too, but nobody has told us yet.</p>
+<p><b>Motorola Edge 30 Neo.</b> The community port for this phone has a kernel without user namespaces. Chromium needs them to keep each website in a sandbox of its own, and without them it stops right after it starts. The build for this phone, <kbd>sharan-browser-miami</kbd>, then starts the browser without that sandbox and says so in its log:</p>
+<ul class="points">
+<li>Websites still run inside the phone's sandbox for the app. They can't reach your files or other apps.</li>
+<li>They are no longer kept apart from each other and from the browser itself. A website that finds a fault in the browser could reach your other tabs and what you are signed in to.</li>
+<li>On a phone that has user namespaces, this build keeps Chromium's sandbox, the same as the main one.</li>
+<li>It is not tried on the Edge 30 Neo yet. <a href="install.html#edge">How to install it</a></li>
+<li>If it does not start, <a href="./#report">send us a report</a>.</li>
+</ul>
+
 <footer><p>For Sailfish OS 5.2. Tested on the Jolla Phone (2026) only. Sharan is an independent project, not made or supported by the maker of Sailfish OS. Questions and faults: <a href="https://github.com/bdancer/sharan/issues">the issues page</a>.</p></footer>
 </main>
 <script>

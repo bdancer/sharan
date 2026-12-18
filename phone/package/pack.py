@@ -29,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 PHONE = HERE.parent
 sys.path.insert(0, str(PHONE))
 import release
+from box import IMAGE, container, quoted  # noqa: F401  (others take them from here)
 
 # SHARAN_PACKAGE: a folder of one's own, to build beside another build
 B = release.B = Path(os.environ.get("SHARAN_PACKAGE") or PHONE / "build/package")
@@ -37,7 +38,6 @@ HOME = PHONE.parent / "home"
 # The keyboard is a program of our own now (home/keyboard): the look does not reach into the original one any more
 PLACES = {p: v for p, v in release.PLACES.items() if not p.startswith("over/Key")}
 TARGET = "aarch64-unknown-linux-musl"
-IMAGE = "sharan-package"
 # the places that every phone has: a piece of any file may come from there. (An app of the other places may have been removed.)
 CORE = ("ui", "over/Silica", "over/Lipstick", "settings", "over/Settings")
 
@@ -194,15 +194,6 @@ def contents():
     return version
 
 
-def container():
-    subprocess.run(
-        ["ssh", "cachyos", f"docker build -q -t {IMAGE} - 2> /dev/null"],
-        input=b"FROM debian:trixie\nRUN apt-get update -qq && apt-get install -y --no-install-recommends -qq rpm cpio createrepo-c > /dev/null\n",
-        check=True,
-        stdout=subprocess.DEVNULL,
-    )
-
-
 def rpm(version, out):
     """root's part goes to the build of the home screen as a tar, and the rpm of everything comes back."""
     part = B / "more.tar"
@@ -243,10 +234,6 @@ def rpm(version, out):
     for name in (f"sharan-{version}-1.aarch64.rpm", f"sharan-words-{words}-1.noarch.rpm"):
         shutil.copy(made / name, out / name)
         print(f"{out / name}: {(out / name).stat().st_size >> 10} KB")
-
-
-def quoted(text):
-    return "'" + text.replace("'", "'\\''") + "'"
 
 
 if __name__ == "__main__":

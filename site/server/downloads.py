@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """downloads.py <log of the web server> <downloads.json>     how often each of our packages was downloaded, for the page
 
-Runs on the server every five minutes (see downloads.cron). The log has only our packages in it, and nothing about who
+Runs on the server every five minutes (see downloads.cron). Builds for one phone are under device/<phone>/. The log has only our packages in it, and nothing about who
 took them: see caddy.conf. A download counts once: whole, or the first piece of one that comes in pieces."""
 
 import json
@@ -9,7 +9,15 @@ import re
 import sys
 from collections import Counter
 
-PROGRAMS = ("sharan", "sharan-browser", "sharan-camera", "sharan-gallery", "sharan-settings", "sharan-home")
+PROGRAMS = (
+    "sharan",
+    "sharan-browser",
+    "sharan-browser-miami",
+    "sharan-camera",
+    "sharan-gallery",
+    "sharan-settings",
+    "sharan-home",
+)
 
 
 def count(lines):
@@ -19,7 +27,7 @@ def count(lines):
             r = json.loads(line)
         except ValueError:  # the last line while it is written
             continue
-        name = re.fullmatch(r"/([a-z-]+?)(-\d[^/]*)?\.rpm", r["request"]["uri"].split("?")[0])
+        name = re.fullmatch(r"/(?:device/[a-z0-9]+/)?([a-z-]+?)(-\d[^/]*)?\.rpm", r["request"]["uri"].split("?")[0])
         piece = "".join(r.get("resp_headers", {}).get("Content-Range", []))
         if (
             name
@@ -44,12 +52,14 @@ def test():
             line("/sharan.rpm", 200, "HEAD"),
             line("/sharan-browser.rpm", 206, **{"Content-Range": ["bytes 0-9/99"]}),
             line("/sharan-browser.rpm", 206, **{"Content-Range": ["bytes 10-98/99"]}),
+            line("/device/miami/sharan-browser-miami-0.1.22-1.aarch64.rpm"),
             line("/other.rpm"),
             '{"req',
         ]
     ) == {
         "sharan": 2,
         "sharan-browser": 1,
+        "sharan-browser-miami": 1,
         "sharan-camera": 1,
         "sharan-gallery": 0,
         "sharan-settings": 0,

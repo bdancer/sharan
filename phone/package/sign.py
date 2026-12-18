@@ -2,8 +2,8 @@
 uv run --no-project python sign.py --check <file ...>           says whose signature each one carries
 
 An rpm gets the signature of its header into itself, as rpmsign does it (the header holds the sum of the contents); every other
-file gets <file>.asc beside it. The key lies on this computer only, in the folder KEY: the server serves what it is given and
-can sign nothing, so a break-in there cannot hand software to phones. The phones check with the public half, which comes
+file gets <file>.asc beside it. The key lies on this computer and the Linux box only, in the folder KEY: the web server serves
+what it is given and can sign nothing, so a break-in there cannot hand software to phones. The phones check with the public half, which comes
 with the package sharan (helper) and lies on the website."""
 
 import os
@@ -13,9 +13,12 @@ import sys
 import tempfile
 from pathlib import Path
 
-# GNUPGHOME, as Git's gpg wants a folder named: one line in a file that is not in the repository; another one only for the
-# test of a wrong signature
-KEY = os.environ.get("SHARAN_KEY") or (Path(__file__).parents[2] / "phone/build/key.txt").read_text().strip()
+# GNUPGHOME: ~/.sharan-key, on this computer and on the Linux box. Another one in SHARAN_KEY (the test of a wrong signature
+# uses one), or named in phone/build/key.txt, a file that is not in the repository
+NAMED = Path(__file__).parents[2] / "phone/build/key.txt"
+KEY = os.environ.get("SHARAN_KEY") or (
+    NAMED.read_text().strip() if NAMED.exists() else str(Path.home() / ".sharan-key")
+)
 FINGERPRINT = "D8D28B27F264CDA33D8D4BF55DE61F3EEC948598"
 PUBLIC = Path(__file__).with_name("sharan-packages.asc")
 LEAD, ENTRY, HEAD = 96, struct.Struct(">IIiI"), struct.Struct(">4s4xII")

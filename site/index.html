@@ -61,7 +61,7 @@ pre.cmd { white-space: normal }
 pre.cmd code { display: block; white-space: pre-wrap; font: inherit; padding-left: 2ch; text-indent: -2ch }
 pre.cmd code + code { margin-top: 6px }
 pre.cmd span { display: inline-block; max-width: 100%; text-indent: 0 }       /* a word of a command, made by the script below: it is not broken at its hyphen */
-.get { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: #20222f; border-radius: 20px; margin-top: 20px }
+.get { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: #20222f; border-radius: 20px; margin-top: 20px; scroll-margin-top: 76px }
 .get img { width: 56px; height: 56px }
 .get b { display: block; color: #d5dcfa; font-weight: 650 }
 .get a { color: inherit; text-decoration-color: #7aa2f7; text-underline-offset: 4px }
@@ -69,12 +69,47 @@ pre.cmd span { display: inline-block; max-width: 100%; text-indent: 0 }       /*
 .file { margin: 8px 0 0; max-width: none; font-size: 15px; display: flex; flex-wrap: wrap; gap: 0 16px }
 .file a { color: #7aa2f7; overflow-wrap: anywhere }
 .file code { flex-basis: 100%; font: 13px/1.8 ui-monospace, Consolas, monospace; overflow-wrap: anywhere }
-.get small { margin-left: auto; text-align: right; font-size: 15px; color: #a9b1d6; white-space: nowrap }
+.file [data-package] { margin-left: auto; white-space: nowrap }       /* how often it was downloaded, at the right edge */
+/* a build for each phone: one box under the name holds the tabs and the download of the chosen one. Both downloads
+   take the same room (the grid), so the card keeps its height when the tab changes */
+.many { flex-wrap: wrap }
+.get .builds { flex: 1 0 calc(100% - 72px); margin: 0 0 0 72px; border: 1px solid #2f3549; border-radius: 14px; background: #1a1b26; overflow: hidden }
+.builds [role=tablist] { display: flex; background: #16161e; border-bottom: 1px solid #2f3549 }
+.builds [role=tab] { position: relative; flex: 1 1 0; min-height: 46px; padding: 0 12px; border: 0; background: none; color: #a9b1d6; font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer }
+.builds [role=tab] + button { border-left: 1px solid #2f3549 }
+.builds [role=tab]:hover { color: #d5dcfa }
+.builds [role=tab][aria-selected=true] { color: #d5dcfa; background: #1a1b26 }
+.builds [role=tab][aria-selected=true]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: #7aa2f7 }
+.builds [role=tab]:focus-visible { outline: 2px solid #7aa2f7; outline-offset: -2px }
+.builds .panels { display: grid; padding: 2px 16px 14px }
+.builds [role=tabpanel] { grid-area: 1 / 1 }
+.builds [role=tabpanel][hidden] { display: block; visibility: hidden }
+.builds .for { margin: 6px 0 0; max-width: none; font-size: 15px }
+.builds .for a { color: #7aa2f7 }
+/* the report: not as high as the downloads, so it is not in their grid. Commands and the script in boxes with a name and Copy */
+.builds .report[hidden] { display: none }
+#report { scroll-margin-top: 232px }       /* the address #report shows the card from its name, with the tabs */
+.code { margin: 12px 0 4px; border: 1px solid #2f3549; border-radius: 12px; background: #20222f; overflow: hidden }
+.code .head { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 4px 14px; border-bottom: 1px solid #2f3549; font-size: 14px }
+.code .head span { color: #a9b1d6; font: 13px ui-monospace, Consolas, monospace }
+.code .copy { min-height: 34px; padding: 0 14px; border: 1px solid #3b4261; border-radius: 9px; background: #1a1b26; color: #d5dcfa; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer }
+.code .copy:hover { border-color: #7aa2f7 }
+.code .copy:focus-visible { outline: 2px solid #7aa2f7; outline-offset: 1px }
+.code pre { margin: 0; border-radius: 0; background: none; padding: 12px 14px }
+.code pre.sh { max-height: 360px; overflow-y: auto; font: 13px/1.6 ui-monospace, Consolas, monospace; tab-size: 4 }
+.code pre.sh code { font: inherit; color: #c0caf5 }
+/* the colors of the script, as in an editor with the Tokyo Night theme */
+.code .c { color: #8189b5 }
+.code .s { color: #9ece6a }
+.code .v { color: #7dcfff }
+.code .k { color: #bb9af7 }
+.code .f { color: #7aa2f7 }
 footer { margin-top: 56px; font-size: 15px }
 @media (max-width: 600px) {
   .get { flex-wrap: wrap }
   .get div { flex: 1 1 0 }
-  .get small { margin: -12px 0 0 72px; flex-basis: 100%; text-align: left }
+  .get .builds { flex-basis: 100%; margin: 0 }
+  .builds [role=tab] { padding: 6px 6px; white-space: normal; line-height: 1.25 }
   /* nothing scrolls sideways: the pictures are as wide as the screen */
   .strip { padding: 0 8px }
 }
@@ -94,7 +129,7 @@ footer { margin-top: 56px; font-size: 15px }
 <h3>Easy to Undo</h3>
 <p>It is an early version that one phone uses so far. It starts as a trial of three minutes, and the original home screen stays on the phone. When the new one doesn't start, the original comes back by itself. <a href="install.html#home">How to turn it on and off</a></p>
 <p><a href="home.html">All features of the home screen</a> &nbsp;·&nbsp; <a href="look.html">Sharan's look in the original apps</a></p>
-<div class="get"><img src="sharan.png" alt=""><div><b><a href="https://github.com/bdancer/sharan">Sharan</a></b><span>Home screen, lock screen, notifications, quick controls, weather, keyboard and Settings.</span>{{sharan}}</div><small data-package="sharan"></small></div>
+<div class="get"><img src="sharan.png" alt=""><div><b><a href="https://github.com/bdancer/sharan">Sharan</a></b><span>Home screen, lock screen, notifications, quick controls, weather, keyboard and Settings.</span>{{sharan}}</div></div>
 </section>
 <section id="settings">
 <h2>Settings</h2>
@@ -112,19 +147,27 @@ footer { margin-top: 56px; font-size: 15px }
 <h2>Browser</h2>
 <p>The address, the tabs and the menu are at the bottom, where your thumb is. Ads are blocked. <a href="browser.html">All features of the browser</a></p>
 <div class="strip"><img class="hero" src="browser.webp" width="1600" height="1040" loading="lazy" alt="Six open tabs, the article about the carp with the address bar below it, and a video playing on YouTube"></div>
-<div class="get"><img src="browser.png" alt=""><div><b><a href="https://github.com/bdancer/sharan_browser">Sharan Browser</a></b><span>Built on Helium, a Chromium browser.</span>{{sharan-browser}}</div><small data-package="sharan-browser"></small></div>
+<div class="get many"><img src="browser.png" alt=""><div><b><a href="https://github.com/bdancer/sharan_browser">Sharan Browser</a></b><span>Built on Helium, a Chromium browser.</span></div>
+<div class="builds"><div role="tablist" aria-label="Phone"><button role="tab" aria-selected="true" aria-controls="for-jolla">Jolla Phone</button><button role="tab" aria-selected="false" aria-controls="for-miami">Edge 30 Neo</button><button role="tab" aria-selected="false" aria-controls="report">Won't Start?</button></div>
+<div class="panels"><div id="for-jolla" role="tabpanel">{{sharan-browser}}<p class="for">For the Jolla Phone (2026) with Sailfish OS 5.2, where it is tested. <a href="browser.html#other-phones">Other phones</a></p></div>
+<div id="for-miami" role="tabpanel" hidden>{{sharan-browser-miami}}<p class="for">For the community port of Sailfish OS on the Motorola Edge 30 Neo. <a href="browser.html#other-phones">What is different</a></p></div>
+<div id="report" class="report" role="tabpanel" hidden><p class="for">If the browser closes right after it starts, this script tells us why. It closes the browser and starts it three times for 20 seconds each: as the icon does, without Chromium's sandbox, and drawing in software instead of the graphics chip. What happens goes into <kbd>browser-report.txt</kbd> in your home folder. It needs no <kbd>devel-su</kbd> and changes nothing on the phone. Type this in the Terminal:</p>
+<div class="code"><div class="head"><span>Terminal</span><button class="copy">Copy</button></div><pre class="cmd"><code>curl -O https://sailfish.bnblab.io/browser-report.sh</code>
+<code>sh browser-report.sh</code></pre></div>
+<p class="for">Read <kbd>browser-report.txt</kbd> before you send it: it names your phone, its system and what the browser wrote. Then attach it to an issue on <a href="https://github.com/bdancer/sharan/issues">the issues page</a>, and say which phone you have. The next time you open the browser, it may offer to restore your pages.</p>
+<div class="code"><div class="head"><span>browser-report.sh</span><button class="copy">Copy</button></div><pre class="sh"><code>{{browser-report.sh}}</code></pre></div></div></div></div></div>
 </section>
 <section id="camera">
 <h2>Camera</h2>
 <p>Tap, and the photo is taken. Videos and manual controls are one swipe away. <a href="camera.html">All features of the camera</a></p>
 <div class="strip"><img class="hero" src="camera.webp" width="1600" height="1040" loading="lazy" alt="Video mode, Photo mode and Pro mode"></div>
-<div class="get"><img src="camera.png" alt=""><div><b><a href="https://github.com/bdancer/sharan_camera">Sharan Camera</a></b><span>Photos, videos and manual controls.</span>{{sharan-camera}}</div><small data-package="sharan-camera"></small></div>
+<div class="get"><img src="camera.png" alt=""><div><b><a href="https://github.com/bdancer/sharan_camera">Sharan Camera</a></b><span>Photos, videos and manual controls.</span>{{sharan-camera}}</div></div>
 </section>
 <section id="gallery">
 <h2>Gallery</h2>
 <p>Your photos by day and by album. Swipe, zoom, and choose many at once. <a href="gallery.html">All features of the gallery</a></p>
 <div class="strip"><img class="hero" src="gallery.webp" width="1600" height="1040" loading="lazy" alt="Photos by day, one photo on the whole screen, and the albums"></div>
-<div class="get"><img src="gallery.png" alt=""><div><b><a href="https://github.com/bdancer/sharan_gallery">Sharan Gallery</a></b><span>Photos, videos and albums.</span>{{sharan-gallery}}</div><small data-package="sharan-gallery"></small></div>
+<div class="get"><img src="gallery.png" alt=""><div><b><a href="https://github.com/bdancer/sharan_gallery">Sharan Gallery</a></b><span>Photos, videos and albums.</span>{{sharan-gallery}}</div></div>
 </section>
 <section id="install">
 <h2>Install</h2>
@@ -151,6 +194,29 @@ fetch("downloads.json", { cache: "no-cache" }).then(function (r) { return r.json
     if (n) e.textContent = n.toLocaleString("en-US") + (n === 1 ? " download" : " downloads")
   })
 }).catch(function () {})
+// a card with a build for each phone: a tab shows its download, or the report. An address that ends with #report opens that tab
+function choose(tab) {
+  [].forEach.call(tab.parentNode.children, function (t) {
+    t.setAttribute("aria-selected", t === tab)
+    document.getElementById(t.getAttribute("aria-controls")).hidden = t !== tab
+  })
+}
+;[].forEach.call(document.querySelectorAll(".builds [role=tab]"), function (tab) { tab.onclick = function () { choose(tab) } })
+function fromAddress() {
+  var tab = location.hash && document.querySelector('.builds [aria-controls="' + location.hash.slice(1) + '"]')
+  if (tab) { choose(tab); tab.closest(".get").scrollIntoView() }
+}
+addEventListener("hashchange", fromAddress); fromAddress()
+// Copy: the text of the box as it is typed, without the colors
+;[].forEach.call(document.querySelectorAll(".copy"), function (b) {
+  b.onclick = function () {
+    var pre = b.closest(".code").querySelector("pre"), text = [].map.call(pre.querySelectorAll("code"), function (c) { return c.textContent }).join("\n")
+    function done() { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy" }, 2000) }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, select)
+    else select()
+    function select() { var r = document.createRange(); r.selectNodeContents(pre); getSelection().removeAllRanges(); getSelection().addRange(r) }
+  }
+})
 // the tab of the section at the upper edge; nothing here that an older browser doesn't know
 var tabs = [].slice.call(document.querySelectorAll('nav a[href^="#"]')), bar = document.querySelector("nav")
 function mark() {

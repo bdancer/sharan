@@ -14,7 +14,7 @@
 <nav aria-label="Sections"><a class="brand" href="./"><img src="sharan.png" alt="">Sharan</a><span class="now">Install</span><button class="menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><div class="list"><a href="home.html">Features</a><a href="install.html" aria-current="true">Install</a></div></nav>
 <h1>Install the Apps</h1>
 <p>For Sailfish OS 5.2. Tested on the Jolla Phone (2026) only. You need Wi-Fi and a few minutes, but no computer. The apps are programs of their own, beside the ones you have. They change nothing in the system. The home screen changes nothing either until you turn it on.</p>
-<div class="pages"><a href="#allow">Allow</a><a href="#install">Install</a><a href="#source">Source</a><a href="#home">Home Screen</a><a href="#commands">Commands</a><a href="#update">Update</a><a href="#remove">Remove</a><a href="#help">Help</a></div>
+<div class="pages"><a href="#allow">Allow</a><a href="#install">Install</a><a href="#source">Source</a><a href="#home">Home Screen</a><a href="#commands">Commands</a><a href="#update">Update</a><a href="#remove">Remove</a><a href="#help">Help</a><a href="#edge">Edge 30 Neo</a></div>
 
 <h2 id="allow">Allow the Install</h2>
 <p>The phone only installs apps from the official store until you allow others. You do this once.</p>
@@ -124,6 +124,22 @@
 <p><b>You have had enough.</b> <kbd>devel-su pkcon remove sharan</kbd> brings the original home screen back.</p>
 <p><b>Something else, or a question.</b> Write to us on <a href="https://github.com/bdancer/sharan/issues">the issues page</a>. Say which version you have (<kbd>rpm -q sharan</kbd>) and what you did. This line shows what the home screen wrote since the phone started. Read it before you send it: it can name your apps and networks.</p>
 <pre class="cmd"><code>devel-su journalctl -b | grep -iE 'sharan|lipstick' | tail -100</code></pre>
+
+<h2 id="edge">Motorola Edge 30 Neo</h2>
+<p>The browser has a build of its own for the community port of Sailfish OS on the Motorola Edge 30 Neo: <kbd>sharan-browser-miami</kbd>. The port's system has no user namespaces, which Chromium needs to keep each website apart, so the browser from the main source stops right after it starts there. This build notices it and runs websites in the phone's sandbox for the app only. <a href="browser.html#other-phones">What that means</a></p>
+<p>It is not tried on that phone yet. If it does not start, <a href="./#report">send us a report</a>. The home screen, Camera and Gallery are made for the Jolla Phone and not tried on the Edge 30 Neo either.</p>
+<ol>
+<li class="plain"><div><h3>Download and Install</h3><p>On the front page, tap <b>Edge 30 Neo</b> under Sharan Browser, then the file name, and install it as described under <a href="#install">Download and Install</a>. Or add its package source, which also brings its updates:</p>
+<pre class="cmd"><code>devel-su ssu ar sharan-miami https://sailfish.bnblab.io/device/miami/</code>
+<code>devel-su ssu ur</code>
+<code>devel-su pkcon refresh</code>
+<code>devel-su pkcon install sharan-browser-miami</code></pre>
+<p>If you have <b>Sharan Browser</b> already, this build takes its place in the same step. Your tabs, bookmarks and settings stay.</p></div></li>
+<li class="plain"><div><h3>Update</h3><p><kbd>sharan update</kbd> leaves this build out. With the source:</p>
+<pre class="cmd"><code>devel-su pkcon refresh</code>
+<code>devel-su pkcon update sharan-browser-miami</code></pre>
+<p>To go back to the other build, remove this one first: <kbd>devel-su pkcon remove sharan-browser-miami</kbd>.</p></div></li>
+</ol>
 
 <footer><p>For the weather, the coordinates of your places, rounded to about a kilometer, and the names you search for go to <a href="https://open-meteo.com">Open-Meteo</a>. The home screen and Settings send nothing else. This site counts how often each package is downloaded, not by whom.</p>
 <p>Sharan is an independent project, not made or supported by the maker of Sailfish OS.</p></footer>
