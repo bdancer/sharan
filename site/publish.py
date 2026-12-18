@@ -137,14 +137,18 @@ last = ["repodata/repomd.xml", "repodata/repomd.xml.asc", "latest"]
 order = sorted(files.keys() - set(last), key=lambda n: (n.endswith(".html"), not n.endswith(".rpm"), n)) + last
 
 
-def there(n):
+def there(n, tries=3):
     try:
         with urllib.request.urlopen(
-            urllib.request.Request(f"{base}/{n}", headers={"User-Agent": "sharan-publish"})
+            urllib.request.Request(f"{base}/{n}", headers={"User-Agent": "sharan-publish"}), timeout=120
         ) as r:  # is not counted as a download
             return hashlib.sha256(r.read()).hexdigest()
     except urllib.error.HTTPError as e:
         assert e.code == 404, e
+    except (TimeoutError, urllib.error.URLError):  # a read that stalls once hung here for good
+        if tries == 1:
+            raise
+        return there(n, tries - 1)
 
 
 sums = {n: hashlib.sha256(files[n]).hexdigest() for n in order}
