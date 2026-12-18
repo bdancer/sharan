@@ -57,6 +57,9 @@ std::vector<std::string> folders(int wanted)
 
 std::string find(std::string_view name, int wanted)
 {
+    constexpr std::string_view url = "file://";
+    if (name.starts_with(url)) // a picture of its own, as some programs name it
+        name.remove_prefix(url.size());
     if (name.starts_with('/'))
         return std::string(name);
     for (const std::string &folder : folders(wanted)) {
