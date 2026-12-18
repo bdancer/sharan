@@ -4,6 +4,7 @@ mod apps;
 mod looks;
 
 mod net;
+mod security;
 mod sound;
 mod system;
 
@@ -55,9 +56,20 @@ pub enum Page {
     App(String),
     About,
     Licenses,
+    Gestures,
+    Pin,
+    Alerts,
+    Certificates,
+    /// The authorities of one kind: `tls`, `email` or `objsign`.
+    Bundle(String),
+    Proxy,
+    /// Access points and carriers of the modem at this path.
+    Mobile(String),
+    /// An access point at this path.
+    Context(String),
 }
 /// The pages that the search looks through: all that do not stand for one thing of many.
-static SEARCHED: [Page; 22] = [
+static SEARCHED: [Page; 27] = [
     Page::Sharan,
     Page::Looks,
     Page::Display,
@@ -80,6 +92,11 @@ static SEARCHED: [Page; 22] = [
     Page::Apps,
     Page::About,
     Page::Hidden,
+    Page::Gestures,
+    Page::Pin,
+    Page::Alerts,
+    Page::Certificates,
+    Page::Proxy,
 ];
 
 const BLUE: Option<Color> = Some(rgb(0x1677E0));
@@ -110,6 +127,9 @@ impl Page {
             "Code" => Page::Code(of.into()),
             "City" => Page::City(of.into()),
             "App" => Page::App(of.into()),
+            "Bundle" => Page::Bundle(of.into()),
+            "Mobile" => Page::Mobile(of.into()),
+            "Context" => Page::Context(of.into()),
             "Tones" => Page::Tones("ringing", "Ringtone"),
             _ => return Page::from_outside(name),
         })
@@ -130,6 +150,8 @@ impl Page {
             Page::Network(path) => net::network_name(p, path),
             Page::Device(path) => net::device_name(p, path),
             Page::App(file) => apps::name(p, file),
+            Page::Bundle(kind) => security::bundle_name(kind),
+            Page::Context(path) => net::context_name(p, path),
             other => other.title().into(),
         }
     }
@@ -145,7 +167,7 @@ impl Page {
             Page::Tones(_, name) => name,
             Page::Notifications => "Notifications",
             Page::Weather => "Weather",
-            Page::City(_) | Page::Network(_) | Page::Device(_) | Page::App(_) => "",
+            Page::City(_) | Page::Network(_) | Page::Device(_) | Page::App(_) | Page::Bundle(_) | Page::Context(_) => "",
             Page::AddCity => "Add City",
             Page::Code(name) => name,
             Page::Wifi => "Wi-Fi",
@@ -165,6 +187,12 @@ impl Page {
             Page::Apps => "Apps",
             Page::About => "About Phone",
             Page::Licenses => "Licenses",
+            Page::Gestures => "Gestures",
+            Page::Pin => "SIM PIN",
+            Page::Alerts => "Emergency Alerts",
+            Page::Certificates => "Certificates",
+            Page::Proxy => "Proxy",
+            Page::Mobile(_) => "Access Points and Carriers",
         }
     }
     /// The field at the bottom, on long pages.
@@ -173,15 +201,17 @@ impl Page {
             Page::Main => Some("Search Settings"),
             Page::Apps => Some("Search Apps"),
             Page::Zone | Page::AddCity => Some("Search Cities"),
+            Page::Bundle(_) => Some("Search Certificates"),
             _ => None,
         }
     }
     pub fn watches(&self) -> &'static [&'static str] {
         match self {
             Page::Main => &[CONNMAN, MCE],
-            Page::Wifi | Page::Network(_) | Page::Hotspot => &[CONNMAN],
+            Page::Wifi | Page::Network(_) | Page::Hotspot | Page::Proxy => &[CONNMAN],
             Page::Bluetooth | Page::Device(_) => &[CONNMAN, BLUEZ],
-            Page::Sim => &[OFONO],
+            Page::Sim | Page::Pin | Page::Mobile(_) | Page::Context(_) => &[OFONO],
+            Page::Alerts => &["~org.nemomobile.voicecall"],
             Page::Vpn => &["net.connman.vpn"],
             Page::Display | Page::DimAfter | Page::LockAfter | Page::Battery => &[MCE],
             Page::Sounds | Page::Tones(..) => &["~com.nokia.profiled"],
@@ -216,6 +246,8 @@ impl Page {
             Page::Hotspot => net::hotspot_fields(p),
             Page::Bluetooth => net::bluetooth_fields(p),
             Page::Time => system::time_fields(p),
+            Page::Proxy => net::proxy_fields(p),
+            Page::Context(path) => net::context_fields(p, path),
             _ => vec![],
         }
     }
@@ -256,6 +288,14 @@ impl Page {
             Page::App(file) => apps::app(p, file),
             Page::About => system::about(p),
             Page::Licenses => system::licenses(),
+            Page::Gestures => looks::gestures(p),
+            Page::Pin => security::pin(p),
+            Page::Alerts => security::alerts(p),
+            Page::Certificates => security::certificates(p),
+            Page::Bundle(kind) => security::bundle(p, kind, words),
+            Page::Proxy => net::proxy(p),
+            Page::Mobile(modem) => net::mobile(p, modem),
+            Page::Context(path) => net::context(p, path),
         };
         // where the phone's own Settings are not installed, nothing points there
         if !p.exists("/usr/share/applications/jolla-settings.desktop") {
@@ -328,7 +368,7 @@ fn main(p: &Phone) -> Rows {
         open("Sound and Vibration", Page::Sounds).icon(icon::VOLUME, PINK).into(),
         open("Notifications", Page::Notifications).icon(icon::BELL, RED).into(),
         open("Weather", Page::Weather).icon(icon::CLOUD_RAIN, TEAL).into(),
-        away("Gestures", "system_settings/look_and_feel/gestures").icon(icon::HAND_FINGER, INDIGO).into(),
+        open("Gestures", Page::Gestures).icon(icon::HAND_FINGER, INDIGO).into(),
         away("Ambiences", "system_settings/look_and_feel/ambiences").icon(icon::PHOTO, MAGENTA).into(),
         head("Connections"),
         open("Wi-Fi", Page::Wifi).icon(icon::WIFI, BLUE).value(wifi).into(),
@@ -362,10 +402,10 @@ fn main(p: &Phone) -> Rows {
         away("Developer Tools", "system_settings/system/developer_mode").icon(icon::TERMINAL_2, GREY).into(),
         head("Security"),
         open("Device Lock", Page::Lock).icon(icon::LOCK, RED).into(),
-        away("SIM PIN", "system_settings/security/pin_code").icon(icon::KEY, GREEN).into(),
-        away("Emergency Contacts", "system_settings/security/emergency").icon(icon::PHONE, RED).into(),
+        open("SIM PIN", Page::Pin).icon(icon::KEY, GREEN).into(),
+        open("Emergency Alerts", Page::Alerts).icon(icon::ALERT_TRIANGLE, RED).into(),
         away("Encryption", "system_settings/security/encryption").icon(icon::SERVER_2, INDIGO).into(),
-        away("Certificates", "system_settings/security/certificates").icon(icon::FILE_CERTIFICATE, TEAL).into(),
+        open("Certificates", Page::Certificates).icon(icon::FILE_CERTIFICATE, TEAL).into(),
         away("Untrusted Software", "system_settings/security/sideloading").icon(icon::DOWNLOAD, PURPLE).into(),
         head("About"),
         open("About Phone", Page::About).icon(icon::DEVICE_MOBILE, GREY).into(),
@@ -472,7 +512,7 @@ fn also(name: &str) -> &'static str {
         "Charge to 100%" | "Charge to 100% Once" => "charging limit always full",
         "Storage" => "memory space disk sd card",
         "Eject" => "unmount make it safe to remove sd card",
-        "Format SD Card" => "memory erase",
+        "Format" => "memory erase sd card wipe",
         "Date and Time" => "clock hour",
         "Set Time Automatically" | "Set Time Zone Automatically" => "set by the network follow time date clock zone",
         "24-Hour (13:00)" | "12-Hour (1:00 PM)" => "time format hours am pm clock",
@@ -497,6 +537,17 @@ fn also(name: &str) -> &'static str {
         "Android Apps" => "app support",
         "Data Usage" => "data counters traffic",
         "Reset Phone" => "factory erase delete everything",
+        "Gestures" => "swipe edge peek",
+        "Events from the Left Edge" | "Camera on the Lock Screen" => "swipe gesture edge peek",
+        "Hints and Tips" => "tutorial animations help",
+        "SIM PIN" | "SIM Lock" => "code lock puk security",
+        "Emergency Alerts" => "cell broadcast warnings authorities disaster",
+        "Certificates" => "authorities ca trust ssl tls security",
+        "Proxy" | "Proxy for All Networks" => "global proxy server http",
+        "Access Points and Carriers" => "apn mms operator network provider manual",
+        "Search for Carriers" => "operators networks scan",
+        "Serial Number" => "identifier imei device",
+        "Wi-Fi Address" | "Bluetooth Address" => "mac address hardware",
         _ => "",
     }
 }

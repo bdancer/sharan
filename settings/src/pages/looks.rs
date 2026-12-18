@@ -135,6 +135,33 @@ pub fn lock_after(p: &Phone) -> Rows {
 }
 
 /// The home screen's choice, with what it means where nothing was chosen.
+/// Swipes, sensors and hints. What was never set is as the phone has it from the start.
+pub fn gestures(p: &Phone) -> Rows {
+    let switch = |title: &str, key: &'static str, first: bool| {
+        let on = if let Value::Bool(v) = p.setting(key) { v } else { first };
+        Row::new(title, Kind::Switch(on, Act::Set(key, (!on).to_string())))
+    };
+    let flip = p.mce("display/flipover_gesture_enabled").on();
+    vec![
+        head("Original Home Screen"),
+        switch("Events from the Left Edge", "/desktop/lipstick-jolla-home/left_peek_to_events", false)
+            .note("Swipe in from the left edge to look at your notifications.")
+            .into(),
+        switch("Camera on the Lock Screen", "/desktop/lipstick-jolla-home/lock_screen_camera", true)
+            .note("Open the camera without unlocking.")
+            .into(),
+        note("Sharan's home screen doesn't use these two."),
+        head("Calls"),
+        Row::new("Flip to Silence", Kind::Switch(flip, mce("display/flipover_gesture_enabled", &(!flip).to_string())))
+            .note("Placing it face down silences a call.")
+            .into(),
+        head("Hints"),
+        switch("Hints and Tips", "/desktop/sailfish/silica/hints_enabled", true)
+            .note("Short animations in the original apps show how to use them the first time.")
+            .into(),
+    ]
+}
+
 fn weather_now(p: &Phone) -> Value {
     Value::parse(p.setting(WEATHER).text()).unwrap_or_default()
 }

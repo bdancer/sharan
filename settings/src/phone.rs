@@ -363,6 +363,42 @@ fn invent(all: &mut BTreeMap<String, Value>, at: &str, args: &str) -> Result<Val
         }
         return Ok(one(&Value::Bool(true)));
     }
+    match method {
+        // the invented cards know one PIN
+        "LockPin" | "UnlockPin" | "ChangePin" => {
+            let key = format!("{here} {}.GetProperties", to.3);
+            if a.at(1).text() != "1234" {
+                return Err("GDBus.Error:org.ofono.Error.Failed: Operation failed".into());
+            }
+            if let Some(Value::List(l)) = all.get_mut(&key) {
+                let locked = if method == "UnlockPin" { vec![] } else { vec![Value::Text("pin".into())] };
+                l[0].set("LockedPins", Value::List(locked));
+            }
+            return Ok(Value::List(vec![]));
+        }
+        "SetEnabledModems" => {
+            if let Some(Value::List(l)) = all.get_mut(&format!("{here} {}.GetAll", to.3)) {
+                l[2] = a.at(0).clone();
+            }
+            return Ok(Value::List(vec![]));
+        }
+        "setChannelEnabled" => {
+            if let Some(Value::List(l)) = all.get_mut(&format!("{here} {}.modemState ({},)", to.3, text(0))) {
+                let mut channels = l[0].get("optionalChannels").clone();
+                if let Value::List(c) = &mut channels {
+                    c.iter_mut().filter(|c| c.get("id").text() == a.at(1).text()).for_each(|c| c.set("enabled", a.at(3).clone()));
+                }
+                l[0].set("optionalChannels", channels);
+            }
+            return Ok(Value::List(vec![]));
+        }
+        // a property of its own each
+        "SetProperty" if to.3 == "org.sailfishos.connman.GlobalProxy" => {
+            all.insert(format!("{here} {}.GetProperty ({},)", to.3, text(0)), one(a.at(1)));
+            return Ok(Value::List(vec![]));
+        }
+        _ => {}
+    }
     // where the answer to the question for the same thing is
     let (key, name, new) = match method {
         "SetProperty" => (format!("{here} {}.GetProperties", to.3), a.at(0).text(), a.at(1)),
@@ -373,6 +409,7 @@ fn invent(all: &mut BTreeMap<String, Value>, at: &str, args: &str) -> Result<Val
         "set_profile" => (format!("{PROFILE}.get_profile"), "", a.at(0)),
         "set_value" => (format!("{PROFILE}.get_value ({}, {})", text(0), text(1)), "", a.at(2)),
         "SetEnabled" => (format!("{here} {}.GetEnabled", to.3), "", a.at(0)),
+        "setAlertsEnabled" => (format!("{here} {}.alertsEnabled", to.3), "", a.at(0)),
         _ => return Ok(Value::List(vec![])), // it was done
     };
     if name.is_empty() {

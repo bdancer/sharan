@@ -39,6 +39,9 @@ private-bin sharan
 mkdir ${HOME}/.config/maliit.org
 whitelist ${HOME}/.config/maliit.org
 dbus-user.call org.freedesktop.systemd1=org.freedesktop.systemd1.Manager.TryRestartUnit@/org/freedesktop/systemd1
+# Certificates: the authorities that the phone trusts are listed by name. The sandbox has only a few files of /etc, and this
+# adds the folder with them.
+private-etc pki
 # Nothing of /run: one such line hides everything else there, also the screen (/run/display). /run/sharan.json can be read without.
 
 # The pages turn with the phone.

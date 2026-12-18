@@ -17,6 +17,14 @@ pub enum Kind {
     Name = 4,
     /// Nobody may read it on the screen, and the keyboard must not learn it.
     Secret = 5,
+    /// Digits that nobody may read, as a PIN.
+    Code = 6,
+}
+impl Kind {
+    /// Shown as dots.
+    pub fn hidden(self) -> bool {
+        matches!(self, Kind::Secret | Kind::Code)
+    }
 }
 /// What the keyboard says.
 #[derive(Debug)]
@@ -108,8 +116,12 @@ fn send(server: V, method: &CStr, args: V) -> Result<(), String> {
 }
 fn tell_state(server: V, text: &str, kind: Kind, focus: bool, changed: bool) -> Result<(), String> {
     let n = text.chars().count();
-    let (words, secret) = (kind == Kind::Words, kind == Kind::Secret);
-    let kind = if secret { 0 } else { kind as i32 };
+    let (words, secret) = (kind == Kind::Words, kind.hidden());
+    let kind = match kind {
+        Kind::Secret => 0,
+        Kind::Code => 1,
+        k => k as i32,
+    };
     // a password is not told, only how long it is
     let text = if secret { "*".repeat(n) } else { text.into() };
     let state = format!(

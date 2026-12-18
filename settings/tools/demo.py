@@ -123,7 +123,15 @@ device = lambda n, name, icon, paired, connected: (
     },
 )
 blue = {
-    hci: {"org.bluez.Adapter1": {"Alias": "Demo Phone", "Powered": True, "Discoverable": False, "Discovering": False}}
+    hci: {
+        "org.bluez.Adapter1": {
+            "Alias": "Demo Phone",
+            "Powered": True,
+            "Discoverable": False,
+            "Discovering": False,
+            "Address": "02:00:5E:10:00:02",
+        }
+    }
 }
 blue |= dict(
     [
@@ -139,10 +147,63 @@ blue |= dict(
 blue[f"{hci}/dev_01"]["org.bluez.Battery1"] = {"Percentage": 70}
 say("org.bluez / org.freedesktop.DBus.ObjectManager.GetManagedObjects", blue)
 say("org.ofono / org.ofono.Manager.GetModems", [("/ril_0", {"Online": True}), ("/ril_1", {"Online": True})])
+
+
+def channel(name, id, on):
+    return {"name": name, "id": id, "scope": "999", "enabled": on}
+
+
 for n, (company, strength, state) in enumerate([("Northern Mobile", 78, "registered"), ("Blue Coast", 46, "roaming")]):
     modem = lambda part, n=n: f"org.ofono /ril_{n} org.ofono.{part}.GetProperties"
-    say(modem("SimManager"), {"Present": True, "SubscriberIdentity": f"demo-{n}", "ServiceProviderName": company})
-    say(modem("NetworkRegistration"), {"Name": company, "Status": state, "Strength": strength, "Technology": "lte"})
+    # the first card has its PIN lock on and tells the tries left, the second tells nothing about them; the PIN is 1234
+    pin = {"LockedPins": ["pin"], "Retries": {"pin": 3}} if n == 0 else {"LockedPins": []}
+    say(
+        modem("SimManager"),
+        {"Present": True, "SubscriberIdentity": f"demo-{n}", "ServiceProviderName": company, "PinRequired": "none"}
+        | pin,
+    )
+    say(
+        modem("NetworkRegistration"),
+        {"Name": company, "Status": state, "Strength": strength, "Technology": "lte", "Mode": "auto"},
+    )
+    carriers = [(company, "current"), ("Fjord Telecom", "available"), ("Coastline", "forbidden")]
+    say(
+        f"org.ofono /ril_{n} org.ofono.NetworkRegistration.GetOperators",
+        [(f"/ril_{n}/operator/{i}", {"Name": c, "Status": s}) for i, (c, s) in enumerate(carriers)],
+    )
+    point = {"Username": "", "Password": "", "AuthenticationMethod": "chap"}
+    say(
+        f"org.ofono /ril_{n} org.ofono.ConnectionManager.GetContexts",
+        [
+            (
+                f"/ril_{n}/context1",
+                point
+                | {"Name": "Internet", "Active": n == 0, "Type": "internet", "Protocol": "dual"}
+                | {"AccessPointName": "internet.example"},
+            ),
+            (
+                f"/ril_{n}/context2",
+                point
+                | {"Name": "MMS", "Active": False, "Type": "mms", "Protocol": "ip", "AccessPointName": "mms.example"}
+                | {"MessageProxy": "192.0.2.10:8080", "MessageCenter": "http://mms.example.com"},
+            ),
+        ],
+    )
+    # warnings of the authorities: the second card's carrier sends none
+    say(
+        f"~org.nemomobile.voicecall /cellbroadcast org.nemomobile.voicecall.CellBroadcast.modemState ('/ril_{n}',)",
+        {
+            "available": n == 0,
+            "errorString": "",
+            "mandatoryChannels": [channel("National Alert", "presidential", True)],
+            "optionalChannels": [
+                channel("Extreme Threats", "extreme", True),
+                channel("Severe Threats", "severe", True),
+                channel("Missing Person Alerts", "amber", True),
+                channel("Test Alerts", "monthly_test", False),
+            ],
+        },
+    )
     say(modem("ConnectionManager"), {"Powered": n == 0, "RoamingAllowed": False, "Attached": True})
     say(modem("RadioSettings"), {"TechnologyPreference": "lte", "AvailableTechnologies": ["gsm", "umts", "lte", "nr"]})
 say(
@@ -155,6 +216,14 @@ say(
     "/ril_0",
     "/ril_0",
 )
+say("~org.nemomobile.voicecall /cellbroadcast org.nemomobile.voicecall.CellBroadcast.alertsEnabled", True)
+say("org.ofono / org.nemomobile.ofono.ModemManager.GetIMEI", ["350000000000011", "350000000000029"])
+say("org.ofono /ril_0 org.ofono.Modem.GetProperties", {"Revision": "DEMO-MODEM-2.1"})
+have("file /sys/firmware/devicetree/base/firmware/android/serialno", "DEMO0123456789")
+have("file /sys/class/net/wlan0/address", "02:00:5e:10:00:01")
+GLOBAL_PROXY = "net.connman / org.sailfishos.connman.GlobalProxy.GetProperty"
+say(f"{GLOBAL_PROXY} ('Active',)", False)
+say(f"{GLOBAL_PROXY} ('Configuration',)", {"Method": "direct"})
 say("org.sailfishos.nfc.settings / org.sailfishos.nfc.Settings.GetEnabled", True)
 USB = "com.meego.usb_moded /com/meego/usb_moded com.meego.usb_moded"
 say(f"{USB}.get_available_modes_for_user", "developer_mode, mtp_mode, charging_only")
@@ -339,10 +408,36 @@ block = lambda **more: {
     },
     "org.freedesktop.UDisks2.Filesystem": more,
 }
+# and a USB stick without a file system
+stick = {
+    "org.freedesktop.UDisks2.Block": {
+        "IdLabel": "",
+        "IdUsage": "",
+        "Size": 32_000_000_000,
+        "HintSystem": False,
+        "HintIgnore": False,
+        "Drive": "/org/freedesktop/UDisks2/drives/demo_stick",
+    }
+}
 say(
     "org.freedesktop.UDisks2 /org/freedesktop/UDisks2 org.freedesktop.DBus.ObjectManager.GetManagedObjects",
-    {"/org/freedesktop/UDisks2/block_devices/mmcblk1p1": block(MountPoints=["/run/media/demo/HOLIDAY"])},
+    {
+        "/org/freedesktop/UDisks2/block_devices/mmcblk1p1": block(MountPoints=["/run/media/demo/HOLIDAY"]),
+        "/org/freedesktop/UDisks2/block_devices/sda": stick,
+        "/org/freedesktop/UDisks2/drives/demo_stick": {
+            "org.freedesktop.UDisks2.Drive": {"Removable": True, "MediaRemovable": True}
+        },
+    },
 )
+
+# the authorities that the phone trusts, each with its name above it
+pem = "-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----"
+for kind, names in {
+    "tls": ["Harbor Trust Root", "Northwind Global CA", "Aurora Secure Root R2", "Lantern Certification Authority"],
+    "email": ["Harbor Trust Root", "Northwind Mail CA"],
+    "objsign": ["Aurora Code Signing Root"],
+}.items():
+    have(f"file /etc/pki/ca-trust/extracted/pem/{kind}-ca-bundle.pem", "\n".join(f"# {n}\n{pem}" for n in names))
 
 # lock
 have(

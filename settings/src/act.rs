@@ -55,7 +55,20 @@ pub enum Form {
     BluetoothName(String),
     Hotspot,
     Clock,
+    /// A method of a SIM card's PIN: the modem, which card of the page it is, `LockPin`, `UnlockPin` or `ChangePin`, and
+    /// whether it is the last try before the card locks.
+    Pin(String, usize, &'static str, bool),
+    /// An access point at this path: whether it is in use, and whether it is for MMS.
+    Context(String, bool, bool),
+    /// The proxy for all networks.
+    Proxy,
+    /// Signs in to the Wi-Fi network with this path with a user name.
+    Enterprise(String),
 }
+/// The fields of the PIN on its page, for each card: the PIN, the current one, the new one and the new one again.
+pub const PIN_FIELDS: [[&str; 4]; 2] =
+    [["pin-1", "old-pin-1", "new-pin-1", "again-pin-1"], ["pin-2", "old-pin-2", "new-pin-2", "again-pin-2"]];
+pub const GLOBAL_PROXY: &str = "net.connman / org.sailfishos.connman.GlobalProxy";
 
 pub fn ask(title: impl Into<String>, text: impl Into<String>, yes: &'static str, bad: bool, act: Act) -> Act {
     Act::Ask(Box::new(Question { title: title.into(), text: text.into(), yes, bad, act }))
@@ -93,6 +106,11 @@ impl Act {
                 let at = "~com.jolla.settings /com/jolla/settings/ui com.jolla.settings.ui.showPage";
                 p.call(at, "(s)", &format!("({},)", quote(page))).map(drop).map_err(|e| format!("The original settings didn't open: {e}"))
             }
+            // the card only says that it failed: most likely the PIN was wrong, and the page shows the tries left
+            Act::Call(at, kind, args) if at.contains(".SimManager.") => p.call(at, kind, args).map(drop).map_err(|e| {
+                crate::failed(&e);
+                "The SIM card didn't accept this. Check the PIN.".to_owned()
+            }),
             // the clock's service says no with an answer, not with an error
             Act::Call(at, kind, args) => match p.call(at, kind, args)? {
                 no if at.starts_with("com.nokia.time ") && *no.at(0) == ui::Value::Bool(false) => {
@@ -168,6 +186,74 @@ pub fn forms(form: &Form, text: impl Fn(&str) -> String) -> Result<Act, String> 
                 return Err("Network names need 1 to 32 characters.".into());
             }
             Ok(Act::All(vec![property(WIFI, "TetheringIdentifier", quote(&name)), property(WIFI, "TetheringPassphrase", quote(&password))]))
+        }
+        Form::Pin(modem, card, method, last) => {
+            let fields = PIN_FIELDS.get(*card).ok_or("no such card")?;
+            let code = |name: &str| {
+                let s = text(name).trim().to_owned();
+                if (4..=8).contains(&s.len()) && s.chars().all(|c| c.is_ascii_digit()) {
+                    Ok(s)
+                } else {
+                    Err("A PIN has 4 to 8 digits.".to_owned())
+                }
+            };
+            let at = format!("org.ofono {modem} org.ofono.SimManager.{method}");
+            let act = if *method == "ChangePin" {
+                let (old, new) = (code(fields[1])?, code(fields[2])?);
+                if text(fields[3]).trim() != new {
+                    return Err("The new PINs aren't the same.".into());
+                }
+                call(at, "(sss)", format!("('pin', {}, {})", quote(&old), quote(&new)))
+            } else {
+                call(at, "(ss)", format!("('pin', {})", quote(&code(fields[0])?)))
+            };
+            let warn = "If this PIN is wrong, the SIM card locks, and you'll need the PUK code from your carrier.";
+            Ok(if *last { ask("Last Try?", warn, "Continue", false, act) } else { act })
+        }
+        Form::Context(path, active, mms) => {
+            let at = format!("org.ofono {path} org.ofono.ConnectionContext");
+            let mut keys = vec![("AccessPointName", "apn"), ("Username", "apn-user"), ("Password", "apn-password")];
+            if *mms {
+                keys.extend([("MessageProxy", "mms-proxy"), ("MessageCenter", "mms-center")]);
+            }
+            if text("apn").trim().len() > 100 || text("apn").contains(char::is_whitespace) {
+                return Err("An access point name has no spaces.".into());
+            }
+            let mut all: Vec<Act> = keys.iter().map(|(key, name)| property(&at, key, quote(text(name).trim()))).collect();
+            if !*active {
+                return Ok(Act::All(all));
+            }
+            all.insert(0, property(&at, "Active", "false"));
+            Ok(ask("Save Access Point?", "Mobile data stops for a moment.", "Save", false, Act::All(all)))
+        }
+        Form::Proxy => {
+            let server = text("proxy").trim().to_owned();
+            if server.contains(char::is_whitespace) {
+                return Err("Enter the server like proxy.example.com:8080.".into());
+            }
+            // without a server the phone looks for one on the network
+            let way = if server.is_empty() {
+                "{'Method': <'auto'>}".to_owned()
+            } else {
+                format!("{{'Method': <'manual'>, 'Servers': <[{}]>}}", quote(&server))
+            };
+            Ok(call(format!("{GLOBAL_PROXY}.SetProperty"), "(sv)", format!("('Configuration', <{way}>)")))
+        }
+        Form::Enterprise(path) => {
+            let (user, password) = (text("user").trim().to_owned(), text("password"));
+            if user.is_empty() || password.is_empty() {
+                return Err("Enter your username and password.".into());
+            }
+            let at = format!("net.connman {path} net.connman.Service");
+            let set = |key: &str, value: &str| property(&at, key, quote(value));
+            Ok(Act::All(vec![
+                set("EAP", "peap"),
+                set("Phase2", "MSCHAPV2"),
+                set("Identity", &user),
+                set("Passphrase", &password),
+                property(&at, "AutoConnect", "true"),
+                call(format!("{at}.Connect"), "()", "()"),
+            ]))
         }
         Form::Clock => {
             let wrong = || "Enter the date like 2026-12-31 and the time like 18:05.".to_owned();

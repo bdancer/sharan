@@ -183,32 +183,52 @@ pub fn storage(p: &Phone) -> Rows {
     all.push(head("SD Card and USB Storage"));
     let disks = p.get("org.freedesktop.UDisks2 /org/freedesktop/UDisks2 org.freedesktop.DBus.ObjectManager.GetManagedObjects");
     const FILES: &str = "org.freedesktop.UDisks2.Filesystem";
+    const BLOCK: &str = "org.freedesktop.UDisks2.Block";
+    // a card without a file system only counts where its drive says that it can be taken out
+    let removable = |block: &Value| {
+        let drive = disks.map().iter().find(|d| d.0.text() == block.get("Drive").text()).map(|d| d.1.get("org.freedesktop.UDisks2.Drive"));
+        drive.is_some_and(|d| d.get("Removable").on() || d.get("MediaRemovable").on())
+    };
     let mut none = true;
     for (path, o) in disks.map() {
-        let (block, files) = (o.get("org.freedesktop.UDisks2.Block"), o.get(FILES));
-        if files == &Value::None || block.get("HintSystem").on() || block.get("HintIgnore").on() {
+        let (block, files) = (o.get(BLOCK), o.get(FILES));
+        if block == &Value::None || block.get("HintSystem").on() || block.get("HintIgnore").on() {
+            continue;
+        }
+        let empty = files == &Value::None;
+        let unknown = block.get("IdUsage").text().is_empty() && o.get("org.freedesktop.UDisks2.PartitionTable") == &Value::None;
+        if empty && !(unknown && removable(block)) {
             continue;
         }
         none = false;
         let size = block.get("Size").int().unwrap_or(0) as u64;
-        let name = if block.get("IdLabel").text().is_empty() { "SD Card" } else { block.get("IdLabel").text() };
+        // without a label, the device name tells a memory card (mmcblk) from a USB stick (sda)
+        let card = if path.text().contains("mmcblk") { "SD Card" } else { "USB Storage" };
+        let name = if block.get("IdLabel").text().is_empty() { card } else { block.get("IdLabel").text() };
         let at = |method: &str| call(format!("org.freedesktop.UDisks2 {} {FILES}.{method}", path.text()), "(a{sv})", "({},)");
-        match files.get("MountPoints").at(0).text() {
-            "" => {
-                all.push(Row::new(name, Kind::Info).value(bytes(size)).into());
-                all.push(Row::new("Mount", Kind::Tap(at("Mount"))).into());
-            }
-            folder => {
-                let (size, free) = p.space(folder);
-                all.push(Row::new(name, bar(size, free, vec![])).value(of(size, free)).into());
-                all.push(Row::new("Eject", Kind::Tap(at("Unmount"))).into());
-            }
+        let folder = files.get("MountPoints").at(0).text();
+        if empty {
+            all.push(Row::new(name, Kind::Info).value(bytes(size)).note("Not formatted").into());
+        } else if folder.is_empty() {
+            all.push(Row::new(name, Kind::Info).value(bytes(size)).into());
+            all.push(Row::new("Mount", Kind::Tap(at("Mount"))).into());
+        } else {
+            let (size, free) = p.space(folder);
+            all.push(Row::new(name, bar(size, free, vec![])).value(of(size, free)).into());
+            all.push(Row::new("Eject", Kind::Tap(at("Unmount"))).into());
         }
+        // FAT, which computers, cameras and other phones read; what is mounted is let go first
+        let label = name.chars().filter(char::is_ascii_alphanumeric).take(11).collect::<String>().to_uppercase();
+        let label = if label.is_empty() { "SDCARD".into() } else { label };
+        let args = format!("('vfat', {{'label': <{}>, 'update-partition-type': <true>}})", quote(&label));
+        let format = call(format!("org.freedesktop.UDisks2 {} {BLOCK}.Format", path.text()), "(sa{sv})", args);
+        let format = Act::All(if folder.is_empty() { vec![format] } else { vec![at("Unmount"), format] });
+        let text = format!("Everything on {name} will be deleted. Then computers, cameras, and other phones can read it.");
+        all.push(Row::new("Format", Kind::Danger(ask(format!("Format {name}?"), text, "Format", true, format))).into());
     }
     if none {
         all.push(note("No SD card or USB storage."));
     }
-    all.push(away("Format SD Card", "system_settings/system/storage").into());
     all
 }
 
@@ -394,12 +414,35 @@ pub fn about(p: &Phone) -> Rows {
     add("Memory", if memory > 0 { format!("{} GB", memory.div_ceil(1 << 30)) } else { String::new() });
     add("Storage", bytes(p.space("/home").0 + p.space("/").0));
     add("Uptime", seconds(p.now().1 / 60 * 60));
-    all.push(head("More"));
-    all.push(away("Serial Number and Addresses", "system_settings/info/about_device").into());
+    all.push(head("Numbers and Addresses"));
+    all.extend(identifiers(p));
     all.push(head("Settings App"));
     // the package's version, which package.py gives; a build by hand has this crate's own
     all.push(tell("Version", option_env!("SHARAN_VERSION").unwrap_or(env!("CARGO_PKG_VERSION"))));
     all.push(open("Licenses", Page::Licenses).into());
+    all
+}
+/// The numbers that tell this phone from others. Rows only for what can be read.
+fn identifiers(p: &Phone) -> Rows {
+    let imei = p.get("org.ofono / org.nemomobile.ofono.ModemManager.GetIMEI");
+    let imei: Vec<&str> = imei.list().iter().map(Value::text).filter(|s| !s.is_empty()).collect();
+    let mut all: Rows = vec![];
+    for (n, number) in imei.iter().enumerate() {
+        all.push(tell(&if imei.len() > 1 { format!("IMEI {}", n + 1) } else { "IMEI".into() }, *number));
+    }
+    let mut add = |title: &str, text: &str| all.extend(known(title, &Value::Text(text.trim_matches(['\0', ' ', '\n']).into())));
+    add("Serial Number", &p.file("/sys/firmware/devicetree/base/firmware/android/serialno"));
+    add("Wi-Fi Address", &p.file("/sys/class/net/wlan0/address").to_uppercase());
+    let blue = p.get("org.bluez / org.freedesktop.DBus.ObjectManager.GetManagedObjects");
+    add(
+        "Bluetooth Address",
+        blue.map().iter().map(|o| o.1.get("org.bluez.Adapter1").get("Address").text()).find(|a| !a.is_empty()).unwrap_or(""),
+    );
+    let modem = p.get("org.ofono / org.ofono.Manager.GetModems");
+    let modem = modem.list().first().map_or(String::new(), |m| m.at(0).text().to_owned());
+    if !modem.is_empty() {
+        add("Modem Firmware", p.get(&format!("org.ofono {modem} org.ofono.Modem.GetProperties")).get("Revision").text());
+    }
     all
 }
 pub fn licenses() -> Rows {

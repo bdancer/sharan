@@ -583,7 +583,7 @@ impl<A: Clone + PartialEq> List<A> {
         let none = Text::default();
         let text = self.texts.get(name).unwrap_or(&none);
         let focus = self.focus.as_ref().filter(|f| f.name == name);
-        let secret = keys == Keys::Secret;
+        let secret = keys.hidden();
         let hide = |s: &str| if secret && !text.plain { "•".repeat(s.chars().count()) } else { s.to_owned() };
         let (all, more) = (hide(&text.said) + &hide(&text.open), c.width(&hide(&text.open), TITLE));
         let room = right - x - 30.0;
@@ -729,7 +729,7 @@ impl<A: Clone + PartialEq> List<A> {
     }
     fn tap_field(&mut self, name: &'static str, keys: Keys, at_end: bool) -> Option<Event<A>> {
         let text = self.texts.entry(name).or_default();
-        if at_end && keys == Keys::Secret && !text.said.is_empty() {
+        if at_end && keys.hidden() && !text.said.is_empty() {
             text.plain = !text.plain;
             return None;
         }

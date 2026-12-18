@@ -334,6 +334,7 @@ impl Settings {
                 let v = self.stack.top();
                 v.list.rest();
                 match forms(&form, |name| v.list.text(name)) {
+                    Ok(a @ Act::Ask(_)) => self.act(a),
                     Ok(a) => self.run(a, After::Saved),
                     Err(e) => self.say(&e),
                 }

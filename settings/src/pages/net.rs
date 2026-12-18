@@ -1,6 +1,6 @@
 //! Wi-Fi, Bluetooth, SIM cards and the other ways in and out.
 use super::{away, choices, head, known, note, open, tell, Page, Rows, BLUE, BLUEZ, GREEN};
-use crate::act::{ask, call, property, Act, Form};
+use crate::act::{ask, call, property, Act, Form, GLOBAL_PROXY};
 use crate::phone::{line, Phone, PROPERTIES};
 use ui::bus::quote;
 use ui::icon::{self, Icon};
@@ -86,7 +86,28 @@ pub fn wifi(p: &Phone) -> Rows {
         all.extend(far);
     }
     all.push(head("More"));
-    all.push(away("Advanced Wi-Fi Settings", "system_settings/connectivity/wlan/advanced").into());
+    all.push(open("Proxy", Page::Proxy).into());
+    all
+}
+
+pub fn proxy_fields(p: &Phone) -> Vec<(&'static str, String)> {
+    let way = p.ask(&format!("{GLOBAL_PROXY}.GetProperty"), "(s)", "('Configuration',)");
+    vec![("proxy", way.get("Servers").at(0).text().into())]
+}
+/// The proxy for all networks, which connman of Sailfish OS has besides the one of each network.
+pub fn proxy(p: &Phone) -> Rows {
+    let on = p.ask(&format!("{GLOBAL_PROXY}.GetProperty"), "(s)", "('Active',)").on();
+    let set = call(format!("{GLOBAL_PROXY}.SetProperty"), "(sv)", format!("('Active', <{}>)", !on));
+    let mut all: Rows = vec![
+        Row::new("Proxy for All Networks", Kind::Switch(on, set)).into(),
+        note("Wi-Fi and mobile data go through this server. Leave it blank to find the proxy of the network by itself."),
+        head("Server"),
+        Row::new("proxy.example.com:8080", Kind::Field("proxy", Keys::Name)).into(),
+        Row::new("Save", Kind::Tap(Act::Send(Form::Proxy))).into(),
+    ];
+    // the name of the phone is the system's, and only an administrator may change it
+    all.push(head("More"));
+    all.push(away("Phone Name on Networks", "system_settings/connectivity/wlan/advanced").into());
     all
 }
 
@@ -106,7 +127,11 @@ pub fn network(p: &Phone, path: &str) -> Rows {
     } else if saved || security == "none" || security.is_empty() {
         rows.push(Row::new("Connect", Kind::Tap(connect)).into());
     } else if security == "ieee8021x" {
-        rows.push(away("Sign In with Username", "system_settings/connectivity/wlan").into());
+        rows.push(Row::new("Username", Kind::Field("user", Keys::Name)).into());
+        rows.push(Row::new("Password", Kind::Field("password", Keys::Secret)).into());
+        rows.push(Row::new("Sign In", Kind::Tap(Act::Send(Form::Enterprise(path.into())))).into());
+        rows.push(note("Signs in with PEAP and MSCHAPv2, which most schools and offices use."));
+        rows.push(away("Other Ways to Sign In", "system_settings/connectivity/wlan").into());
     } else {
         rows.push(Row::new("Password", Kind::Field("password", Keys::Secret)).into());
         rows.push(Row::new("Join", Kind::Tap(Act::Send(Form::Join(path.into())))).into());
@@ -271,12 +296,17 @@ pub fn device(p: &Phone, path: &str) -> Rows {
     all
 }
 
+/// The modems with a SIM card in them, and what their cards say.
+pub fn cards(p: &Phone) -> Vec<(String, Value)> {
+    let modems = p.get("org.ofono / org.ofono.Manager.GetModems");
+    let all = modems.list().iter().map(|m| m.at(0).text().to_owned());
+    let all = all.map(|m| (p.get(&format!("org.ofono {m} org.ofono.SimManager.GetProperties")), m));
+    all.filter(|c| c.0.get("Present").on()).map(|(card, m)| (m, card)).collect()
+}
 const RADIO: [(&str, &str); 4] = [("nr", "5G"), ("lte", "4G"), ("umts", "3G"), ("gsm", "2G")];
 pub fn sim(p: &Phone) -> Rows {
     let of = |modem: &str, part: &str| p.get(&format!("org.ofono {modem} org.ofono.{part}.GetProperties"));
-    let modems = p.get("org.ofono / org.ofono.Manager.GetModems");
-    let cards: Vec<(&str, Value)> = modems.list().iter().map(|m| m.at(0).text()).map(|m| (m, of(m, "SimManager"))).collect();
-    let cards: Vec<(&str, Value)> = cards.into_iter().filter(|c| c.1.get("Present").on()).collect();
+    let cards = cards(p);
     if cards.is_empty() {
         return vec![note("No SIM card.")];
     }
@@ -330,6 +360,7 @@ pub fn sim(p: &Phone) -> Rows {
         let set = |t: &str| property(&format!("org.ofono {modem} org.ofono.RadioSettings"), "TechnologyPreference", quote(t));
         let kinds = RADIO.iter().filter(|r| able.contains(&r.0));
         all.extend(choices(radio.get("TechnologyPreference").text(), kinds.map(|(t, name)| (*t, (*name).to_owned(), set(t)))));
+        all.push(open("Access Points and Carriers", Page::Mobile(modem.clone())).into());
     }
     if names.len() > 1 {
         const CARDS: &str = "org.ofono / org.nemomobile.ofono.ModemManager";
@@ -342,10 +373,138 @@ pub fn sim(p: &Phone) -> Rows {
             all.push(head(title));
             all.extend(choices(now.at(at).text().to_owned(), names.iter().map(|(card, name)| (card.clone(), name.clone(), set(card)))));
         }
+        // a modem that is off leaves its card alone; one stays on, or the phone could not even call for help
+        let on: Vec<&str> = now.at(2).list().iter().map(Value::text).collect();
+        all.push(head("SIM Cards in Use"));
+        for ((modem, _), (_, name)) in cards.iter().zip(&names) {
+            let is = on.contains(&modem.as_str());
+            if is && on.len() == 1 {
+                all.push(Row::new(name, Kind::Info).value("On").note("At least one SIM card stays on.").into());
+                continue;
+            }
+            let new: Vec<String> = on.iter().filter(|m| **m != modem).map(|m| quote(m)).chain((!is).then(|| quote(modem))).collect();
+            let set = call(format!("{CARDS}.SetEnabledModems"), "(ao)", format!("([{}],)", new.join(", ")));
+            let text = "Calls, messages, and mobile data on this SIM card stop until you turn it on again.";
+            let act =
+                if is { ask(format!("Turn Off {}?", name.split(',').next().unwrap_or(name)), text, "Turn Off", false, set) } else { set };
+            all.push(Row::new(name, Kind::Switch(is, act)).into());
+        }
     }
+    all
+}
+
+/// What an access point is for, by its type in ofono.
+fn context_kind(kind: &str) -> &str {
+    match kind {
+        "internet" => "Internet",
+        "mms" => "MMS",
+        "ims" => "Calls over LTE",
+        "supl" => "Location",
+        "wap" => "WAP",
+        other => other,
+    }
+}
+fn contexts(p: &Phone, modem: &str) -> Vec<(String, Value)> {
+    let all = p.get(&format!("org.ofono {modem} org.ofono.ConnectionManager.GetContexts"));
+    all.list().iter().map(|c| (c.at(0).text().to_owned(), c.at(1).clone())).collect()
+}
+/// The access point at this path, which begins with the modem's.
+fn access_point(p: &Phone, path: &str) -> Option<Value> {
+    let modem = path.rsplit_once('/').map_or(path, |s| s.0);
+    contexts(p, modem).into_iter().find(|c| c.0 == path).map(|c| c.1)
+}
+pub fn context_name(p: &Phone, path: &str) -> String {
+    let c = access_point(p, path).unwrap_or_default();
+    let name = c.get("Name").text();
+    if name.is_empty() { context_kind(c.get("Type").text()) } else { name }.into()
+}
+pub fn context_fields(p: &Phone, path: &str) -> Vec<(&'static str, String)> {
+    let c = access_point(p, path).unwrap_or_default();
+    let keys = [("apn", "AccessPointName"), ("apn-user", "Username"), ("apn-password", "Password")];
+    let mms = [("mms-proxy", "MessageProxy"), ("mms-center", "MessageCenter")];
+    let keys = keys.iter().chain(if c.get("Type").text() == "mms" { &mms[..] } else { &[] });
+    keys.map(|(name, key)| (*name, c.get(key).text().to_owned())).collect()
+}
+/// The access points of a SIM card, and the carrier it uses.
+pub fn mobile(p: &Phone, modem: &str) -> Rows {
+    let mut all: Rows = vec![head("Access Points")];
+    let points = contexts(p, modem);
+    for (path, c) in &points {
+        let kind = context_kind(c.get("Type").text());
+        let name = if c.get("Name").text().is_empty() { kind } else { c.get("Name").text() };
+        all.push(open(name, Page::Context(path.clone())).value(kind).note(c.get("AccessPointName").text()).into());
+    }
+    if points.is_empty() {
+        all.push(note("No access points."));
+    }
+    let at = format!("org.ofono {modem} org.ofono.NetworkRegistration");
+    let auto = p.get(&format!("{at}.GetProperties")).get("Mode").text() == "auto";
+    let operators = p.get(&format!("{at}.GetOperators"));
+    let operators: Vec<&ui::Value> = operators.list().iter().filter(|o| o.at(1).get("Status").text() != "forbidden").collect();
+    let now = match operators.iter().find(|o| o.at(1).get("Status").text() == "current") {
+        Some(o) if !auto => o.at(0).text().to_owned(),
+        _ => "auto".to_owned(),
+    };
+    let text = "If it has no signal, your phone has no service until you choose Automatic again.";
+    let one = |o: &&ui::Value| {
+        let (path, name) = (o.at(0).text(), o.at(1).get("Name").text());
+        let register = call(format!("org.ofono {path} org.ofono.NetworkOperator.Register"), "()", "()");
+        (path.to_owned(), name.to_owned(), ask(format!("Use Only {name}?"), text, "Use", false, register))
+    };
+    all.push(head("Carrier"));
+    let automatic = ("auto".to_owned(), "Automatic".to_owned(), call(format!("{at}.Register"), "()", "()"));
+    let mut carriers = choices(now, std::iter::once(automatic).chain(operators.iter().map(one)));
+    // which one the phone uses now, also when it chooses by itself
+    let using = operators.iter().find(|o| o.at(1).get("Status").text() == "current").map(|o| o.at(1).get("Name").text());
+    for i in &mut carriers {
+        if let ui::list::Item::Row(r) = i {
+            if Some(r.title.as_str()) == using && matches!(r.kind, Kind::Choice(false, _)) {
+                r.value = "In Use".into();
+            }
+        }
+    }
+    all.extend(carriers);
+    all.push(Row::new("Search for Carriers", Kind::Tap(call(format!("{at}.Scan"), "()", "()"))).note("This can take a minute.").into());
+    all
+}
+/// One access point: its name and sign-in, which a change while it is in use interrupts.
+pub fn context(p: &Phone, path: &str) -> Rows {
+    let Some(c) = access_point(p, path) else { return vec![note("This access point isn't available anymore.")] };
+    let (active, mms) = (c.get("Active").on(), c.get("Type").text() == "mms");
+    let at = format!("org.ofono {path} org.ofono.ConnectionContext");
+    let off = property(&at, "Active", "false");
+    let change = |act: Act| {
+        if active {
+            ask("Change This Access Point?", "Mobile data stops for a moment.", "Change", false, Act::All(vec![off.clone(), act]))
+        } else {
+            act
+        }
+    };
+    let set = |key: &str, value: &str| change(property(&at, key, quote(value)));
+    // a field with text in it shows no name, so each has its heading
+    let mut fields =
+        vec![("Access Point Name", "apn", Keys::Name), ("Username", "apn-user", Keys::Name), ("Password", "apn-password", Keys::Secret)];
+    if mms {
+        fields.extend([("MMS Proxy", "mms-proxy", Keys::Name), ("MMS Server", "mms-center", Keys::Name)]);
+    }
+    let mut all: Rows = vec![];
+    for (title, name, keys) in fields {
+        all.push(head(title));
+        all.push(Row::new(title, Kind::Field(name, keys)).into());
+    }
+    all.push(Row::new("Save", Kind::Tap(Act::Send(Form::Context(path.into(), active, mms)))).into());
+    all.push(note("Your carrier gives these. Most need no username or password."));
+    all.push(head("Authentication"));
+    let ways = [("none", "None"), ("pap", "PAP"), ("chap", "CHAP"), ("any", "PAP or CHAP")];
+    all.extend(choices(c.get("AuthenticationMethod").text(), ways.map(|(v, name)| (v, name.to_owned(), set("AuthenticationMethod", v)))));
+    all.push(head("Protocol"));
+    let kinds = [("ip", "IPv4"), ("ipv6", "IPv6"), ("dual", "IPv4 and IPv6")];
+    all.extend(choices(c.get("Protocol").text(), kinds.map(|(v, name)| (v, name.to_owned(), set("Protocol", v)))));
+    let reset =
+        Act::All([active.then(|| off.clone()), Some(call(format!("{at}.ProvisionContext"), "()", "()"))].into_iter().flatten().collect());
+    let reset = ask("Reset This Access Point?", "The settings from your carrier come back.", "Reset", false, reset);
     all.push(head("More"));
-    all.push(away("Access Points and Carriers", "system_settings/connectivity/mobile").into());
-    all.push(away("Rename SIM Cards", "system_settings/connectivity/multisim").into());
+    all.push(Row::new("Reset to Carrier Settings", Kind::Danger(reset)).into());
     all
 }
 

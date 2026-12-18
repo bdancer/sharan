@@ -35,22 +35,28 @@ Written from scratch in Rust. It talks to the phone's open services over D-Bus i
 | Device Lock | shows the state only | read |
 | Apps | list with icons, permissions, size of the data, uninstall | read |
 | About Phone | versions, memory, licenses | read |
+| Gestures | Events from the left edge, the camera on the lock screen, flip to silence, hints | changed only on the invented phone |
+| SIM PIN | the SIM lock on and off, a new PIN, the tries left | changed only on the invented phone |
+| Emergency Alerts | on and off, the kinds of alerts of each SIM card | changed only on the invented phone |
+| Certificates | the authorities that the phone trusts, with a search | changed only on the invented phone |
+| Proxy | a proxy for all networks | changed only on the invented phone |
+| On other pages | signing in to Wi-Fi with a username, access points and carriers, SIM cards on and off, formatting a card, IMEI, serial number and addresses on About Phone | changed only on the invented phone |
 
 Search on the first page looks at the rows of all pages, and knows other words for them: "wlan" finds Wi-Fi. Text fields use the phone's own keyboard. Pages go back with a swipe and turn with the phone. Colors follow the Sharan theme at once. Whatever could cut you off or delete something asks first.
 
 ## What Opens the Original Page
 
-Only closed parts of Sailfish OS can do these, so a row with an arrow to the upper right opens the phone's original Settings. Without that app the rows are not there.
+These need closed parts of Sailfish OS, the security code, or rights that the sandbox doesn't give, so a row with an arrow to the upper right opens the phone's original Settings. Without that app the rows are not there.
 
-- Accounts, Gestures, Ambiences, Language and Region, Backup, Users, Developer Tools
-- SIM PIN, Emergency Contacts, Encryption, Certificates, Untrusted Software
-- System Updates, Android Apps, Data Usage, Reset Phone
-- On other pages: advanced Wi-Fi settings, networks that need a user name, access points, names of the SIM cards, adding a VPN, services for location, formatting a card, suggestions while typing, the security code with its time and the fingerprints, serial numbers and addresses, all settings of one app
+- Accounts, Ambiences, Language and Region, Backup, Users, Developer Tools
+- Encryption, Untrusted Software, System Updates, Android Apps, Data Usage, Reset Phone
+- On other pages: the phone's name on networks, other ways to sign in to Wi-Fi, adding a VPN, services for location, the settings of the original keyboard, the security code with its time and the fingerprints, a SIM card that needs its PUK code, all settings of one app
 
 Uninstalling an app stays here, but a closed service of the phone does it.
 
 ## Not There Yet
 
+- The rows of the table that say "changed only on the invented phone" were never used on a real phone. The serial number may not show there: the sandbox hides the folder of the system that has it.
 - Joining a network, pairing, the hotspot, Airplane Mode, mobile data, the VPN, uninstalling and every row that opens an original page were never tried on a real phone.
 - Codes while pairing and the sound of the tones were only tried with services that the tests invent.
 - A device that wants to pair by itself is still answered by the phone, not by this app.
@@ -62,7 +68,7 @@ Only the search for a city: the letters you type go to [Open-Meteo](https://open
 
 ## The Sandbox
 
-The app is made to run in Sailfish OS's sandbox. Wi-Fi, Bluetooth and time listen only to programs in the system's group `privileged`. The permission `Privileged` in `install/settings.desktop` gives that group and no rights of the system. The services that have no permission of their own (USB, VPN, sound profiles, fingerprints, the list of permissions) are named one by one in `install/sharan-settings.profile`.
+The app is made to run in Sailfish OS's sandbox. Wi-Fi, Bluetooth and time listen only to programs in the system's group `privileged`. The permission `Privileged` in `install/settings.desktop` gives that group and no rights of the system. The services that have no permission of their own (USB, VPN, sound profiles, fingerprints, the list of permissions) are named one by one in `install/sharan-settings.profile`. The sandbox has only a few files of /etc; the profile adds the folder of the certificates.
 
 ## Speed
 
