@@ -154,6 +154,31 @@ leftovers() {
     say "Sessions that did not end: $(closing | tr '\n' ' ')"
 }
 packages() { pgrep -x rpm > /dev/null || { pgrep -x packagekitd > /dev/null && gdbus call --system --timeout 5 --dest org.freedesktop.PackageKit --object-path /org/freedesktop/PackageKit --method org.freedesktop.PackageKit.GetTransactionList 2>/dev/null | grep -q "'"; }; }
+# Wi-Fi was found off after some of the session's restarts, and the system's log (1 MB) had lost why by then. So around a restart
+# the calls that switch radios on or off are written down, with who sent them; when Wi-Fi that was on is off afterwards, they and
+# the network's lines of the log go into $KEEP/wifi.log (names of networks left out, so the phone's user may read it), and Wi-Fi
+# is switched on again.
+radio() { gdbus call --system --dest net.connman --object-path /net/connman/technology/wifi --method net.connman.Technology.GetProperties 2>/dev/null | grep -o "'Powered': <[a-z]*>" | grep -o 'true\|false'; }
+# units of their own: the restart's unit ends at once, and "sharan skin" waits for it
+calls() { systemctl stop sharan-radio.service 2>/dev/null; systemd-run --collect --unit=sharan-radio -p StandardOutput=file:/run/sharan-radio -p RuntimeMaxSec=300 \
+    dbus-monitor --system "type='method_call',interface='net.connman.Technology',member='SetProperty'" "type='method_call',interface='net.connman.Manager',member='SetProperty'" > /dev/null 2>&1; }
+wifi_back() {   # 1: whether it was on
+    for i in $(seq 90); do
+        [ "$1" = true ] || break
+        sleep 2
+        [ "$(radio)" = false ] || continue
+        sleep 2
+        { date; cat /run/sharan-radio; journalctl -b -n 3000 --no-pager | grep -iE "connman|wlan|wifi|wpa|rfkill|dsme|tether|offline|technology"; } 2>&1 \
+            | grep -viE "ssid|psk|passphrase" > $KEEP/wifi.log
+        chmod 644 $KEEP/wifi.log
+        # somebody asked for it: then it stays off
+        grep -A3 "technology/wifi; interface=net.connman.Technology; member=SetProperty" /run/sharan-radio | grep -q "boolean false" && break
+        gdbus call --system --dest net.connman --object-path /net/connman/technology/wifi --method net.connman.Technology.SetProperty Powered "<true>" > /dev/null 2>&1
+        say "Wi-Fi was off after the session started again. It is on again; why is in $KEEP/wifi.log"
+        break
+    done
+    systemctl stop sharan-radio.service 2>/dev/null; rm -f /run/sharan-radio
+}
 live() {
     sleep 1
     while packages || ! no_call; do sleep 2; done
@@ -175,6 +200,7 @@ live() {
         sleep ${SHARAN_NOTE:-2}
     fi
     systemctl stop sharan-guard.service 2>/dev/null
+    on=$(radio); calls
     [ "$was" = inactive ] || { hurry_android > /dev/null 2>&1 & systemctl stop user@$U.service autologin@$U.service; }
     if [ -e $OURS/version ]; then boot; else rm -rf $RUN $KEEP; rm -f $STATE $WHY /etc/tmpfiles.d/sharan-leave.conf; fi
     sync
@@ -184,6 +210,7 @@ live() {
         systemctl start autologin@$U.service && systemctl start user@$U.service || { say "The session did not start again. Restarting the phone."; systemctl reboot; exit 1; }
     fi
     [ ! -d $RUN ] || systemctl start sharan-guard.service
+    systemd-run --collect --unit=sharan-wifi /usr/libexec/sharan/helper wifi-back "$on" > /dev/null 2>&1
     rm -f /run/sharan-live
 }
 
@@ -404,6 +431,7 @@ case $1 in
     on|off|update) echo "Type this as the phone's user, without devel-su: sharan $1"; exit 1;;
     boot|guard|daily) root; $1;;
     live) root; live;;
+    wifi-back) root; wifi_back "$2";;
     do) root; ask "$2";;
     state) root; state "$2" "$3";;
     installed) root; installed_now "$2";;
