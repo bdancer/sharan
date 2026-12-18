@@ -431,7 +431,12 @@ fn identifiers(p: &Phone) -> Rows {
         all.push(tell(&if imei.len() > 1 { format!("IMEI {}", n + 1) } else { "IMEI".into() }, *number));
     }
     let mut add = |title: &str, text: &str| all.extend(known(title, &Value::Text(text.trim_matches(['\0', ' ', '\n']).into())));
-    add("Serial Number", &p.file("/sys/firmware/devicetree/base/firmware/android/serialno"));
+    // in the sandbox /sys/firmware is hidden: Sharan's service writes it into its status file
+    let mut serial = p.file("/sys/firmware/devicetree/base/firmware/android/serialno");
+    if serial.is_empty() {
+        serial = sharan_now(p).get("serial").text().into();
+    }
+    add("Serial Number", &serial);
     add("Wi-Fi Address", &p.file("/sys/class/net/wlan0/address").to_uppercase());
     let blue = p.get("org.bluez / org.freedesktop.DBus.ObjectManager.GetManagedObjects");
     add(

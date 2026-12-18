@@ -56,7 +56,7 @@ Uninstalling an app stays here, but a closed service of the phone does it.
 
 ## Not There Yet
 
-- The rows of the table that say "changed only on the invented phone" were never used on a real phone. The serial number may not show there: the sandbox hides the folder of the system that has it.
+- The rows of the table that say "changed only on the invented phone" were never used on a real phone.
 - Joining a network, pairing, the hotspot, Airplane Mode, mobile data, the VPN, uninstalling and every row that opens an original page were never tried on a real phone.
 - Codes while pairing and the sound of the tones were only tried with services that the tests invent.
 - A device that wants to pair by itself is still answered by the phone, not by this app.

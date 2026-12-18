@@ -58,9 +58,11 @@ why_off() { wanted || { echo "It is turned off."; return; }; first $KEEP/off; [ 
 state() {       # what is being done, what went wrong
     have=$(first $OURS/version); run=$(first $RUN/stamp); why=$(why_off); want=$(stamp); [ -z "$why" ] || want=
     [ "$run" = "$want" ] && again=false || again=true
+    # the serial number for About Phone: the app's sandbox hides /sys/firmware, and every user may read the file anyway
+    serial=$(tr -cd 'A-Za-z0-9' < /sys/firmware/devicetree/base/firmware/android/serialno 2>/dev/null)
     {
-        printf '{"version": "%s", "on": %s, "skin": %s, "why": "%s", "restart": %s, "busy": "%s", "error": "%s", "checked": %s, "programs": [' \
-            "$have" "$([ -n "$run" ] && echo true || echo false)" "$(wanted && echo true || echo false)" "$why" $again "$1" "$2" "$(cat $KEEP/checked 2>/dev/null || echo 0)"
+        printf '{"version": "%s", "on": %s, "skin": %s, "why": "%s", "restart": %s, "busy": "%s", "error": "%s", "checked": %s, "serial": "%s", "programs": [' \
+            "$have" "$([ -n "$run" ] && echo true || echo false)" "$(wanted && echo true || echo false)" "$why" $again "$1" "$2" "$(cat $KEEP/checked 2>/dev/null || echo 0)" "$serial"
         comma=
         for p in $PROGRAMS; do
             line=$(grep "^$p " $KEEP/latest 2>/dev/null); is=$(installed $p); set -- $line

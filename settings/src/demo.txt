@@ -24,7 +24,6 @@ org.ofono / org.nemomobile.ofono.ModemManager.GetAll = (8, ['/ril_0', '/ril_1'],
 ~org.nemomobile.voicecall /cellbroadcast org.nemomobile.voicecall.CellBroadcast.alertsEnabled = (true,)
 org.ofono / org.nemomobile.ofono.ModemManager.GetIMEI = (['350000000000011', '350000000000029'],)
 org.ofono /ril_0 org.ofono.Modem.GetProperties = ({'Revision': <'DEMO-MODEM-2.1'>},)
-file /sys/firmware/devicetree/base/firmware/android/serialno = 'DEMO0123456789'
 file /sys/class/net/wlan0/address = '02:00:5e:10:00:01'
 net.connman / org.sailfishos.connman.GlobalProxy.GetProperty ('Active',) = (false,)
 net.connman / org.sailfishos.connman.GlobalProxy.GetProperty ('Configuration',) = ({'Method': <'direct'>},)
@@ -95,7 +94,7 @@ file /home/demo/.config/maliit.org/server.conf = '[maliit]\nonscreen\\active=sha
 /apps/phone-home/theme = 'tokyo-night'
 /apps/phone-home/weather = '{"list":[{"name":"Bergen","region":"Vestland, Norway","at":"60.39,5.32"},{"name":"Lisbon","region":"Portugal","at":"38.72,-9.13"},{"name":"Kyoto","region":"Japan","at":"35.02,135.75"}],"main":"60.39,5.32","own":false,"f":false,"wind":"m/s"}'
 web https://geocoding-api.open-meteo.com/v1/search?name=por&count=8&language=en&format=json = '{"results":[{"name":"Porto","latitude":41.14961,"longitude":-8.61099,"admin1":"Porto District","country":"Portugal"},{"name":"Porto Alegre","latitude":-30.03283,"longitude":-51.23019,"admin1":"Rio Grande do Sul","country":"Brazil"},{"name":"Portland","latitude":45.52345,"longitude":-122.67621,"admin1":"Oregon","country":"United States"},{"name":"Portsmouth","latitude":50.79899,"longitude":-1.09125,"admin1":"England","country":"United Kingdom"},{"name":"Port Louis","latitude":-20.16194,"longitude":57.49889,"admin1":"Port Louis","country":"Mauritius"}]}'
-file /run/sharan.json = '{"version":"1.4.0-1","on":true,"why":"","restart":false,"busy":"","error":"","checked":1797152400,"programs":[{"name":"sharan","installed":"1.4.0-1","new":"","size":0},{"name":"sharan-browser","installed":"1.2.0-1","new":"1.3.0-1","size":97000000},{"name":"sharan-camera","installed":"1.1.0-1","new":"","size":0},{"name":"sharan-gallery","installed":"","new":"1.1.0-1","size":3100000}]}'
+file /run/sharan.json = '{"version":"1.4.0-1","on":true,"why":"","restart":false,"busy":"","error":"","checked":1797152400,"serial":"DEMO0123456789","programs":[{"name":"sharan","installed":"1.4.0-1","new":"","size":0},{"name":"sharan-browser","installed":"1.2.0-1","new":"1.3.0-1","size":97000000},{"name":"sharan-camera","installed":"1.1.0-1","new":"","size":0},{"name":"sharan-gallery","installed":"","new":"1.1.0-1","size":3100000}]}'
 space /home = [228000000000, 171000000000]
 space / = [10000000000, 4700000000]
 space /run/media/demo/HOLIDAY = [64000000000, 21000000000]

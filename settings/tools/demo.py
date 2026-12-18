@@ -219,7 +219,6 @@ say(
 say("~org.nemomobile.voicecall /cellbroadcast org.nemomobile.voicecall.CellBroadcast.alertsEnabled", True)
 say("org.ofono / org.nemomobile.ofono.ModemManager.GetIMEI", ["350000000000011", "350000000000029"])
 say("org.ofono /ril_0 org.ofono.Modem.GetProperties", {"Revision": "DEMO-MODEM-2.1"})
-have("file /sys/firmware/devicetree/base/firmware/android/serialno", "DEMO0123456789")
 have("file /sys/class/net/wlan0/address", "02:00:5e:10:00:01")
 GLOBAL_PROXY = "net.connman / org.sailfishos.connman.GlobalProxy.GetProperty"
 say(f"{GLOBAL_PROXY} ('Active',)", False)
@@ -383,7 +382,7 @@ have(
 )
 have(
     "file /run/sharan.json",
-    '{"version":"1.4.0-1","on":true,"why":"","restart":false,"busy":"","error":"","checked":1797152400,"programs":[{"name":"sharan","installed":"1.4.0-1","new":"","size":0},'
+    '{"version":"1.4.0-1","on":true,"why":"","restart":false,"busy":"","error":"","checked":1797152400,"serial":"DEMO0123456789","programs":[{"name":"sharan","installed":"1.4.0-1","new":"","size":0},'
     '{"name":"sharan-browser","installed":"1.2.0-1","new":"1.3.0-1","size":97000000},{"name":"sharan-camera","installed":"1.1.0-1","new":"","size":0},'
     '{"name":"sharan-gallery","installed":"","new":"1.1.0-1","size":3100000}]}',
 )
