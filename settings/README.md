@@ -94,7 +94,7 @@ You need [Rust](https://rustup.rs) with the phone's target and [uv](https://docs
     uv run package.py       its files for the package `sharan`, see ../home
     uv run tools/phone.py   tests on a real phone, see the top of the file
 
-`settings --demo` shows an invented phone and changes nothing on the real one. `src/demo.txt` is that phone, made by `tools/demo.py`. `settings --check` says which pages get their values from the real services, without saying the values.
+`settings --demo` shows an invented phone and changes nothing on the real one. `src/demo.txt` is that phone, made by `tools/demo.py`. `settings --check` says which pages get their values from the real services, without saying the values. In the app's sandbox on the phone that is `sailjail -p sharan-settings.desktop -- /usr/bin/sharan-settings check`: the sandbox lets no option through.
 
 | File | What is in it |
 |---|---|

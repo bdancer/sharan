@@ -5,9 +5,11 @@
 //!   NAME                       begins with this page of pages.rs, such as Wifi: so the home screen starts it. While it runs the same is
 //!                              asked over the bus, see `doors` in phone.rs
 //!   --page NAME                the same, and an error if there is none
-//!   sweep                      no window: presses the buttons of every page and says what happened, see sweep.rs. Only one word
-//!                              may follow the program in its sandbox
-//!   --check                    no window: says which page got its rows and which services did not answer, without any value
+//!   sweep                      no window: presses the buttons of every page and says what happened, see sweep.rs
+//!   check, --check             no window: says which page got its rows and which services did not answer, without any value
+//!
+//! In its sandbox only one word without a dash may follow the program: sailjail holds the command to the %u of the .desktop
+//! file's Exec line, which takes no option, and refuses `--check` with nothing said unless it runs with `-o stdout`.
 //!   --offscreen WxH            no window: draws in memory, for pictures on a computer
 //!   --do STEPS                 fingers for tests, see shared/ui/src/script.rs; also `page Wifi`, `type search words`,
 //!                              `theme nord` and `back`
@@ -75,7 +77,7 @@ fn options() -> Result<Options, String> {
         let mut value = || a.next().ok_or(format!("{k} needs a value"));
         match k.as_str() {
             "--demo" => o.demo = true,
-            "--check" => o.check = true,
+            "--check" | "check" => o.check = true,
             "sweep" => o.sweep = true,
             "--page" => o.page = Some(value().and_then(|v| Page::named(&v).ok_or(format!("there is no page {v}")))?),
             "--offscreen" => {
