@@ -143,11 +143,18 @@ def make(app):
         requires="\n".join(f"Requires:   {n}()(64bit)" for n in opened),
         scripts=SCRIPTS.get(app, ""),
     )
+    rpm(name, version, spec, root)
+
+
+def rpm(name, version, spec, root, executable=()):
+    """Makes the rpm of the files in root (their place: their bytes) by spec, in the same container as server.py uses,
+    into OUT; the files in /bin/ and those in executable can be run."""
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as tar:
-        for n, data in [("app.spec", spec.encode())] + [(f"root/{n}", d) for n, d in root.items()]:
+        files = [(f"root/{n}", d, "/bin/" in n or n in executable) for n, d in root.items()]
+        for n, data, runs in [("app.spec", spec.encode(), False), *files]:
             t = tarfile.TarInfo(n)
-            t.size, t.mode, t.mtime = len(data), 0o755 if "/bin/" in n else 0o644, int(time.time())
+            t.size, t.mode, t.mtime = len(data), 0o755 if runs else 0o644, int(time.time())
             tar.addfile(t, io.BytesIO(data))
     command = (
         'mkdir -p /work/out && cd /work && tar x && rpmbuild -bb --quiet --target aarch64 --define "_topdir /work/rpm" --define "_rpmdir /work/out" --define "_buildhost localhost" '
@@ -163,6 +170,7 @@ def make(app):
     file = OUT / f"{name}-{version}-1.aarch64.rpm"
     file.write_bytes(data)
     print(f"{name} {version}-1 {len(data)} {hashlib.sha256(data).hexdigest()} {file.name}")
+    return file
 
 
 if __name__ == "__main__":
