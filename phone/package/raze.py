@@ -22,8 +22,7 @@ NAME, VERSION = "raze", "0.1.0"
 FOLDER = apps.REPO.parent / "sharan_games"
 STAGE = "build/raze-sailfish/stage"
 IMAGE = "raze-sailfish-build"
-PORT = "https://github.com/bdancer/raze"
-LAUNCHER = "https://github.com/bdancer/sharan_games"
+PORT, BRANCH = "https://github.com/bdancer/raze_rtx", "raze_sailfish"
 # what SDL2, OpenAL Soft and ZMusic open by name while Raze runs: the window, OpenGL ES, the sound, music files
 OPENED = [
     "libwayland-client.so.0",
@@ -136,7 +135,7 @@ def licenses(files, describe):
     out = {name: text(p) + "\n" for name, p in WHOLE.items()}
     out["NOTICES"] = LINE.join(parts) + "\n"
     out["raze-launcher"] = (
-        f"The launcher, /usr/bin/raze ({LAUNCHER})\n\n"
+        "The launcher, /usr/bin/raze\n\n"
         + (FOLDER / "LICENSE").read_text(encoding="utf-8").strip()
         + LINE
         + apps.notices(FOLDER)
@@ -150,7 +149,7 @@ It came with Raze's source (soundfont/raze.sf2) without a license of its own. Ra
     out["README"] = f"""raze: Raze for Sailfish OS, with touch controls and a game launcher
 
 Raze {describe} (the source of Raze by the ZDoom team, with its port to Sailfish OS), in /usr/libexec/raze.
-Its source is at {PORT}, branch sailfish, commit {describe.rsplit("-g", 1)[-1]}; sailfish/Dockerfile there names the
+Its source is at {PORT}, branch {BRANCH}, commit {describe.rsplit("-g", 1)[-1]}; sailfish/Dockerfile there names the
 sources of the libraries in lib/ (SDL2, OpenAL Soft, ZMusic) and builds them; lib/libatomic.so.1 is GCC 13's, from
 the Sailfish SDK's cross compiler (GCC 13.4, https://gcc.gnu.org). Raze's own code is under the GNU
 General Public License (GPL-2.0.txt, GPL-3.0.txt). The Build engine's code in it is under Ken Silverman's Build license:
@@ -161,12 +160,9 @@ General Public License (GPL-2.0.txt, GPL-3.0.txt). The Build engine's code in it
 
 lib/libopenal.so.1 (OpenAL Soft, LGPL-2.0.txt) and lib/libzmusiclite.so.1 (ZMusic Lite, LGPL-2.1.txt) can be replaced
 by other builds of the same libraries. Their source: https://github.com/kcat/openal-soft (tag 1.24.3) and
-https://github.com/ZDoom/ZMusic (tag 1.1.14). On request, for three years from this package's release, the
-complete corresponding source of everything in this package under the GPL or the LGPL is available as well, for no
-more than the cost of sending it: https://github.com/bdancer/sharan/issues.
+https://github.com/ZDoom/ZMusic (tag 1.1.14).
 
 The launcher, /usr/bin/raze, is under the MIT License: raze-launcher, with the licenses of its parts.
-Its source is at {LAUNCHER}.
 
 NOTICES has the licenses of the parts of Raze and of the libraries in lib/; soundfonts-raze.sf2 tells where the
 soundfont comes from.
@@ -252,8 +248,7 @@ Requires:   glibc >= 2.38, libjpeg-turbo >= 3
 %description
 Raze, the Build engine games' port by the ZDoom team, built for Sailfish OS with touch controls, and a launcher that
 puts your games from ~/games on a shelf. No game files come with it.
-Raze {describe}: {PORT}, branch sailfish. The launcher: {LAUNCHER}.
-Part of Sharan. It also works without it.
+Raze {describe}: {PORT}, branch {BRANCH}.
 %install
 cp -a /work/root/. %{{buildroot}}/
 %files
