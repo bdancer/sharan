@@ -43,3 +43,6 @@ dbus-user.call org.freedesktop.systemd1=org.freedesktop.systemd1.Manager.TryRest
 
 # The pages turn with the phone.
 include /etc/sailjail/permissions/Sensors.permission
+# The Location switches write /var/lib/location/location.conf, as the original Settings do (the file is the privileged group's).
+# The sandbox makes /var read-only, even what Location.permission lets the app see; this lets the file's own rights decide.
+writable-var

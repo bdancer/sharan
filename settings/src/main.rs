@@ -5,6 +5,8 @@
 //!   NAME                       begins with this page of pages.rs, such as Wifi: so the home screen starts it. While it runs the same is
 //!                              asked over the bus, see `doors` in phone.rs
 //!   --page NAME                the same, and an error if there is none
+//!   sweep                      no window: presses the buttons of every page and says what happened, see sweep.rs. Only one word
+//!                              may follow the program in its sandbox
 //!   --check                    no window: says which page got its rows and which services did not answer, without any value
 //!   --offscreen WxH            no window: draws in memory, for pictures on a computer
 //!   --do STEPS                 fingers for tests, see shared/ui/src/script.rs; also `page Wifi`, `type search words`,
@@ -17,6 +19,7 @@ mod app;
 mod pages;
 mod phone;
 mod pictures;
+mod sweep;
 mod web;
 mod words;
 
@@ -42,6 +45,10 @@ pub fn failed(what: &str) {
     lock(&FAILED).push(what.into());
 }
 static FAILED: Mutex<Vec<String>> = Mutex::new(vec![]);
+/// What failed since the last time.
+pub fn take_failed() -> Vec<String> {
+    std::mem::take(&mut *lock(&FAILED))
+}
 
 /// How long the program has existed, in ns and in steps of 10 ms: loading it counts as well.
 fn age() -> i64 {
@@ -54,6 +61,7 @@ fn age() -> i64 {
 struct Options {
     demo: bool,
     check: bool,
+    sweep: bool,
     page: Option<Page>,
     offscreen: Option<(i32, i32)>,
     until: Option<i64>,
@@ -68,6 +76,7 @@ fn options() -> Result<Options, String> {
         match k.as_str() {
             "--demo" => o.demo = true,
             "--check" => o.check = true,
+            "sweep" => o.sweep = true,
             "--page" => o.page = Some(value().and_then(|v| Page::named(&v).ok_or(format!("there is no page {v}")))?),
             "--offscreen" => {
                 let v = value()?;
@@ -88,10 +97,10 @@ fn options() -> Result<Options, String> {
 /// Which page gets its values from this phone. Only names of services are said, nothing that they answered.
 fn check(p: &Phone) {
     for page in Page::plain() {
-        lock(&FAILED).clear();
+        take_failed();
         let t = now();
         let rows = page.rows(p, "").len();
-        let bad = std::mem::take(&mut *lock(&FAILED));
+        let bad = take_failed();
         println!("{} {page:?}: {rows} rows in {:.0} ms", if bad.is_empty() { "yes" } else { "NO " }, ms(now() - t));
         for b in bad {
             println!("      {b}");
@@ -113,6 +122,10 @@ fn main() {
     let phone = if o.demo { Phone::demo() } else { Phone::Real };
     if o.check {
         check(&phone);
+        leave(0);
+    }
+    if o.sweep {
+        sweep::sweep(&phone);
         leave(0);
     }
     if let Some(t) = o.until {

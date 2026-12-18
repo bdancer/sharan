@@ -60,11 +60,15 @@ pub fn app(p: &Phone, file: &str) -> Rows {
         return vec![note("This app isn't installed anymore.")];
     }
     let mut all: Rows = pictures::app(p, line(entry(&text), "Icon"), &style(p), 192).map(Item::Picture).into_iter().collect();
-    let jail = p.ask(
-        "org.sailfishos.sailjaild1 /org/sailfishos/sailjaild1 org.sailfishos.sailjaild1.GetAppInfo",
-        "(s)",
-        &format!("({},)", quote(id.trim_end_matches(".desktop"))),
-    );
+    // Android apps and others that sailjaild doesn't start are unknown to it: no answer then, and the file tells
+    let jail = p
+        .call(
+            "org.sailfishos.sailjaild1 /org/sailfishos/sailjaild1 org.sailfishos.sailjaild1.GetAppInfo",
+            "(s)",
+            &format!("({},)", quote(id.trim_end_matches(".desktop"))),
+        )
+        .map(|v| v.at(0).clone())
+        .unwrap_or_default();
     let data = [line(&text, "OrganizationName"), line(&text, "ApplicationName")];
     if data.iter().all(|s| !s.is_empty()) {
         let home = p.home();
