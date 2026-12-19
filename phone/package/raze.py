@@ -6,7 +6,8 @@
 Raze for Sailfish OS with the game launcher. The launcher lies beside this repository (../sharan_games) and is built here
 by shared/check.py; Raze is built on ssh cachyos by ~/src/raze/sailfish/build.py, which puts it into
 ~/build/raze-sailfish/stage. Its license texts come from ~/src/raze and from the image it is built in. No game files
-are in the package: the games' own files go into ~/games on the phone."""
+are in the package: the games' own files go into Documents/Games on the phone, or Games on a memory card. Raze runs
+in its sandbox: install/raze.desktop names its permissions, install/raze.profile the folders it keeps."""
 
 import io
 import re
@@ -18,7 +19,7 @@ from pathlib import Path
 import apps
 from PIL import Image
 
-NAME, VERSION = "raze", "0.1.1"
+NAME, VERSION = "raze", "0.1.2"
 FOLDER = apps.REPO.parent / "sharan_games"
 STAGE = "build/raze-sailfish/stage"
 IMAGE = "raze-sailfish-build"
@@ -216,13 +217,10 @@ def main():
         )
     ) as tar:
         files = {m.name: tar.extractfile(m).read() for m in tar if m.isfile()}
-    desktop = (FOLDER / "install/raze.desktop").read_text(encoding="utf-8")
-    desktop = re.sub(r"^X-Sharan-Replaces=.*\n", "", desktop, flags=re.MULTILINE)
-    desktop = re.sub(r"^Icon=.*", f"Icon={NAME}", desktop, flags=re.MULTILINE)
-    desktop = re.sub(r"^Exec=.*", f"Exec=/usr/bin/{NAME}", desktop, flags=re.MULTILINE)
     root = {f"usr/bin/{NAME}": launcher}
     root |= {f"usr/libexec/{NAME}/{n}": d for n, d in stage.items()}
-    root[f"usr/share/applications/{NAME}.desktop"] = desktop.encode()
+    root[f"usr/share/applications/{NAME}.desktop"] = (FOLDER / "install/raze.desktop").read_bytes()
+    root[f"etc/sailjail/permissions/{NAME}.profile"] = (FOLDER / "install/raze.profile").read_bytes()
     for size in (108, 172):
         b = io.BytesIO()
         Image.open(FOLDER / "install/raze.png").convert("RGBA").resize((size, size), Image.LANCZOS).save(
@@ -245,11 +243,11 @@ License:    GPL-3.0-or-later AND GPL-2.0-or-later AND LicenseRef-BUILDLIC AND LG
 URL:        https://sailfish.bnblab.io/
 Vendor:     Sharan
 Packager:   Sharan (https://github.com/bdancer/sharan/issues)
-Requires:   glibc >= 2.38, libjpeg-turbo >= 3
+Requires:   glibc >= 2.38, libjpeg-turbo >= 3, sailjail
 {chr(10).join(f"Requires:   {n}(64bit)" if "(" in n else f"Requires:   {n}()(64bit)" for n in requires)}
 %description
 Raze, the Build engine games' port by the ZDoom team, built for Sailfish OS with touch controls, and a launcher that
-puts your games from ~/games on a shelf. No game files come with it.
+puts your games from Documents/Games and memory cards on a shelf. No game files come with it.
 Raze {describe}: {PORT}, branch {BRANCH}. The launcher: {LAUNCHER}.
 %install
 cp -a /work/root/. %{{buildroot}}/
@@ -258,6 +256,7 @@ cp -a /work/root/. %{{buildroot}}/
 /usr/bin/{NAME}
 /usr/libexec/{NAME}
 /usr/share/applications/{NAME}.desktop
+/etc/sailjail/permissions/{NAME}.profile
 /usr/share/icons/hicolor/108x108/apps/{NAME}.png
 /usr/share/icons/hicolor/172x172/apps/{NAME}.png
 /usr/share/licenses/{NAME}

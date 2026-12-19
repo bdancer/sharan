@@ -27,7 +27,7 @@
 </div>
 
 <h2 id="games">Your Games</h2>
-<p>Each game goes into a folder of its own in <kbd>games</kbd>, in your home folder: for example <kbd>games/duke</kbd> and <kbd>games/blood</kbd>. Raze knows a game by its main file, in capitals or not:</p>
+<p>Each game goes into a folder of its own in <kbd>Games</kbd>, in your <kbd>Documents</kbd>: for example <kbd>Documents/Games/duke</kbd> and <kbd>Documents/Games/blood</kbd>. A folder <kbd>Games</kbd> on a memory card works as well. Raze knows a game by its main file, in capitals or not:</p>
 <table>
 <tr><td>Duke Nukem 3D</td><td><kbd>DUKE3D.GRP</kbd>, from any edition: the CD, Atomic Edition, 20th Anniversary World Tour, GOG, Steam. The add-ons <kbd>DUKEDC.GRP</kbd>, <kbd>NWINTER.GRP</kbd> and <kbd>VACATION.GRP</kbd> go beside it.</td></tr>
 <tr><td>Blood</td><td><kbd>BLOOD.RFF</kbd> and <kbd>SOUNDS.RFF</kbd>, with the other files of the game, from One Unit Whole Blood or Fresh Supply. Fresh Supply's <kbd>addons</kbd> folder comes along: Cryptic Passage is in it.</td></tr>
@@ -35,12 +35,12 @@
 <tr><td>Redneck Rampage</td><td><kbd>REDNECK.GRP</kbd>, and the music as <kbd>redneck02.ogg</kbd> to <kbd>redneck10.ogg</kbd>, if you have it</td></tr>
 <tr><td>Exhumed (Powerslave)</td><td><kbd>STUFF.DAT</kbd></td></tr>
 </table>
-<p>An add-on in a folder of its own goes into <kbd>addons</kbd> in the game's folder, as <kbd>games/duke/addons/Nuclear Winter</kbd>.</p>
+<p>An add-on in a folder of its own goes into <kbd>addons</kbd> in the game's folder, as <kbd>Documents/Games/duke/addons/Nuclear Winter</kbd>.</p>
 
 <h2 id="copy">Copy Them to the Phone</h2>
 <ol>
 <li class="plain"><div><h3>Find the Files</h3><p>GOG puts a game in <kbd>C:\Program Files (x86)\GOG Galaxy\Games</kbd> unless you chose another folder. Steam puts it in <kbd>steamapps\common</kbd> in its own folder. Take the whole folder of the game; the program files for Windows (<kbd>.exe</kbd>, <kbd>.dll</kbd>) can stay behind.</p></div></li>
-<li class="plain"><div><h3>Copy Them Over</h3><p>Connect the phone with a USB cable and choose <b>Media Transfer (MTP)</b>. The phone's home folder opens on your computer. Make a folder <kbd>games</kbd> there and copy each game into a folder of its own in it. With <b>Developer mode</b> on, <kbd>scp</kbd> works as well.</p></div></li>
+<li class="plain"><div><h3>Copy Them Over</h3><p>Connect the phone with a USB cable and choose <b>Media Transfer (MTP)</b>. The phone's home folder opens on your computer. Make a folder <kbd>Games</kbd> in <kbd>Documents</kbd> and copy each game into a folder of its own in it. With <b>Developer mode</b> on, <kbd>scp</kbd> works as well.</p></div></li>
 <li class="plain"><div><h3>A Poster</h3><p>A picture named <kbd>poster.jpg</kbd> in a game's folder becomes its poster on the shelf. Without one, Raze makes a poster of the game's name.</p></div></li>
 </ol>
 
@@ -49,6 +49,7 @@
 <ul class="points">
 <li>Under the gear: <b>Always Start the Last Game</b>, which skips the shelf. It comes back after the game.</li>
 <li>Without games, the shelf says which files each game needs and where they go.</li>
+<li>Raze runs in the phone's own sandbox. It sees your Documents and memory cards, and keeps its settings and saved games to itself.</li>
 </ul>
 <img class="hero" src="raze-shelf.webp" width="1600" height="727" loading="lazy" alt="The shelf: Blood chosen, with Cryptic Passage, then Duke Nukem 3D and Redneck Rampage">
 <img class="hero" src="raze-empty.webp" width="1136" height="516" loading="lazy" alt="No Games Yet: which files each game needs">
