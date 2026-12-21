@@ -83,7 +83,7 @@
 <p>Only the keyboard. <kbd>sharan keyboard off</kbd> gives the original keyboard back while Sharan's home screen stays, and <kbd>sharan keyboard on</kbd> brings Sharan's again. Sharan Settings has a switch for this too.</p>
 <pre class="cmd"><code>sharan skin on</code>
 <code>sharan skin off</code></pre>
-<p>Sharan's look in the phone's original apps, and back to how they were. It is off until you turn it on. Open apps close. It is made for one exact version of Sailfish OS: on any other the command says so and changes nothing.</p>
+<p>Sharan's look in the phone's original apps, and back to how they were. It is off until you turn it on. Open apps close. It is made for one exact version of Sailfish OS, now 5.2.0.23: on any other the command says so and changes nothing.</p>
 
 <h2 id="update">Update</h2>
 <p>Type this in the Terminal, <b>without <kbd>devel-su</kbd></b>. It installs every Sharan app you have that has a newer version, and only what Sharan's key signed. Sharan itself comes last: open apps close, the Terminal too.</p>
@@ -127,20 +127,13 @@
 <pre class="cmd"><code>devel-su journalctl -b | grep -iE 'sharan|lipstick' | tail -100</code></pre>
 
 <h2 id="edge">Motorola Edge 30 Neo</h2>
-<p>The browser has a build of its own for the community port of Sailfish OS on the Motorola Edge 30 Neo: <kbd>sharan-browser-miami</kbd>. The port's system has no user namespaces, which Chromium needs to keep each website apart, so the browser from the main source stops right after it starts there. This build notices it and runs websites in the phone's sandbox for the app only. <a href="browser.html#other-phones">What that means</a></p>
-<p>If it does not start, or its picture is black or flickers, <a href="./#report">send us a report</a>. The home screen, Camera and Gallery are made for the Jolla Phone.</p>
-<ol>
-<li class="plain"><div><h3>Download and Install</h3><p>On the front page, tap <b>Edge 30 Neo</b> under Sharan Browser, then the file name, and install it as described under <a href="#install">Download and Install</a>. Or add its package source, which also brings its updates:</p>
-<pre class="cmd"><code>devel-su ssu ar sharan-miami https://sailfish.bnblab.io/device/miami/</code>
+<p>The browser no longer has a build of its own for this phone. <b>Sharan Browser</b> 0.1.24 and later is for it too, so install it as described above. If it does not start, or its picture is black or flickers, <a href="./#report">send us a report</a>. The home screen, Camera and Gallery are made for the Jolla Phone.</p>
+<p>If you have <kbd>sharan-browser-miami</kbd>, Sharan Browser takes its place. Your tabs, bookmarks and settings stay. With this phone's old package source, change to the main one:</p>
+<pre class="cmd"><code>devel-su ssu rr sharan-miami</code>
+<code>devel-su ssu ar sharan https://sailfish.bnblab.io/</code>
 <code>devel-su ssu ur</code>
 <code>devel-su pkcon refresh</code>
-<code>devel-su pkcon install sharan-browser-miami</code></pre>
-<p>If you have <b>Sharan Browser</b> already, this build takes its place in the same step. Your tabs, bookmarks and settings stay.</p></div></li>
-<li class="plain"><div><h3>Update</h3><p><kbd>sharan update</kbd> leaves this build out. With the source:</p>
-<pre class="cmd"><code>devel-su pkcon refresh</code>
-<code>devel-su pkcon update sharan-browser-miami</code></pre>
-<p>To go back to the other build, remove this one first: <kbd>devel-su pkcon remove sharan-browser-miami</kbd>.</p></div></li>
-</ol>
+<code>devel-su pkcon install sharan-browser</code></pre>
 
 <footer><p>For the weather, the coordinates of your places, rounded to about a kilometer, and the names you search for go to <a href="https://open-meteo.com">Open-Meteo</a>. The home screen and Settings send nothing else. This site counts how often each package is downloaded, not by whom.</p>
 <p>Sharan is an independent project, not made or supported by the maker of Sailfish OS.</p></footer>

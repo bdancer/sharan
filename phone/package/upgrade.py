@@ -176,6 +176,7 @@ esac""",
 }
 rows, scenario = [], ""
 ORIGINALS = {}  # path on the phone: sum
+BEFORE = {}  # the same, only those that 0.2.0 knew in an earlier version of the system
 WORDS = Path("/usr/share/sharan-home/keyboard/words")
 
 
@@ -241,8 +242,14 @@ def prepare():
             if row.startswith("S "):
                 ORIGINALS[row.split(" ", 2)[2]] = row.split(" ", 2)[1]
         sh("rpm -e --nodeps --noscripts --notriggers sharan")
-    for path in ORIGINALS:
+        if file == "old-full.rpm":
+            BEFORE.update(ORIGINALS)
+    for path, now in ORIGINALS.items():
         lacking += not original(path)
+        if BEFORE.get(path) == now:
+            del BEFORE[path]
+        elif path in BEFORE:
+            lacking += not (T / "stock" / BEFORE[path]).exists()
     print(
         f"{len(ORIGINALS)} files of the phone are named by the recipes, {lacking} of them are not among the copies",
         flush=True,
@@ -250,9 +257,9 @@ def prepare():
     assert not lacking
 
 
-def original(path):
+def original(path, sums=ORIGINALS):
     """Puts this file of the phone in its place, as it came"""
-    source = T / "stock" / ORIGINALS[path]
+    source = T / "stock" / sums[path]
     if source.exists():
         Path("/", path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(source, Path("/", path))
@@ -471,9 +478,13 @@ def one_session():
 
 def full():
     fresh("0.2.0 with the look, on -> new")
+    for path in BEFORE:
+        original(path, BEFORE)
     rpm("old-full.rpm")
     sh("/usr/bin/sharan boot")  # the start of the phone with that version
     check("0.2.0: the look is on", Path("/run/sharan/version").exists(), sh("/usr/bin/sharan status")[1])
+    for path in BEFORE:  # an update of the system
+        original(path)
     switched_on()
     Path("/run/sharan-live").unlink(missing_ok=True)
     (T / "log").write_text("")
