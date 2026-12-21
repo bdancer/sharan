@@ -563,6 +563,16 @@ def full():
         not Path("/run/sharan").exists() and MADE_FOR in status()[2] and "9.9.9.9" in status()[2],
         status(),
     )
+    later()
+    there = release.read_text()
+    release.write_text(there.replace("VERSION_ID=9.9.9.9", f"VERSION_ID={MADE_FOR}"))
+    rpm("new.rpm", "--force")
+    check(
+        "then a Sharan that is made for it: the look comes with that update, without a restart of the phone",
+        later() and status()[2] == "skin on",
+        status(),
+    )
+    release.write_text(there)
     command("skin off", root=True)
     code, said = command("skin on", root=True)
     check(

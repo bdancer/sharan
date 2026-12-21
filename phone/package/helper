@@ -305,7 +305,7 @@ skin() {        # on, off
     else
         rm -f $KEEP/skin
     fi
-    rm -f $KEEP/off $KEEP/tries $KEEP/changed
+    rm -f $KEEP/off $KEEP/tries $KEEP/changed $WHY
     state
     again
 }
@@ -394,7 +394,7 @@ installed_now() {       # 1: the first time, 2: an update
         elif grep -q ' /usr/share/lipstick-jolla-home-qt5 ' /proc/mounts; then r=0
         else /usr/libexec/sharan/sync $how > $KEEP/changed 2>&1; r=$?; fi
         case $r in
-            0) rm -f $KEEP/changed;;
+            0) rm -f $KEEP/changed $WHY;;       # what kept the look away at the last start, another version of the system, is over
             2) say "This version of Sharan's look is not made for this version of Sailfish OS. The original apps stay as they are."; notify "Sharan's Look Is Off" "It is not made for this version of Sailfish OS.";;
             *) say "The files could not be prepared: $(tail -n 1 $KEEP/changed)"; notify "Sharan's Look Cannot Start" "Free up some space and restart your phone.";;
         esac
