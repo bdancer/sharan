@@ -9,7 +9,7 @@ for (const f of fs.readdirSync(__dirname + "/home/icons")) {
     if (size) assert.deepStrictEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [size, size], f)
 }
 const THEME = /^status-charge-extension$/
-const stock = __dirname + "/../stock-5.2.0.22/", bar = stock + "lipstick-jolla-home-qt5/statusarea/"
+const stock = __dirname + "/../stock-5.2.0.23/", bar = stock + "lipstick-jolla-home-qt5/statusarea/"
 const files = fs.readdirSync(bar).map(f => bar + f).concat(stock + "qml/Sailfish/Lipstick/BatteryStatusIndicator.qml", stock + "lipstick-jolla-home-qt5/volumecontrol/VolumeControl.qml")
 const asked = new Set()
 for (const f of files) {

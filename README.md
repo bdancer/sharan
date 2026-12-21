@@ -100,7 +100,7 @@ All of them run as the phone's user, in the Terminal or over ssh, without `devel
 
 Tap **Keep** within the three minutes, or the original home screen comes back by itself. It also comes back when the new one doesn't start. Nothing of the original is changed or removed. [The first time](home/FIRST_TRY.md) has a list of what to look at, and [If Something Goes Wrong](https://sailfish.bnblab.io/install.html#help) has the ways back.
 
-The skin is off until you turn it on. It is made for one exact version of Sailfish OS: on any other the command refuses and changes nothing.
+The skin is off until you turn it on. It is made for one exact version of Sailfish OS, now 5.2.0.23: on any other the command refuses and changes nothing.
 
 ## Where It Stands
 

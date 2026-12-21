@@ -39,7 +39,7 @@ HOME, RUN = Path("/home/defaultuser"), Path("/run/user/100000")
 LINES = HOME / ".config/systemd/user/lipstick.service.d"
 CONF = HOME / ".config/maliit.org/server.conf"
 SITE = "https://sailfish.bnblab.io"
-MADE_FOR = "5.2.0.22"
+MADE_FOR = "5.2.0.23"
 
 # ---------------------------------------------------------------- on this computer
 

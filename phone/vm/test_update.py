@@ -271,7 +271,7 @@ def phone(new, works):
     said = user("sharan skin on")
     check(
         "skin on, on another version of the system: it says so",
-        "5.2.0.22" in said or "Nothing is changed" in said,
+        "5.2.0.23" in said or "Nothing is changed" in said,
         said,
     )
     check(
