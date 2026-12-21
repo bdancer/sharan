@@ -104,13 +104,15 @@
 <p>The bar, the menu, the tabs and the browser's own pages take the colors of your Sharan theme, and change with it at once. Websites learn whether your theme is light or dark.</p>
 
 <h2 id="other-phones">Other Phones</h2>
-<p>Sharan Browser is made and tested on the Jolla Phone (2026) with Sailfish OS 5.2. Other phones with Sailfish OS 5.2 may run it too. If it does not start on yours, or its picture is black or flickers, <a href="./#report">send us a report</a>.</p>
-<p><b>Motorola Edge 30 Neo.</b> The community port for this phone takes the same package as the Jolla Phone. Version 0.1.24 is made to end the black, flickering picture that earlier ones had there.</p>
-<p><b>A system without user namespaces.</b> Chromium keeps each website in a sandbox of its own, and needs user namespaces for that. Some community ports lack them, as the one for the Edge 30 Neo did before its update of December 18, 2026. There the browser starts without that sandbox and says so in its log:</p>
+<p>Sharan Browser is made and tested on the Jolla Phone (2026) with Sailfish OS 5.2. Other phones with Sailfish OS 5.2, community ports too, take the same package.</p>
+
+<h2 id="does-not-run">If It Does Not Run</h2>
+<p>If the browser does not start, or its picture is black or flickers, update it first: version 0.1.24 has a fix for the black picture on phones with a Qualcomm chip. If that does not help, <a href="./#report">send us a report</a>. A script on the front page writes it for you.</p>
+<p><b>A system without user namespaces.</b> Chromium needs them to keep each website in a sandbox of its own, and some community ports lack them. Since version 0.1.24 the browser starts there without that sandbox, and says so in its log:</p>
 <ul class="points">
 <li>Websites still run inside the phone's sandbox for the app. They can't reach your files or other apps.</li>
 <li>They are no longer kept apart from each other and from the browser itself. A website that finds a fault in the browser could reach your other tabs and what you are signed in to.</li>
-<li>Update the port if you can: with user namespaces the browser uses Chromium's sandbox by itself.</li>
+<li>Update the port if you can. Once it has user namespaces, the browser uses Chromium's sandbox by itself.</li>
 </ul>
 
 <footer><p>For Sailfish OS 5.2. Tested on the Jolla Phone (2026) only. Sharan is an independent project, not made or supported by the maker of Sailfish OS. Questions and faults: <a href="https://github.com/bdancer/sharan/issues">the issues page</a>.</p></footer>

@@ -14,7 +14,7 @@
 <nav aria-label="Sections"><a class="brand" href="./"><img src="sharan.png" alt="">Sharan</a><span class="now">Install</span><button class="menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button><div class="list"><a href="home.html">Features</a><a href="install.html" aria-current="true">Install</a></div></nav>
 <h1>Install the Apps</h1>
 <p>For Sailfish OS 5.2. Tested on the Jolla Phone (2026) only. You need Wi-Fi and a few minutes, but no computer. The apps are programs of their own, beside the ones you have. They change nothing in the system. The home screen changes nothing either until you turn it on.</p>
-<div class="pages"><a href="#allow">Allow</a><a href="#install">Install</a><a href="#source">Source</a><a href="#home">Home Screen</a><a href="#commands">Commands</a><a href="#update">Update</a><a href="#remove">Remove</a><a href="#help">Help</a><a href="#edge">Edge 30 Neo</a></div>
+<div class="pages"><a href="#allow">Allow</a><a href="#install">Install</a><a href="#source">Source</a><a href="#home">Home Screen</a><a href="#commands">Commands</a><a href="#update">Update</a><a href="#remove">Remove</a><a href="#help">Help</a></div>
 
 <h2 id="allow">Allow the Install</h2>
 <p>The phone only installs apps from the official store until you allow others. You do this once.</p>
@@ -123,17 +123,13 @@
 <code>systemctl --user daemon-reload</code>
 <code>systemctl --user restart lipstick.service</code></pre>
 <p><b>You have had enough.</b> <kbd>devel-su pkcon remove sharan</kbd> brings the original home screen back.</p>
-<p><b>Something else, or a question.</b> Write to us on <a href="https://github.com/bdancer/sharan/issues">the issues page</a>. Say which version you have (<kbd>rpm -q sharan</kbd>) and what you did. This line shows what the home screen wrote since the phone started. Read it before you send it: it can name your apps and networks.</p>
-<pre class="cmd"><code>devel-su journalctl -b | grep -iE 'sharan|lipstick' | tail -100</code></pre>
-
-<h2 id="edge">Motorola Edge 30 Neo</h2>
-<p>The browser no longer has a build of its own for this phone. <b>Sharan Browser</b> 0.1.24 and later is for it too, so install it as described above. If it does not start, or its picture is black or flickers, <a href="./#report">send us a report</a>. The home screen, Camera and Gallery are made for the Jolla Phone.</p>
-<p>If you have <kbd>sharan-browser-miami</kbd>, Sharan Browser takes its place. Your tabs, bookmarks and settings stay. With this phone's old package source, change to the main one:</p>
+<p><b>The browser does not start, or its picture is black or flickers.</b> <a href="browser.html#does-not-run">What to do</a></p>
+<p><b>You have <kbd>sharan-browser-miami</kbd>.</b> That build for one phone is no longer needed. Sharan Browser takes its place, and your tabs, bookmarks and settings stay. <a href="#source">Add the package source</a>, then type this:</p>
 <pre class="cmd"><code>devel-su ssu rr sharan-miami</code>
-<code>devel-su ssu ar sharan https://sailfish.bnblab.io/</code>
-<code>devel-su ssu ur</code>
 <code>devel-su pkcon refresh</code>
 <code>devel-su pkcon install sharan-browser</code></pre>
+<p><b>Something else, or a question.</b> Write to us on <a href="https://github.com/bdancer/sharan/issues">the issues page</a>. Say which version you have (<kbd>rpm -q sharan</kbd>) and what you did. This line shows what the home screen wrote since the phone started. Read it before you send it: it can name your apps and networks.</p>
+<pre class="cmd"><code>devel-su journalctl -b | grep -iE 'sharan|lipstick' | tail -100</code></pre>
 
 <footer><p>For the weather, the coordinates of your places, rounded to about a kilometer, and the names you search for go to <a href="https://open-meteo.com">Open-Meteo</a>. The home screen and Settings send nothing else. This site counts how often each package is downloaded, not by whom.</p>
 <p>Sharan is an independent project, not made or supported by the maker of Sailfish OS.</p></footer>
