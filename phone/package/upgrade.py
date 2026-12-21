@@ -124,6 +124,14 @@ def outside(folder, words):
             info.size = len(data)
             tar.addfile(info, io.BytesIO(data))
     inside = f"mkdir /t && cd /t && tar x && exec python3 /t/upgrade.py inside {' '.join(words)}"
+    # The Linux box starts arm64 programs through qemu; its kernel forgets that at every restart
+    magic = r":arm64:M::\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\xb7\x00"
+    mask = r":\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff:/usr/bin/qemu-aarch64-static:F"
+    register = (
+        "[ -e /proc/sys/fs/binfmt_misc/arm64 ] || docker run --rm -i --privileged --entrypoint sh sharan-arm64 -c "
+        '"mount -t binfmt_misc none /mnt && cat > /mnt/register"'
+    )
+    subprocess.run(["ssh", "cachyos", register], input=(magic + mask).encode(), check=True)
     return subprocess.run(
         ["ssh", "cachyos", f"docker run --rm -i --platform linux/arm64 {IMAGE} sh -c '{inside}'"],
         input=buf.getvalue(),
